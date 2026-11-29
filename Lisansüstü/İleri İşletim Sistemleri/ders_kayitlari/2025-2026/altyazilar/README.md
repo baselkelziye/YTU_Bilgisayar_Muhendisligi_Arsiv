@@ -2,7 +2,7 @@
 
 Bu klasör, 2025-2026 eğitim öğretim yılı Güz dönemindeki İleri İşletim Sistemleri (BLM6108 - 1. şube) ders kayıtlarının altyazılarını içerir.
 
-* **Dersi Veren Akademisyen:** Ahmet Elbir
+* **Dersi Veren Akademisyen:** Öğr. Gör. Dr. Ahmet Elbir
 
 Kayıt arşivindeki ilk ders kaydı 28 Ekim 2025 Salı gününe aittir. Dosya adlarındaki `ders_x.srt` ifadesinde `x`, ders haftasını değil, ilgili kaydın kayıt arşivindeki ders sıra numarasını gösterir. Tarihler YTÜ Video Ambarı kayıt tablosundan alınmıştır. Altyazılardaki öğrenci adları `[öğrenci]` ile maskelenmiştir.
 
