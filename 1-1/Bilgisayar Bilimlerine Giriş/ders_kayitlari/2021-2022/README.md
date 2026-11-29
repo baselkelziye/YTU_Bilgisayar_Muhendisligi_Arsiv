@@ -4,5 +4,5 @@
 
 | Şube | Dönem | Hoca | Klasör |
 | :---: | :---: | :--- | :--- |
-| 2 | Güz | Göksel Biricik | [sube_2/](sube_2/) |
+| 2 | Güz | Dr. Öğr. Üyesi Göksel Biricik (uygulama oturumları: Sevgi Turgut) | [sube_2/](sube_2/) |
 | 3 | Güz | Doç. Dr. M. Amaç Güvensan, Dr. Öğr. Üyesi Göksel Biricik | [sube_3/](sube_3/) |
