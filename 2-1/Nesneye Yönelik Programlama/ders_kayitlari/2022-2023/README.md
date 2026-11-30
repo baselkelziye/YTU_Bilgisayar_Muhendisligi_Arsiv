@@ -5,5 +5,5 @@
 | Şube | Dönem | Hoca | Klasör |
 | :---: | :---: | :--- | :--- |
 | 1 | Bahar | Mehmet Sıddık Aktaş | [sube_1/](sube_1/) |
-| 2 | Bahar | Dr. Yunus Emre Selçuk | [sube_2/](sube_2/) |
+| 2 | Bahar | Dr. Öğr. Üyesi Yunus Emre Selçuk | [sube_2/](sube_2/) |
 | 3 | Bahar | Furkan Çakmak | [sube_3/](sube_3/) |
