@@ -6,4 +6,4 @@
 | :---: | :---: | :--- | :--- |
 | 1 | Güz | Ali Can Karaca | [sube_1/](sube_1/) |
 | 2 | Güz | Ahmet Elbir | [sube_2/](sube_2/) |
-| 3 | Güz | Ali Can Karaca | [sube_3/](sube_3/) |
+| 3 | Güz | Dr. Öğr. Üyesi Ali Can Karaca (ders 1-6), Öğr. Gör. Dr. Ahmet Elbir (ders 7-11) | [sube_3/](sube_3/) |
