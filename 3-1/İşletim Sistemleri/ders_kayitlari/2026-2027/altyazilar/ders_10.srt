@@ -1,0 +1,1928 @@
+1
+00:01:11,250 --> 00:01:26,250
+Arkadaşlar, günaydın, merhabalar. Ses ve görüntü geliyor mu? Teşekkür ederim. Hemen başlayalım.
+
+2
+00:02:14,010 --> 00:02:26,260
+Evet, CPU scheduling konusunda kalmıştık. Biz konu olarak shortest remaining time first'ü gördük.
+
+3
+00:02:26,260 --> 00:02:30,590
+Şurada kısaca shortstop first'ten bahsedelim devam edelim.
+
+4
+00:02:30,590 --> 00:02:55,690
+Şimdi shortstop first eğer burst time'ı doğru tahmin edilebilen bir algoritma şey doğru tahmin edilirse aslında iyi bir algoritma size minimum average waiting time'ı sunabiliyor optimal bir şekilde.
+
+5
+00:02:55,690 --> 00:03:08,380
+Ama tek sıkıntı ne? Acaba bir proses bir sonraki iterasyonda bir sonraki burst'ün ne kadar süre gerektireceğini bilemiyoruz.
+
+6
+00:03:08,380 --> 00:03:15,960
+Tabi bunu her zaman kullanıcıya sorulabileceği de mümkün değil. Tahmin yapılıyor.
+
+7
+00:03:15,960 --> 00:03:33,400
+Şimdi bunu shortest job first'ü kesintili olarak ve bir sonraki iş süresi değil de kalan iş süresi CPU burst time olarak yapmanı yolda shortest remaining time burst'ü.
+
+8
+00:03:34,500 --> 00:03:37,240
+Şu zaten formülleri anlattık derste.
+
+9
+00:03:38,210 --> 00:03:43,300
+İşte mesela burada bir prediction yaparken aslında ağırlıklı ortalamayı kullanıyoruz.
+
+10
+00:03:43,400 --> 00:03:45,000
+Bu ağırlıklı ortalama bize ne diyor?
+
+11
+00:03:45,580 --> 00:03:47,260
+Şu eşittir bir değil arkadaşlar.
+
+12
+00:03:47,260 --> 00:04:20,060
+derste de söylemiştim kayda geçsin bu artı bir to n artı birdeki tahmin edeceğimiz burst time'ı n. gerçekleşen burst time'la daha önce tahmin ettiğimiz burst time'ın ağırlıklı ortalaması. Eğer bu alfa değerini 0.5 1 bölü 2'ye alırsanız yani ikisinin ortalamasını iştaharlıklı ortalamasını alıyorsunuz veya bunları değiştirilebilir veya bunu eksponansiyel olarak t n artı biri n veya n
+
+13
+00:04:20,060 --> 00:04:24,470
+daha önceki tahminlerle bu formülü genişletebiliyorsunuz.
+
+14
+00:04:25,140 --> 00:04:40,060
+Örneğin ilk şuradaki haline bakacak olursak bu notasyonun ilk başta tahminimiz 10'dan başlasın ve gerçekleşen 6 olsun.
+
+15
+00:04:40,240 --> 00:04:44,760
+Bu ikisinin ortalamasını alarak daha sonraki tahminimizin 8 olacağını.
+
+16
+00:04:44,760 --> 00:04:49,480
+Sonra gerçekleşen 4 ise bu ikisinin ortalamasını alıp 6 olacağını.
+
+17
+00:04:49,480 --> 00:05:11,500
+666 yani şu şekilde alıp bunların ortalamasını devam ediyoruz. Eğer bu bu şekilde ise. Eğer bunu biraz daha genişletelim dersek n'i n artı biri n ve daha önceki terimler cinsinden yazalım dersek bu zaman eksponansiyel bir aslında şey karşımıza geliyor tahmin karşımıza geliyor. Eksponansiyel averaging dediğimiz bir şey.
+
+18
+00:05:11,500 --> 00:05:24,180
+Şimdi bunun kesintili hali dediğimiz şey shortness remaining time first ve bir sonraki CPU burst'te acaba proseslere ne kadar ihtiyacı kaldı?
+
+19
+00:05:24,180 --> 00:05:30,480
+Her bir T anında kontrol ettiğimiz bir şey shortness remaining time first.
+
+20
+00:05:31,170 --> 00:05:37,530
+Baş harflerini genellikle sınavlarda sorunca yazıyoruz ismini ve baş harflerini bilmeniz iyi olur.
+
+21
+00:05:37,530 --> 00:06:07,560
+ne oluyordu? İşte t eşittir 0 anında gelen sadece 0 p1 prosesimiz var. p1 prosesinizi alıyorsunuz. Daha sonra t eşittir 1 anına kadar bu çalışıyor. t eşittir 1 anında p1 de gelmiş. Şimdi hangisinin daha kısa sürede kaldığına bakıyoruz. Bu 7 birim ki sınavda bunu sorduk. Öbürünün 4 birimi. 4 birim daha kısa olduğu için 4 birimi alıyoruz.
+
+22
+00:06:07,560 --> 00:06:39,860
+T'ye eşitir 2 anında bunun 3 birimlik işi kaldı bu 9 birimlik bu 5 birimlik 2 anında gerçi sadece bu 3'ü var hangisi daha kısa p2 yine kısa devam T'ye eşitir 3 anında bunun 2 birim işi kaldı bunun 9 birim işi kaldı bu 5 birim bu 7 birim 3 anında tekrar 3'ü oldu işte 4 5 daha sonra p2 bitiyor sonra kalanlar içerisinden en kısa p4 olduğu için tabi başka gelen de yok
+
+23
+00:06:39,860 --> 00:07:12,930
+P4'ü alıyoruz. Bu şekilde aslında bir kalan koşma süresi veya CPU burst time'ı bir anlamda bir öncelik oluşturuyor proseslere. Priority scheduling dediğimiz bir şey bu önceliği doğrudan her bir prosesle atanan öncelik numarasıyla sağlam bir algoritma. Günümüz modern işletim sistemlerinde kullanılabiliyor. Daha yüksek priority'ye sahip olanlar daha çok CPU hakkına elde edilecek.
+
+24
+00:07:12,950 --> 00:07:20,410
+CPU kullanabiliyorlar. Bunu preemptive olarak yani kesintili veya kesintisiz olarak kullanabiliyoruz.
+
+25
+00:07:20,410 --> 00:07:35,440
+Tabii shortest job first bir priority scheduling aslında yani burada kalan süresini önceliklenir ama burada priority scheduling kendisine ayrıca bir priority bilgisinin numarası atanıyor.
+
+26
+00:07:35,440 --> 00:08:07,240
+tabi bu algoritmanın ortaya çıkardığı iki tane bir şey var kavram var birincisi aslında kavramın ana kaynağı starvation düşük öncelikli bir prosesiniz varsa ki bunu birazdan real time sistemlerde farklı şekilde hatırlayacağız ilerleyen slide'larımızda var starvation oluyor hiçbir zaman bir proses execution yapılamayabiliyor ki tarihte bunun kayıtlı olayları var bilgisayarı kapatmaya çalışıyorlar ama
+
+27
+00:08:07,240 --> 00:08:37,740
+arka planda çalışan bir prosesin olduğunu ama hala CPU'yu elde edemediğini görüyorlar. İşte starvation kavramı bu. Eğer priority scheduling kaynaklı bir starvation probleminiz varsa bu problemi ortaya atmanın nedeni işte bir priority number vermek. Ama hiçbir şekilde bu saye bu yüzden şey yapamadıysak arkadaşlar, proses'e CPU atanmadıysa aging dediğimiz
+
+28
+00:08:37,740 --> 00:09:07,400
+geçici olarak bir prosesin prioritiesini artırmak veya zamanla artırmak buna bir çözüm olmuş. Burada tabi bilgi olarak birth time ile beraber priority bilgisi veriliyor. Priority bilgisi verildiğinde şöyle bir durum da var. Bu 5 prosesin 5'i de t eşittir herhangi bir t eşittir sıfır anında diyelim. Ready q'ya geldiler hazır bir şekilde geldiklerini kabul ediyoruz. Bakın arrival time'lar burada göz ağrıda edilmiş durumda.
+
+29
+00:09:07,400 --> 00:09:39,200
+Eğer bu işin içinde arrival time'ı da eklerseniz ne olacak? Bu geliş sıralarına göre o anda gelen üç tane proses varsa üçünden en yüksek önceliği olana bakmak gerekecek. İşte burada en yüksek P2 var. Bakın burada bir kesintisiz çalışma görüyoruz. Kesintisiz çalışma olduğu için birazcık average waiting time'lar yüksek çıkabilir. Bir diğeri de hatırlayın round robin'de burada CPU time'ını belli bir özellikle context switch time'dan
+
+30
+00:09:39,200 --> 00:09:49,410
+biraz daha da yüksek olacak şekilde o redegimecek şekilde her prosese eşit olacak şekilde bir zamanlama veriyoruz.
+
+31
+00:09:50,270 --> 00:09:55,890
+Ve hepsi işlemciyi belli bir zaman diliminde kullanıp bırakmak zorunda kalıyor.
+
+32
+00:09:55,990 --> 00:09:57,370
+Time quantum diyorduk burada.
+
+33
+00:09:58,620 --> 00:09:59,680
+Q diye de yazıyoruz.
+
+34
+00:09:59,680 --> 00:10:08,500
+Eğer bunu time quantum'u çok yüksek seçersek algoritma hipo mantığına dönüyor.
+
+35
+00:10:08,660 --> 00:10:11,370
+Yani bir first in first out mantığında çalışıyor.
+
+36
+00:10:11,370 --> 00:10:19,850
+Çok küçük seçersek de gereksiz ve işlem yapamadan sürekli bir context switching'in olduğu durumu seçiyor.
+
+37
+00:10:19,850 --> 00:10:22,690
+Dolayısıyla uygun değerlerin seçilmesi lazım.
+
+38
+00:10:22,690 --> 00:10:29,180
+Yani context switching time'ın ne kadar sürdüğüne bakacaksınız, ondan daha yüksek seçmeye çalışacaksınız.
+
+39
+00:10:29,180 --> 00:10:32,980
+Ama bu seçtiğiniz değer de bir FIFO'ya kadar gitmeyecek.
+
+40
+00:10:32,980 --> 00:10:38,570
+Yani bir prosese belki bir milisaniye falan verilebilir.
+
+41
+00:10:38,570 --> 00:10:45,610
+Eğer context switching time'ınız 100 milisaniye falan sürüyorsa şey pardon 1000 milisaniye diyecektim.
+
+42
+00:10:45,610 --> 00:10:54,720
+Context switching time'ınız 100 milisaniye sürsün. Siz time quantum olarak 1000 milisaniye yani veya 1 saniye gibi bir şey verebilirsiniz.
+
+43
+00:10:54,720 --> 00:11:04,760
+Bu ayarlamayı yapmak gerekiyor. Nasıl olacak? Örneğin bizim context switching time'ımız 4 dirim saniye diyelim.
+
+44
+00:11:04,760 --> 00:11:37,220
+milisaniye, nanosaniye, normal saniye şey olarak değil. 4 birim saniye veya 4 birim zaman verdiğimizde önce bunların hepsi de aynı anda geldiğini kabul edelim ve Q'da aslında burada bir Q var. Kuyruğun başında başta P1 var. Ondan sonra P2 var. Sonra P3 var. P1 işlemciyi elde ediyor. 4 birim zaman kalıyor. 4 birim zaman kaldıktan sonra onu çıkartıyoruz. Hatırlayın prosesi state diagramında geçişte.
+
+45
+00:11:37,240 --> 00:11:50,650
+diagramda bir timeout olduğunda çıkartılabiliyordu. Çıktıktan sonra tekrar p1 başa gelecek. Yani kuyruğun en sonuna gelecek ama şu an için kuyruğun başında p2 var.
+
+46
+00:11:50,650 --> 00:12:07,020
+p2 çalışıyor. p2'ye 4 birim verdik ama onun zaten işi 3 birimmiş. 7'de çıkıyor. Çıktığı için terminate olabilir veya başka bir işi vardı. Tekrar burst yapmayacağı için tekrar kuyruğa girmiyor. Sonra p3 geliyor kuyruğun başına.
+
+47
+00:12:07,020 --> 00:12:17,120
+onun da aynı şekilde 3 birim. Sonra p1, sonra p1 bir daha, p1 bir daha. Şu arada tekrar ufak bir bekleme süreleri olabilir ama biz bunları göz ardı ediyoruz.
+
+48
+00:12:17,120 --> 00:12:31,760
+Ve bu şekilde bir zamanlama gerçekleşiyor. Şimdi p1 burada ne kadar bekledi? Şurada hiç beklemedi. Şurada dörtte ayrıldı. Dörtte ayrıldıktan sonra ona kadar bir süre bekledi.
+
+49
+00:12:31,760 --> 00:12:41,430
+bu kadar geçen süreye bir p1 için bekleme yani waiting time diyelim 6 birim beklemiş oluyor.
+
+50
+00:12:41,850 --> 00:12:47,110
+Onun dışında hani şu arada küçük geçişleri göz ardı edersek elimine edebiliriz o sıkıntı değil.
+
+51
+00:12:48,290 --> 00:12:53,970
+p1 bu kadar. p2 ne kadar bekledi? p2 de t eşittir 0'da gelmişti ama 4 birim kadar bekledi.
+
+52
+00:12:55,090 --> 00:12:58,350
+p3 de t eşittir 0'da gelmişti 7 birim kadar bekledi.
+
+53
+00:12:58,350 --> 00:13:04,040
+toplam 17 bölü 3 ortalama bekleme süresi gerçekleşiyor diyebiliriz.
+
+54
+00:13:04,040 --> 00:13:17,550
+Tipik olarak daha yüksek bir turnaround time'a sahip ortalama açısından fakat response açısından veya api açısından biraz daha şey.
+
+55
+00:13:17,710 --> 00:13:26,300
+Çünkü şunu garanti edebiliyorsunuz. Öncekilerde bu belki bu kadar garanti değil.
+
+56
+00:13:26,300 --> 00:13:58,260
+ben önceliği yüksek de olsam, düşük de olsam illaki bir gün CPU'ya ulaşacağım. CPU'yu elde edeceğim. Bu durum burada söz konusu. Time Quantum'u seçilmesiyle kaç defa context switching yapılacak? Bunun analizleri yapılmış, simulasyonları yapılmış. Eğer siz Time Quantum'u bir gibi küçük bir seçerseniz, prosesinizin de on birim zaman burst varsa on defa, şey dokuz defa context
+
+57
+00:13:58,260 --> 00:14:03,620
+switching yapmanız lazım. Bu kötü bir şey. Dolayısıyla bunun optimum seçilmeye çalışılması lazım.
+
+58
+00:14:03,620 --> 00:14:07,690
+Hatırlayın, slide'ların ilk başında bir histogram vardı.
+
+59
+00:14:07,690 --> 00:14:16,500
+Proseslerin çoğunun CPU burst time'ının yaklaşık 2ms gibi bir şey gerektirdiği yazıyordu.
+
+60
+00:14:16,500 --> 00:14:19,670
+Buna uygun bir seçim yapmak gerekiyor.
+
+61
+00:14:19,670 --> 00:14:41,860
+örneğin siz burada average turnaround time açısından time quantum'ı 1 yaptığınızda, 2 yaptığınızda, 3, 4, 5, 6 yaptığınızda şu proses süreçleri için yani her birisi aslında burada 3, 6, 7 tane ayrı ayrı scheduling yaptığınızı düşünün.
+
+62
+00:14:41,860 --> 00:14:47,460
+Her bir scheduling içinde turnaround time hesapladığınızı düşünün. Böyle bir durum söz konusu.
+
+63
+00:14:47,460 --> 00:15:00,740
+Time Quantum'ı çok arttırmakta, çok azaltmakta bir çözüm olmuyor. Bunun ortalama olarak prosesler ne kadar burst gerektiriyor buna göre seçilmesi en doğru çözüm.
+
+64
+00:15:00,740 --> 00:15:13,860
+Tabi şu ana kadar bahsettiğimiz algoritmalar arkadaşlar tek işlemci üzerinde çalışan ve tek bir kuyruklama mantığıyla, tek bir bakış açısıyla yapılan planlamalar.
+
+65
+00:15:13,860 --> 00:15:33,900
+Bunun bir dezavantajı var. Tek bir bakış açısıyla, tek bir algoritmayla planlama yaptığınızda bir şeyleri kazanırken bir şeyleri illaki kaybediyorsunuz. Bazı şeylerden feragat ediyorsunuz. Bunun yerine acaba tek bir kuyruk olmasın da farklı seviyeli kuyruklar olsun denilmiş. İşte bu multi-level queue dediğimiz bir şey.
+
+66
+00:15:33,900 --> 00:16:01,020
+readyq'yu kendi içerisinde farklı kuyruklara işte interaktif prosesleri daha çok işlemci isteyen prosesleri ayrı bir kuyruğa alalım. Daha az prosesle ihtiyaç duyan, backgroundda çalışma ihtimali olan işte batch tarzı prosesleri de başka bir kuyruğa alalım. Ön tarafta foregroundlar için round robin ki güzel hani her proses belli bir işlemciye illa ki sahip olacak belli bir süre boyunca.
+
+67
+00:16:01,020 --> 00:16:30,480
+arka plan işlemcilerinde first come first sort algoritması ile çalıştıralım. Yani ikiye bölmüş olalım. Tabi burada kitabımızın verdiği örnek ikiye ama belki burada 20 tane ayrı kuyruk da düzenlebilir. Ve sizin bu kuyruklar arasında scheduling yapmanız lazım. İşte fixed point, fixed priority scheduling dediğimiz sabit bir önceliğe sahip olan planlama yapabilirsiniz.
+
+68
+00:16:30,480 --> 00:17:02,120
+belli bir time slice mantığıyla mesela burada üç tane şey var. Bir round robin yapacaksınız ama bu round robin belli bir time slice gerektiği bir kısmında first time first service açacaksınız. Yani elinizdeki prosesleri bin tane prosesiniz var. Bu üçüne bölmeye çalışıyorsunuz. Tabii üç değil de belki beş çeşit bir kuyruk olsa beşe böleceksiniz. Böyle bir şey olacak. Kitabımızın verdiği örnek bakın burada işte sistem prosesleri en yüksek öncelikli olan şeyler. Bunlar mutlaka işlemciye ihtiyacınızı
+
+69
+00:17:02,120 --> 00:17:34,810
+ve en fazla ihtiyaç duyanlar işte onun için bunların önceliği en yüksek en altta da demiş ki işte birazcık işin şakasına vurmuş öğrenci prosesleri demiş yani bir tutunucu çalıştırıyorsunuz belki daha alt seviyede olanları alta koymuş. Peki burada bir proses başlangıçta veya planlamada herhangi bir kuyruğa atandıysa örneğin sizin bir prosesiniz var şu kuyruğun içerisinde siz P3 prosesi diyelim sürekli olarak burada kalıyor.
+
+70
+00:17:34,830 --> 00:18:05,790
+bunun bir dezavantajı var. Tabii önceki yaklaşımlara göre bu karma yaklaşım, hibrit yaklaşım elbette biraz daha başarımı arttırabilen bir şey ama burada da şöyle bir sıkıntı var. Siz bir P3 prosesini başlangıçta buraya atadıysanız hep burada kalıyor. Hep burada kalmasının nedeni de sonucu olarak da neden olarak dediğim sonucu olarak belli bir süre sonra yavaşlamalara,
+
+71
+00:18:05,790 --> 00:18:20,580
+starvation gibi problemleri hatta eğer prosesler kendi arasında iş birliği yapıyorsa, collaboration yapıyorsa bir yerde belki deadlock'a kadar gidebilen yanlış planlamadan kaynaklı deadlock'a kadar gidebilen sorunlar olabiliyor.
+
+72
+00:18:20,580 --> 00:18:36,960
+Şimdi bu olmasın diye multi-level queue'yu multi-level feedback queue'ya aktarıyoruz. Yine prosesler kendi durumlarına göre, gereksinimlerine göre kuyruklara atanacaklar.
+
+73
+00:18:36,960 --> 00:19:02,560
+bu atandıkları kuyruklar arasında belli işlemci haklarına sahip olacaklar ama bir kuyrukta kalma ebedi olarak kalma durumları yok isterlerse başka bir kuyruklar yani gerekirse başka kuyruklara aktarılabilirler. Bu aktarım sayesinde şu olacak bir prosesi daha fazla işlemciye sahip olacak şekilde ayarlamak isteyebilirsiniz.
+
+74
+00:19:02,560 --> 00:19:11,190
+ya bir upgrade yapabilirsiniz veya daha az işlemciye sahip olsa yeterli. Biz biraz fazla işlemci vermişiz ve demotion yapabiliyoruz.
+
+75
+00:19:11,190 --> 00:19:35,130
+Tabi dikkat ederseniz bu multi-level feedback queue kendi kendine çalışan bir mekanizma değil. İşletim sisteminin kendi içerisinde bir mekanizma olacak. Bu da bir proses. Bakın bu yaptığımız işin de planlama olarak yaptığımız işin de bir aslında algoritmik karmaşığı ve sonuçta scheduler.
+
+76
+00:19:35,190 --> 00:19:51,860
+prosesi zaman zaman kendisini işlemciye kullandırmak gerekecek. Yani bu dışarıdan gözlemleyen ve dışarıdan prosesleri schedule eden bir yapı değil. Bu prosesle işlemciyi kullanacak. Bu detayı da unutmayalım.
+
+77
+00:19:51,860 --> 00:20:05,840
+Evet, multi-level feedback queue örneğimiz var. İşte üç tane kuyruğumuz olsun. Birincisi time quantum 8 olan, round robin ile çalışan, öbürü 16 olan, öbürü de first come, first forward ile çalışan bir şey.
+
+78
+00:20:05,840 --> 00:20:28,330
+yeni bir cap, yeni bir proses veya thread sisteme girdiğinde tek bir işlemcimiz var ama bu Q0 first come first serve with'la işlem yapsın demiş. Eğer bu CPU'yu elde ederse 8 milisaniye kadar first come first serve with'la kalacak.
+
+79
+00:20:28,330 --> 00:20:52,440
+Şimdi Q1 kuyruğunda veya Q1 olan yerde round robin 16 var. İşte bu ne yapıyor? Hem first come first service'ı hem de 16 ek milisaniyelik bir kuantum yani round robin mantığıyla çalışıyor. Bu kuyruklar arasında isterseniz prosesi gezdirebiliyorsunuz.
+
+80
+00:20:52,440 --> 00:21:22,760
+veriliyorsunuz. Yani daha fazla CPU ihtiyacı var olduğuna kanaat getirilirse, kendisine ayrılan sürede bu imkan sağlanmıyorsa ne oluyor? Ona biraz daha imkan verebiliyorsunuz. Şurada bir sıkıntı var gibi sadece şunu merak ettim. Q0 aslında round robin. Şuna bir bakayım da arkadaşlar. Daha sonra şunu güncel edeyim. Çünkü burada Q2 olması lazım.
+
+81
+00:21:22,760 --> 00:21:47,620
+şurası sonuçta round robin ile çalışan bir şey. Bunu düzeltirim. Şu olmayacak burada. Kitabın, slide'ın bir hatası var. Evet, yani ilk başta buradan giriyorsunuz, time quantum 8 alıyorsunuz. Bitiremediniz, tabii belli bir süre devam ediyor. Bitiremediyseniz bir 16 daha veriliyor. Yine bitiremediyseniz size first comes out, first comes out aktarılabiliyor.
+
+82
+00:21:47,620 --> 00:22:22,510
+planlama algoritmaları bunlar sonuçta bazısı optimali veriyor bazısı farklı şeyleri veriyor şu ana kadar anlattığım şey tek bir işlemci çekirdeğinin bu ne demek işte birim zamanda tek bir T anında ancak bir işlemi bir komutu execution yapabilecek bir donanım üzerindesiniz ve prosesleri schedule etmeye çalışıyoruz şimdi olayı genişletiyoruz nasıl genişletiyoruz birincisi acaba prosesler değil de
+
+83
+00:22:22,510 --> 00:22:45,820
+ve bizim uygulamalarımız ki modern uygulamalar, threadlerden oluşan uygulamalar, multi-process bir dünya var. Tamam multi-processi burada planlamayla yaptık ama her prosesin de kendi içinde multiple thread'i var. Ve biz bunları işte user level, kernel level thread'ler olarak hatırlayın bir önceki konuda konuştuk.
+
+84
+00:22:45,820 --> 00:23:02,400
+thread support edildiğinde şimdi ne olacaktı? Thread bir execution flow ve bir prosesin kendi içindeki farklı paralel execution flowlar. Dolayısıyla bunların da kendi içerisinde schedule edilmesi lazım.
+
+85
+00:23:02,400 --> 00:23:22,780
+ve burada biz thread modellerini kullanıyorduk işte one to one, menu to one ve menu to many dediğimiz modellerdi. Bu threadlerin schedule edilmesi bir yerde proseslerin schedule edilmesine çok çok benzerlik hatta bazı durumlarda birebir aynı oluyor.
+
+86
+00:23:22,780 --> 00:23:50,170
+Şimdi menu to one ve menu to many modeller kullandığınızda thread library user level threadlerinizi yani işte ister menu to one olsun ister menu to many olsun lightweight processleri run ederek çalıştırmak gibi yani aslında bir process scheduling gibi bir mantık kullanıyor. Buna process contention scope diyoruz.
+
+87
+00:23:50,170 --> 00:24:01,470
+Çünkü burada hedef, proseslerin kendi içerisinde bir rekabeti, schedule edilme rekabeti gibi bir durum.
+
+88
+00:24:01,470 --> 00:24:10,170
+Bir de thread contention scope var, o da şeyde, process contention scope burada söyleniyor.
+
+89
+00:24:10,170 --> 00:24:15,240
+One to one'ı kullanacaksanız o zaman thread contention scope oluyor.
+
+90
+00:24:15,240 --> 00:24:22,720
+Tabii kernel threadiniz de, sonuçta kernel'da da multiple threadler olabilir.
+
+91
+00:24:22,720 --> 00:24:37,810
+System Contation Scope dediğimiz bir şeyle CPU üzerinde scheduling yapabiliyor. Bu da aslında sistemin içindeki threadlerin kendi arasındaki rekabeti.
+
+92
+00:24:37,810 --> 00:24:52,640
+Yani sizin 10 tane prosesiniz varsa kernelda nasıl ki bunlar kendi aralarında schedule edilecek, aynı 10 tane kernel seviyesindeki thread de kendi aralarında schedule edilmek durumunda kalıyor.
+
+93
+00:24:52,640 --> 00:25:06,240
+Bu OSIX içerisinde p-thread scope process, p-thread scope system yani bir sistem kernel threadleri veya user threadlerinin olduğu bir flag yapıları var.
+
+94
+00:25:06,240 --> 00:25:15,380
+Hangi threadinin bu kapsamlardan hangisine girdiğini görebiliyorsunuz. Bunun örnek bir kodu da var.
+
+95
+00:25:15,380 --> 00:25:23,790
+İşte bu kodu çalıştırırsanız 5 tane thread oluşturduğunuz, oluşturduğunuz threadlerin scope bilgilerini görebiliyorsunuz.
+
+96
+00:25:23,790 --> 00:25:53,280
+ve buna göre scheduling arka planda yapılıyor. Evet, birinci durum buydu. Multiple thread varsa şey. İkinci durum çok fazla işlemcimiz varsa, veya çok fazla işlemci çekirdeğimiz varsa. Hatırlayalım burada dönemin başında yine konuşmuştuk, işte simetrik ve altı prosesi git demiştik. Onları hatırlayalım, öyle devam edelim. Şimdi bir sistem içerisinde çok fazla işlemcimiz var.
+
+97
+00:25:53,280 --> 00:26:03,650
+homojen prosesörler dediğimiz bir multiprocessorın içerisinde birden fazla core olduğu durumları söyleyebiliriz.
+
+98
+00:26:03,650 --> 00:26:10,910
+Peki bu kaç şekilde çalışıyordu? Asimetrik multiprocessing, simetrik multiprocessing.
+
+99
+00:26:10,990 --> 00:26:15,250
+Bakın burada processingten bahsiyoruz, burada prosesörden bahsiyoruz.
+
+100
+00:26:15,350 --> 00:26:19,430
+Yani burada fiziki olarak birden fazla donanım söz konusu.
+
+101
+00:26:19,430 --> 00:26:47,820
+Asymmetric Mount Processing'de hatırlayalım one process yani proseslerden bir tanesi işlemcilerden bir tanesi sistem data structure'larına erişiyor yani belli bir görevi var o işle uğraşıyor bir başkası başka işle uğraşıyor yani hepsini bir atamayla yapıyorsun şu işi şu işlemci de yapacağım bu işi bu işlemci de yapacağım diye.
+
+102
+00:26:47,820 --> 00:27:21,140
+Dolayısıyla burada aslında her bir işlemcinin kendisine ait bir scheduler olması ve o atanan işlemleri schedule etmesi gerekiyor. Simetrik multi-processing'de şöyle bir şey var. Her işlemci yine kendisine ait bir scheduling algoritması, scheduling sistemine sahip olacak. Ama her işlemci her işi yapabilir. Yerine göre kernel'daki bir işi de yapabilir, user'daki bir işi de yapabilir.
+
+103
+00:27:21,140 --> 00:27:37,000
+ve başlattığınız herhangi bir P0 prosesi schedule edildi, CPU 0'a aktarıldı. Daha sonra schedule edildiğinde CPU 1'e aktarılma durumu söz konusu.
+
+104
+00:27:38,120 --> 00:27:45,480
+O zaman burada şöyle bir şey çıkıyor. Cache coherence dediğimiz, cache tutarlı dediğimiz bir problem meydana geliyor.
+
+105
+00:27:45,480 --> 00:27:50,760
+Bu problemi çözmek için de sunum bir cache dediğimiz bir yaklaşımdan o zamanlar bahsetmiştim.
+
+106
+00:27:50,760 --> 00:28:08,920
+bakın bu cache tutarsızlığı problemi veya cache coherence problemi asimetrikte yok ama simetrik multi-processingde var ki günümüz işletim sistemlerin çoğu da aslında simetrik multi-processing mantığıyla çalışıyor Windows dahil, Unix sistemler dahil
+
+107
+00:28:08,920 --> 00:28:12,050
+bunun çözülmesi lazım
+
+108
+00:28:12,050 --> 00:28:44,240
+Bir de burada bir diğer kavram prosesler affinity. Affinity yakınlık, aşinalık, ilgililik demek. Aslında affin dediğimiz bir function var. Bunu belki çok duymadınız. Linear function'ın bir değişik türü diyebiliriz. Linear fonksiyon mesela ax fonksiyonu bir linear fonksiyondur. Veya x artı işte b gibi bir fonksiyon. Bu affin fonksiyonu da ax artı b gibi bir fonksiyon oluyor arkadaşlar.
+
+109
+00:28:44,240 --> 00:29:15,470
+hem ölçekleme kat sayısı. Mesela bu linear değildir tam. Hem ax hem de b olunca ama afin oluyor. Yani şunlar linear ayrı ayrı düşünürseniz ama böyle olunca linear olmuyor, afin oluyor. Bir eğim bilgisini içerisinde barındıran bir de öteleme bilgisini barındıran fonksiyonlar. Şimdi prosesör affinity de her bir işlemciye atanan proseslerin bellek bölgelerinin yönetilmesi şeklinde soft ve hard affinity dediğimiz
+
+110
+00:29:15,790 --> 00:29:47,360
+bir şey diyor ki ben iki tane işlemcim var. Belleyi öyle bir organize edeyim ki bazı prosesleri belleğin bir kısmına bazılarını belli bir kısmına aktarayım ve CPU üzerinde çalıştığı proseslere o bellek üzerinde şurada erişimi sağlasın. Çünkü burada şöyle bir şey var. İşlemciyi kullanıyorsunuz. Kullanmadığınız zaman ya I.O. yapıyorsunuz ya bellek üzerinde işte bellek üzerinde veya işte herhangi bir I.O. divisi üzerinde
+
+111
+00:29:47,360 --> 00:30:19,280
+işlem yapıyorsunuz. Bu bellek üzerindeki bekleme okuma yazma beklemesi veya input output beklemesi birazcık sıkıntıya sokan bir şey bir darboğaz oluşturuyor. Diyor ki bu CPU üzerinde ben bellek erişim yapacaksam belirli bellek bölgelerine erişim yapayım hep aynı yerlere erişim yapayım ve bu sürece hızlandırayım. Dolayısıyla daha hızlı bir erişim sağlama imkanı oluyor. Buna NUMA dediğimiz non-unicorn
+
+112
+00:30:19,280 --> 00:30:22,120
+memory access dediğimiz bir yapı diyoruz.
+
+113
+00:30:23,940 --> 00:30:38,780
+Soft affinity de şey hard affinity dediğimiz yaklaşım şu işte CPU 0 örneğin şu CPU'muz daima şuradaki bellek bölgelerinden okuma yazma yapabilir.
+
+114
+00:30:38,780 --> 00:30:47,030
+Eğer bunu soft affinity yaparsanız ki bu hani hard affinity olması illa ki buradan yapılacak diye bir şey yok.
+
+115
+00:30:47,030 --> 00:31:13,830
+zaman zaman bir CPU gidip başka bellek bölgelerinden okumaya yapmak gereği duyabilir. Burada her ne kadar görsel olarak bellek bölgeleri ayrı ayrı yerlerde olsa da böyle bir şey söz konusu değil. Sonuçta bellek bir tane bilgisayarınızda bir tane RAM var. O erişeceği sadece bölgeleri ayrı bir şekilde göstermek amacıyla eklenmiş bir görsel.
+
+116
+00:31:13,830 --> 00:31:47,520
+Bir aşaması buydu. Bu bellek bölgesine erişme aşaması anlamında buydu. Simetrik multiprocessing bir diğer aşamada şu. Eğer siz simetrik multiprocessing kullanıyorsanız şöyle bir sıkıntı daha ortaya çıkıyor arkadaşlar. Düşünün her prosese her işlemi her prosesi her işlemciye atayabiliriz. Planlayıcılarınız şu sıkıntıya düşebiliyorlar.
+
+117
+00:31:47,520 --> 00:32:16,990
+örneğin CPU 1 planlayıcınız var bir de CPU 2 planlayıcınız var belli bir zaman sonra bu planlamadan kaynaklı veya öngörülemeyen nedenlerden kaynaklı CPU 1 boşa çıkıyor CPU 2 üzerinde aşağı bir yük biniyor yani bu yükün dengelenmesi dediğimiz load balanslık problemi meydana geliyor bir yerde prosesörler bir kısmı daha az çalışırken bir kısmı çok çalışabilir
+
+118
+00:32:16,990 --> 00:32:43,340
+Bunun için de iki farklı çözüm yaklaşımı sunulmuş. Bakın bunlar hep yaklaşımlar yani bir algoritmik yapıdan bahsetmiyoruz. Geçen hafta real time operation sistemde bu yaklaşımların bir veya birden fazlası tercih edilip algoritmik hali, fiziksel hali dönüşümünü anlattı Ferhat Bey. Bunlar olabilecek ihtimali.
+
+119
+00:32:43,340 --> 00:33:16,020
+birincisi push migration dediğimiz eğer ki siz bir prosesörü çok fazla yüklendiyseniz prosesör sürekli o prosesörün kuyruğunda bekliyor ama öbür tarafta da boşta bekleyen bir işlemciniz prosesörünüz varsa push migration yaparak bir prosesörün elinden veya bir işlemciyi bir prosesörden alıp işlemden alıp ne yapıyorsunuz öbürünü aktarıyorsun boş olanı aktarıyorsun bu bir tabi planlama gerekiyor
+
+120
+00:33:16,040 --> 00:33:49,740
+yapıştırıyor yapılması gereken işlemlerden bir tanesi burada planlama bu işi yapmak için elbette bir maliyetimiz var ve de pul migration ben diyor işlemci olarak boştayım diğer boşta olmayan meşgul olan işlemcilerden kendime iş çekeyim hani hamarat dediğimiz bir iş gelisi ki kitaplar bunu bu şekilde söylüyor workahallık dediğimiz kendisi boşa çıkınca diyor ki ben boştayım bana iş gönder bu da bir yaklaşık
+
+121
+00:33:49,740 --> 00:34:20,660
+çalışım yükten girmek için. Tabii multiple processor varsa multi-core processor de var. Bu neyi sağlıyorlar arkadaşlar? Bir tane chip içerisinde daha fazla işlem ünitesi sağlayabiliyordu. Daha donanımsal olarak ucuz bir çözümdü diyebiliriz. Daha az güç tüketiyordu. Bu multiple processor içerisindeki multiple core'ların olduğu ve multiple thread'in olduğu bir dünya düşünün.
+
+122
+00:34:20,660 --> 00:34:28,660
+planlamanın günümüzde buna uygun yapılması lazım. Yani planlama algoritmalarının buna göre çalışması gerekiyor.
+
+123
+00:34:28,660 --> 00:34:41,300
+Ve multi-core prosesörlerde memory stall dediğimiz gereksiz yere bellek okuma yazma işlemlerinin beklenmesi sürecinin azaltılması ve bunun bir avantajının kullanılması mümkün oluyor.
+
+124
+00:34:41,720 --> 00:34:51,820
+Örneğin burada multi-thread, multi-core bir sistem görüyoruz. Eğer tek bir thread çalıştıysa, çalışıyor olsaydı ya computation yapacaksınız ya
+
+125
+00:34:51,820 --> 00:35:23,850
+bellekte okuma yazma yapacaksınız. Hani burada IO'yu da dahil etmiyoruz ama IO'yu da bunun içerisinde tutabilirsiniz. Ya işlemcide ya işlemcide değil. İşlemcide işlemcide değil. Eğer multiple thread çalışırsanız bu sayede ne yapıyorsunuz? Aradaki o bellek okuma yazma sürelerini tabii ideal olanı budur. Bir başka thread'e tahsis edebiliyoruz. Diyelim saatimiz kaç? 35 geçiyor. Şimdi real time CPU scheduling konusu var. Biraz buradan anlatacağım. Sonra bunun algoritmalarını
+
+126
+00:35:23,850 --> 00:35:48,990
+başka bir kaynaktan ilerleyeceğiz çünkü bazı detayları eksik. Şimdi bir kere real time nedir? Real time CPU scheduling nasıl olmalıdır? Şu ana kadar anlattığımız şeyler normal bir kişisel bilgisayar veya işte mobil bilgisayar gibi sistemler düşündüğümüzde CPU scheduling'in nasıl olabileceği, hangi problemlerin hangi şartlarda olabileceği ile alakalıydı.
+
+127
+00:35:48,990 --> 00:36:11,500
+Burada şöyle bir şey yok arkadaşlar. Bir kere kullanıcı prosesleri periyodik olarak çalışmıyor olabilir. Şu ana kadar anlattıklarımda. Örneğin ben Zoom uygulamasını kullanıyorum. Zoom uygulaması periyodik olmayan şekillerde işlemci gerektiriyor, işlemciyi kullanıyor ve işlemciden ayrılıyorlar.
+
+128
+00:36:11,500 --> 00:36:31,340
+real time sistemlerin kendileri şöyle bir şey bir kere interaktivitesi olabileceğinin en yükseğinde çok fazla işlemci gerektiren hızlı bir şekilde o işlemciye ulaşılmaya ihtiyaç duyan sistemler.
+
+129
+00:36:31,340 --> 00:36:58,040
+soft ve hard'ını ayrıca anlatacağım. Gerçek zaman peki ne demek? Gerçek zaman örneğin bir kod bloğunuz var. Onun çalışması gerekiyor. Onun çalışmasını geciktiremiyorsunuz. Responsunu geciktiremiyorsunuz ve bu kod bloğu belli aralıklarla belli periyotlarla kendini tekrar ediyor.
+
+130
+00:36:58,040 --> 00:37:13,680
+tabi bu code bloğu dediğimiz basit bir yazdığınız C fonksiyonu olabilir. Örneğin bir yerde sıcaklık düştü, o sıcaklık düşünce otomatik olarak bir sistem çalışacak, bir uygulama çalışacak ve o uygulama sıcaklığı dengeleyecek.
+
+131
+00:37:13,680 --> 00:37:23,790
+ve bu periyodik olarak sıcaklık kontrolü yapan real time bir sıcaklık kontrol edicisi real time işlemle gerçekleşiyor diyelim.
+
+132
+00:37:25,020 --> 00:37:33,450
+Ve 50 milisaniyede bir veya 50 dakikada bir artık zaman biriminiz neyse real time olarak bu sıcaklık kontrolü yapılacak.
+
+133
+00:37:33,450 --> 00:37:42,150
+Bu kontrol neticesinde sıcaklık düştüyse çalışacak veya çalışmayacak sıcaklık dengelemesi yapılacak veya yapılmayacak gibi düşünebilirsiniz.
+
+134
+00:37:42,150 --> 00:37:57,070
+tamamen gerçek bir dünyanın içerisindesiniz ve bunun periyodik olarak gerçekleşmesinin farkında olmanız gerekiyor ve o gerçekleşecek bir şeye çok gecikme olmaksızın yanıt vermek gerekiyor.
+
+135
+00:37:57,070 --> 00:38:14,020
+Şimdi soft real time ve hard real time olarak bunu ikiye bölmüşler. Hard real time tamamen gerçek dünyanın içerisinde anlık olarak gerçekleşen ve anlık olarak olabildiğince hızlı bir şekilde cevap verilmesi gereken şeyler.
+
+136
+00:38:14,260 --> 00:38:44,990
+Örneğin işte geçen hafta uçaktan bahsedildi işletim sistemlerinde bir uçağın içerisindeki bir sürü birim var o birimlerin her birisi bir real time sistem o real time sistem belli bir kompüteşine ihtiyaç duyduğunda işlemciye ihtiyaç duyduğunda gecikme olmaksızın ve bu gecikmeyi Ferhat Bey güzel bir şey söyledi deterministik olarak yönetecek bir planlama ihtiyacı var deterministik kastımız şu
+
+137
+00:38:44,990 --> 00:38:52,360
+şu an böyle bir istek geldiğinde biz buna yanıt veriyoruz ama bu istek periyodik olarak tekrar gelecek.
+
+138
+00:38:53,290 --> 00:39:00,900
+Tekrar geldiğinde de şu anki verdiğimiz yanıt gibi deterministik olarak hızlıca yanıt verebilecek miyiz?
+
+139
+00:39:01,970 --> 00:39:05,850
+Şimdi mesela hiç bekletmedik veya çok kısa beklettik.
+
+140
+00:39:05,850 --> 00:39:11,190
+Bir sonraki seferde de o beklemeyi hiç olmadan veya çok kısa olacak şekilde yapabilmemiz lazım.
+
+141
+00:39:11,190 --> 00:39:40,510
+bu defalarca gerçekleşecek ve her defasında biz tutarlı bir şekilde scheduling yapabilmeliyiz. Bunlar hard real time sistemler ve bunların toleransı deadline dediğimiz bir şeyle ipad ediyor. Ben böyle bir istekte bulunuyorum. Şu zamana kadar isteğimin yerine getirilmesi gerekli. Eğer getirmezsen işte uçak düşer, insan öldür, şu olur, bu olur. Ölümcüz sonuçları olabilir.
+
+142
+00:39:40,510 --> 00:39:49,350
+işletim sistemi buna göre bir planlama yapması lazım. Soft real time sistemlerde de şöyle bir durum var. Kritik bir real time
+
+143
+00:39:49,350 --> 00:40:01,520
+prosesi meydana geldi, schedule edilecek ama bunun deadline'ı kaçırılması için bir garanti yok. Kaçırılabiliyor. Şimdi bu soft real time
+
+144
+00:40:01,520 --> 00:40:10,150
+sistemler şu an kullandığımız işletim sistemlerinde, işte Windows'da kendi Linux gibi, MacOS gibi sistemler de karşımıza çıkıyor.
+
+145
+00:40:10,150 --> 00:40:43,380
+Öyle prosesler var ki bir oyun prosesi veya interaktivitesi olan proseslerden de daha yüksek öncelikli, daha kritik öneme sahip ama işin sonunda ölümde yok derler ya o kadar tam gerçek dünyanın ihtiyaç duyduğu prosesler kadar da değil real time'lığı var çok şey değil peki bu nasıl olacak herhangi bir görev çalışıyor bir taslaya çalışıyor bir interrup geldi
+
+146
+00:40:43,380 --> 00:40:53,380
+ve interrupt'ın gelmesinin nedeni bir real time gereklilik. Uçakla alakalı veya başka bir şeyle alakalı düşünebilirsiniz.
+
+147
+00:40:54,840 --> 00:41:02,980
+Şimdi burada bir interrupt service rutini çalışacak. Yani interrupt dediğin şey sonuçta bir fonksiyon.
+
+148
+00:41:02,980 --> 00:41:09,120
+C'de yazdınız fonksiyonun hiçbir farkı yok ama siz o fonksiyonu kendi adıyla doğrudan çağıramıyorsunuz.
+
+149
+00:41:11,020 --> 00:41:17,880
+Bir olay meydana gelecek. Nasıl ki mesela şu an belki assembly dersinde görüyorsunuz işte falanca tuşa basıldığı anda şu işlem gerçekleşti.
+
+150
+00:41:17,900 --> 00:41:24,270
+O basıldığı anını daha önceden kestirebilmek ve fonksiyon çağrı gibi yapabilmek mümkdeyiz.
+
+151
+00:41:24,770 --> 00:41:30,340
+İşte o interrupt bir işlem meydana geldiği bir gereklilik olduğunda oluşan bir sinyal.
+
+152
+00:41:30,990 --> 00:41:36,120
+Şimdi bu oldu. Bir kere bu interrupt'ın ne olduğunu anlamamız lazım.
+
+153
+00:41:36,220 --> 00:41:42,600
+Çünkü binlerce çeşit interrupt var. Acaba bu interrupt hangi tiktedir? Onu anlamaya çalışıyoruz.
+
+154
+00:41:42,600 --> 00:41:50,260
+Bunu anladıktan sonra diyoruz ki mevcut çalışan T işini birazcık bekletelim.
+
+155
+00:41:50,380 --> 00:41:58,180
+ve context switching yapalım. İşte bu geçen süre içerisindeki geçen süre interrupt latency diyoruz.
+
+156
+00:41:59,160 --> 00:42:08,010
+Interrupt meydana geldi. Interrupt'ın ne olduğunu anladık. Mevcut çalışan t işini işlemciden çıkarttık ve interrupt'ın gereğini yapacağız.
+
+157
+00:42:08,010 --> 00:42:12,530
+O interrupt'ın gereğini yapmanı da şurada başlıyor. Buraya kadar geçen süre interrupt latency diyoruz.
+
+158
+00:42:16,930 --> 00:42:25,870
+Şimdi burada bir de bizim dispatch latency'miz vardı hatırlarsanız. Task t'yi aldık. Process control bölgenini yedekledik.
+
+159
+00:42:25,870 --> 00:42:39,420
+interrupt'ı alıp işlemci içerisine aktarıyoruz ve interrupt'ın sonuçta bir mevcut prosesler içerisinden birinin CPU'dan çıkarılıp birinin CPU içerisinde alınması lazım.
+
+160
+00:42:39,420 --> 00:42:53,400
+Bir de burada dispatch relations var. Bu ikisini topladığınızda şu ikisi için geçen süre sizin özellikle hard bir real time sistemde çalışıyorsanız o deadline süresini kaçırılmayacak şekilde bir planlama gerektiriyor.
+
+161
+00:42:53,400 --> 00:43:24,120
+Yani önceki şeylerde işte average waiting time bilmem ne şununla bununla yaparız dedik ama şu an ekstradan bir kriter daha geldi. Part bir real time sistem var buna olabildiğince hızlı respons ver. Bunun deadline'ını kaçırma. Kaçırırsan zaten ölümcül sonuçları var. Ha bir başka şey daha söyleyebiliriz burada. İster hard real ay olsun ister diğer sistemi olsun. CPU da boşta bırakma. Bu zaten başından beri söylediğimiz bir şey.
+
+162
+00:43:24,120 --> 00:43:43,390
+Ama hem işlemci boşta bırakılmayacak hem her bir proses olabildiğince az waiting time ile bekleyecek, turnaround time'ı olabildiğince az olacak, response time'ı olabildiğince küçük olacak
+
+163
+00:43:43,390 --> 00:44:06,840
+hard real good time system gelirse söz konusu olursa ayrıca buna hızlı bir yanıt verip deadline'ı kaçırmayacağız ve bu gecikme süreli çok çok önemli hale geliyor. Şimdi buradaki olayı biraz daha detaylı hale getirince işte o dispatch latency dediğimiz işte burada bir çalışan proses var bir event meydana geldi örneğin interrupt oldu.
+
+164
+00:44:06,840 --> 00:44:37,720
+interrupt'ın ne olduğunu anlayana kadar bir süre geçiyor. Anladıktan sonra mevcut çalışan işimizi durduracağız. Durdurmak için de sonuçta belki o çalışan bir proses var. İşte patch, decode, execute yapıyor. Onun konflikti yani çatışması söz konusu olabilir. Onu durduktan sonra dispatch yapacağız. İşlemciden çıkartırıp işte birini çıkartırıp öbürünü alacağız. Burada da dispatch latency olacak. Sonra sizin real time prosesin execution yapmaya başlayacak.
+
+165
+00:44:37,720 --> 00:45:09,030
+Buraya kadar ki geçen şey de response interval diyoruz. Yani yanıt verme aralığı diyebiliriz. Bu konflikt feyzi dediğimiz şey de nedir? Kernel modda çalışan herhangi bir prosesin preemption'ı durdurulması olabilir. Çünkü real time bir istek var. CPU'yu kullanan o anda kernel modda bir proses var. Onu çıkartmanız lazım.
+
+166
+00:45:09,030 --> 00:45:42,680
+veya şu da olabilir. Yüksek öncelikli prosesler tarafından ihtiyaç duyulan kaynaklarınız var. Bu kaynakların düşük öncelikli proseslerin elinde tutulduğunu kabul edin. Ne yapıyorsunuz? O düşük öncelikli prosesin elinden kaynağı alıp örneğin CPU yüksek öncelikliyi ona atamanız gerekiyor. Burada da geçen bir süre var. Hem süre var hem de bir proses girmek istiyor CPU'ya. Öbürü bundan ne olacak? Etkilenecek. O elinden onu bırakmasın.
+
+167
+00:45:42,700 --> 00:46:24,560
+serbest bırakması gerekecek. Şimdi burada priority based scheduling gibi bazı algoritmalar var. Şu slide'a geri döneriz de arkadaşlar. Bunu ben başka bir şey hazırladım. Çünkü görseller bir yerde çok anlam ifade etmiyor. Onun için şöyle bir yapay zekadan da desteklenerek bir şey yaptım. Bunun üzerinden biraz ilerleyelim. Şu an bunu görüyorsunuz değil mi? Hatta kalemle bir şey çizeyim de. Şu an görünüyor değil mi arkadaşlar? Yanık bekliyorum.
+
+168
+00:46:24,780 --> 00:46:46,930
+Tamam, teşekkür ederim. Şimdi şöyle ilerleyelim. Gerçek zamanlı sistem yani yalnızca sonuca değil, sonucun ne zaman üretildiğine veya sonuca ne kadar hızlı verdiğimizle alakalı bir sistem.
+
+169
+00:46:46,930 --> 00:47:11,110
+Mesela video oynatıyorsunuz, oyun oynuyorsunuz, ses akışı var. Bunlarda real time bir uygulama gerçekleştiriyorsunuz. Yani klavyeye basıyorsun, işte mouse'ta bir şeyle hareket ediyorsun oyun oynarken falan veya video oynuyor, ses duyuyorsun. Bunlar soft real time diyebileceğimiz şeyler. Bir anlamda aslında yazılımsal yani daha sanal diyebiliriz.
+
+170
+00:47:11,110 --> 00:47:21,400
+Hard Real Time'da geç hizmetin kabul edilemeyeceği örneğin bir hava yastığı ABS, fren anlık olarak o işlemin gerçekleştirilmesi lazım.
+
+171
+00:47:22,090 --> 00:47:30,980
+Ve burada deadline da önemli. Eğer siz deadline'ı yani son testini kaçırırsanız soft real time'da en fazla kalite düşer.
+
+172
+00:47:31,060 --> 00:47:37,340
+Yani gördüğünüz görüntü belki kötüleşir ama hard real time'da bir felakete neden olabiliyorsunuz.
+
+173
+00:47:37,340 --> 00:48:10,530
+soft real time'da garanti yok ama onu elde etmek için çabalamanız gerekiyor. Yoksa hani insan memnun kalmaz, sistemi değiştirir ama hard real time'da matematiksel olarak emin olmanız lazım. Kanıt, yani burada kanıt kesin. Ön koşulda da tabii burada kesilebilir çekirdek yani kesilebilir preemptive kernel mantığıyla çalışılabiliyor ama hard real time'da illaki bir denetimden geçip o denetimdeki bütün şartları sağladığını ispat etmeniz çalışabiliriz.
+
+174
+00:48:10,550 --> 00:48:23,650
+çalışmanız gerekecek. Peki devam edelim. Bu olay E oluştuğunda interrupt latency az önce söyledik.
+
+175
+00:48:23,650 --> 00:48:38,240
+İşte interrupt service rutini dediğimiz şey yapacak. Sonra dispatch latency, dispatch evresi ve gerçek zamanı geldi. Bakın burada olay oluştuktan sonra olayın bitirilmesi için geçen şu kadar bir süre var arkadaşlar.
+
+176
+00:48:38,240 --> 00:49:01,500
+Az önce bunları söyledik. Mesela interrupt latency 40 ms, interrupt service rütününüz 60 ms, çatışma evresi dediğimiz şey şu 120 ms, dispatch de 100 ise sizin baştan sona kadar 250 ms kadar bir süreye ihtiyacınız var gecikme için.
+
+177
+00:49:01,500 --> 00:49:19,480
+Görevin son testini yani deadline'ı olaydan bir milisaniye sonraysa olay oldu deadline'ınız bir milisaniye sonra siz 250 milisaniyesini ne yaptınız bu hazırlık ve gecikme için harcadınız.
+
+178
+00:49:19,480 --> 00:49:26,180
+sizin o yapacak, yapmak istediğiniz görevin çalışması için 750 mikrosaniye süreniz var.
+
+179
+00:49:27,180 --> 00:49:30,500
+O 750'de yaptınız, yaptınız, yapamadınız deadline'ı kaçırıyorsunuz.
+
+180
+00:49:30,560 --> 00:49:35,200
+Eğer bu deadline'ı kaçırdığınızda da hard bir sistemde çalışıyorsanız sıkıntı olabilir.
+
+181
+00:49:35,420 --> 00:49:36,380
+Ona bakmak lazım.
+
+182
+00:49:36,380 --> 00:49:45,140
+Şimdi bu real time sistemlerin en önemli özellikleri dedi ki periyodik olarak çalışıyorlar.
+
+183
+00:49:46,900 --> 00:49:51,540
+Ve burada bir model şu ana kadar işte arrival time diyorduk, işte burst time diyorduk.
+
+184
+00:49:51,540 --> 00:50:25,850
+Burada ekstra bilgiler de söz konusu. Her bir prosesin ne kadar sürede periyotta geleceğinin bilgisini almaya çalışıyoruz. İşte proses 50 milisaniyede bir gelir. İhtiyaç duyacak. Geldiği andan itibaren bitirmesi gereken süre deadline'ımız var. Her çalışmada CPU'da gereken süre. CPU'yu ne kadar kullanacak? Yani burst time dediğimiz şey aslında bakın az önceki, daha önceki algoritmalarda gördüğümüz şey burada sadece bu.
+
+185
+00:50:25,910 --> 00:50:31,780
+Buna ek olarak hem deadline'ına bakıyoruz hem ne kadar periyod da geldiğine bakıyoruz.
+
+186
+00:50:33,250 --> 00:50:35,310
+Varsayınç olarak mantık bize şunu söyler.
+
+187
+00:50:36,550 --> 00:50:40,210
+Bu T, D ve P bunların bir kere hepsi sıfırdan büyük olacak.
+
+188
+00:50:40,210 --> 00:50:48,140
+Yani bu şey bir prosesin real time prosesin periyodunun ne olması lazım?
+
+189
+00:50:48,520 --> 00:50:50,100
+En yüksek olmasını bekleriz.
+
+190
+00:50:51,450 --> 00:50:53,730
+Deadline ondan daha kısa sürede olacaktır.
+
+191
+00:50:54,930 --> 00:50:56,930
+Burst time de ondan daha kısa sürede olacaktır.
+
+192
+00:50:56,930 --> 00:51:30,970
+Biz hem bu şartları sağlayacağız, dikkat ediyoruz, hem CPU utilization artır. Şimdi burada şöyle bir CPU kullanım utilization'a ve kadar bir liste tık var. Örneğin n tane prosesimiz var, real time olarak söylüyoruz. Bunların ti'lerinin pi'lerine oranları. Bu oranları topluyorsunuz, bir u değeri elde ediyorsunuz. Eğer bu birden büyükse hiçbir algoritma bunu çizelgeleyemiyor. Yani böyle bir dünya yok.
+
+193
+00:51:30,970 --> 00:52:10,480
+örneğin p'si 50 imiş t'si 20 imiş 20 bölü 50 0.4 p'si 100 imiş t'si 35 imiş yani bu ne demek 50 saniye diyeyim ben şimdi geldi 50 de bir daha gelecek p bir böyle geldiğinde 20 birim kullanıyor 20 birim kullandı 30 birim boş o zaman yüzde 40 işlemciyi kullanıyor öbürü de yüzde bir geliyor şuraya 50 diyelim şuraya yüzde
+
+194
+00:52:10,480 --> 00:52:48,200
+100 geldiğinde bu da ne kadar kullanıyormuş? 35 birim kullanıyormuş. Yani şu kadar. Şöyle girelim burayla. 35 birim. Bu 20 birim. Yani birisi %40, öbürü %35 kullanacak. Bu ikisini topladığınızda toplam U değeri, use-age değeri %40 artı ve %75. CPU'nun %75'ini kullanıyorsunuz, %25'i boş kalıyor. Bu admission control dediğimiz kabul denetimi, işlem süresini ve son teslim, yani
+
+195
+00:52:48,200 --> 00:53:16,840
+deadline'ı bildiren bir şey. Eğer bu planlama algoritmalar, birazdan göreceğimiz algoritmalar, bu işlem süresi ve son testim şartlarını sağlıyorsa, CPU to Zeyn'ı uygun bir şekilde yapıyorsa, iyi bir algoritma yaptınız demektir. Çünkü bakın burada average waiting time tek bir kriter değil. Average turnaround time tek bir kriter değil. Deadline'ı kaçırmayacaksın, kaçırıyorsan olmuyor gibi. Buna bakacağız.
+
+196
+00:53:16,840 --> 00:53:23,430
+zamanlayıcı ya burada garanti verip bunu kabul edecek ya da garanti edemiyorsa reddedecek.
+
+197
+00:53:24,080 --> 00:53:26,320
+Örneğin mesela herhangi bir şey şöyle düşünelim.
+
+198
+00:53:27,340 --> 00:53:29,700
+t eşittir sıfırağında önce p1 geldi.
+
+199
+00:53:30,200 --> 00:53:31,860
+p1'in de önceliği yüksek olsun.
+
+200
+00:53:31,980 --> 00:53:33,220
+Bunu 20 birim kullandınız.
+
+201
+00:53:34,720 --> 00:53:36,120
+Öbür gelişi ne zaman? 50.
+
+202
+00:53:36,320 --> 00:53:40,000
+İşte deadline'da belki bu 20 geldikten sonra şurada p1'in deadline'ı var.
+
+203
+00:53:40,980 --> 00:53:44,100
+20'de çıktıktan sonra p2 de geldi.
+
+204
+00:53:44,240 --> 00:53:46,460
+p2'yi de hemen alıp bunun devamına eklersiniz.
+
+205
+00:53:47,800 --> 00:53:48,820
+Ne olur? 55 olur.
+
+206
+00:53:48,820 --> 00:54:19,400
+kabul ediyorum ki bunun da deadline'ı 58. İkisinin deadline'ı da sağlıyorsunuz. O anda CPU'yu hiç boş bırakmıyorsunuz. Ondan sonra response time'ınız iyi. O zaman bu pena bir algoritma değil. Ama hayat her zaman burada çizdiğim kadar kolay değil arkadaşlar. Bir de gerçek hayattan, bu sefer gerçekten gerçek hayattan bahsedeceğiz. Evet bir ara verelim. 55 geçiyor. Saat 10 geçe, onu 10 geçe kaldığımız yerden devam edelim arkadaşlar.
+
+207
+00:54:19,400 --> 01:11:09,640
+Devam edelim arkadaşlar. Şimdi bu hedefler doğrultusunda hedeflerimizi hızlıca tekrar söylüyorum.
+
+208
+01:11:09,640 --> 01:11:19,570
+1 CPU utilization olacak. Waiting time az olacak. Turn around time az olacak ortalama olarak.
+
+209
+01:11:19,570 --> 01:11:27,960
+Ondan sonra response time'ımız olabildiğince az olacak. Yani birim zamanda throughput dediğimiz
+
+210
+01:11:27,960 --> 01:12:01,370
+çıktığı fazla olacak. Ama bir real time sistemden bahsediyorsak, eğer bir hard real time deadline'ı kaçırmayacağız, matematiksel olarak bunu da garanti edeceğiz, deterministik olacak gibi gibi bu kriterlerin hepsini sağlayan bir şey. Birinci algoritmamız priority based algoritma. Gerçek zamanlı işlemlere en yüksek öncelik veriyorsunuz ve preemptive mode'da çalıştırıyorsunuz.
+
+211
+01:12:01,370 --> 01:12:17,410
+Burada gerçek zamanlı olmayan proseslerle gerçek zamanlı olan proseslerin bir arada olduğu durumu düşünüyoruz. Ki şu an bilgisayarlarımızın çoğunda Linux'ta Windows'ta bu olan bir şey. Soft real time için.
+
+212
+01:12:17,410 --> 01:12:37,580
+Eğer gerçek zamanlı bir işlem gelirse, işlemci ihtiyacı duyarsa buna en yüksek önceliği verip verdiğimiz için mevcut prosesi işlemcinin elinden alabiliyoruz.
+
+213
+01:12:37,580 --> 01:12:48,140
+Burada bu sağladığı şey soft real timeların ihtiyaçlarını sağlayabiliyor.
+
+214
+01:12:48,140 --> 01:12:58,400
+ve interaktiviteyi müzik dinliyorsun, oyun oynuyorsun bir yerde iyi bir hale getiriyor.
+
+215
+01:12:58,400 --> 01:13:06,180
+Fakat son teslim deadline için bir garansı yok. Hardware time sistemlerde çok iyi çalışmayan bir algoritma.
+
+216
+01:13:07,080 --> 01:13:17,980
+Önceliklerin nasıl atanacağını söyleyemiyorsun. Bu kabul denetimi dediğimiz admission kontrolden geçmesi gerekiyor.
+
+217
+01:13:17,980 --> 01:13:24,340
+bunun içinde statik öncelik dediğimiz veya dinamik öncelik dediğimiz başka algoritmalara birazdan bakacağız.
+
+218
+01:13:25,130 --> 01:13:41,990
+Mesela statik öncelik dediğimiz işte önceliği görev süresi boyunca sabit olan bir öncelik atayabilirsiniz ama bu dinamik öncelikte daha sonra iş başına göre, işin gelişimine göre önceliklerini değiştirebiliyorsunuz.
+
+219
+01:13:41,990 --> 01:13:50,710
+ve deadline monotonic algoritmalarımız var bir aradan geleceğiz. Buna örnek söylenebilir.
+
+220
+01:13:51,470 --> 01:13:56,910
+Ve earliest deadline first ve least luxury first dediğimiz yöntemler dinamik önceliğe ifade edilebiliyor.
+
+221
+01:13:58,100 --> 01:14:07,890
+CPU kullanımına %69 ila 80. arasında deneysel olarak ispat edilmiş şeyler bunlar tutabiliyorsunuz.
+
+222
+01:14:07,890 --> 01:14:11,460
+Özellikle rate monotonic de şu aralıkta kalıyor.
+
+223
+01:14:11,460 --> 01:14:42,760
+dinamik öncelikleri %100'e kadar sağlanabiliyoruz. Peki bir örnek verelim ve örneğimiz bu kitaptan kitabımızdaki ve slide'lardaki örneğin benzeri arkadaşlar. Önceliği yanlış vermenin bir bedelini sonucunu görüyoruz burada. P1 prosesimiz var. Periyodu 50. Her 50'de bir gelecek. Time'ı işte yani burst time'ı 20. P200'de gelecek. Burst time'ı 35.
+
+224
+01:14:42,760 --> 01:15:16,700
+A durumunda P2'yi öncelikli verdi. Şimdi burada bakın önceliği neye göre verdiğimizin bir kriteri yok. P2 öncelikli olsun dedik. P2 önce geldiği için mesela ikisi de bu T anında geldiler. P2 daha öncelikli olduğu için P2'yi aldık. P2 35 birim çalıştı. Bunun bir sonraki geleceğe ne zaman? 100'de gelecek. Şurada gelecek. 35 birim çalıştı. Bir sonraki periyodundan önce geldi. Şu an için deadline bilgisi de yok.
+
+225
+01:15:16,700 --> 01:15:52,350
+fena değil. Peki P1 ne zaman? P1 de burada geldiydi. Şimdi bir sonra bir daha gelecek. Şurada bir daha gelecek. 20 birim çalışması gerekiyor. 15 birim çalıştı. Bir sonraki periyodu geldiğinde çalışması gereken bir şey var. Hem deadline'ı kaçırıyorsunuz hem de bir sonraki geldiğinde bunu ucuna ekliyorsunuz. Bakın ne oldu? Son teslimi kaçırdığınız bir kere bunun periyodundan hani hatırlayın 0,
+
+226
+01:15:52,350 --> 01:16:30,080
+t, d, p demiştik. Bu şartı sağlamamış oluyoruz. Ve bu sürekli böyle devam ediyor. Yani şurada senaryonun aynısını görebiliyorsunuz. Önceliği yanlış vermeyin bir pd var. Deadline'ı kaçmış oluyor. Bu hard bir real time sistem olsaydı bu algoritma çok kabul edilemez diyebilirdik. CPU kullanımı burada elbette bir düşük mü? Düşük. Yani bir yetersiz bir CPU kullanımı sözleştirdik.
+
+227
+01:16:30,080 --> 01:17:02,990
+yapıyoruz. Mesela şurada CPU'yu boşta bırakıyorsunuz gibi diyebiliriz. Öncelik ataması neye göre öncelik verdiğinizin sonucuna göre kabul edilemez durumlar aniden olabiliyor. Şimdi bu önceliği daha akıllıca verelim, gelişi güzel vermeyelim demişler ve bununla alakalı daha gelişmiş algoritmalar göreceğiz. Birisi rate monotonik scheduling dediğimiz yöntem. Statik öncelik veriliyor web for empty yapıda. Statik öncelik dediğimiz önceliği bir başta belirliyorsunuz.
+
+228
+01:17:03,010 --> 01:17:36,770
+bu sabit olarak kalıyor. Peki bu önceliği neye göre vereceğiz? Her göreve periyodunun tersiyle orantılı öncelik vereceğiz. Şimdi p1 var, p2 var, p1'in periyodu mesela p50 diyelim burada bunun periyodu 100. Tersiyle şimdi periyot ne demek arkadaşlar? Frekanslı şey yani 50 saniyede bir gelecek öbürü de 100 saniyede bir gelecek veya birim zaman diyebiliriz.
+
+229
+01:17:36,770 --> 01:18:04,840
+Şimdi p1 ve p2 içerisinde kim daha çok ihtiyaç duyacaktır? p1 daha çok ihtiyacı olacak. O zaman bunun periodun tersiyle orantılı olacak şekilde bu p1'in önceliğinin daha yüksek, p2'nin önceliğinin daha düşük olması lazım. p1 çünkü daha çok işleme şeye ihtiyaç duyuyor, işlemciye ihtiyaç duyuyor. Mantığı bu. Kısa sürede çok fazla iş çıkartacak.
+
+230
+01:18:04,840 --> 01:18:15,740
+ona öncelik vermemiz daha kriterleri sağlama ihtimalimizi artırır. Deadline'ımızı yakalama ihtimalimizi artırır diyebiliriz.
+
+231
+01:18:15,740 --> 01:18:29,280
+Tüm görevler için burada d ve p'yi eşit kabul ediyoruz. Şöyle geri gelecek olursak yani şurası zaten şeydi bu ikisi eşit kabul ediyor varsayılıyor.
+
+232
+01:18:31,130 --> 01:18:39,760
+Statik öncelikli algoritma olarak için bu optimal çalışabiliyor. Bu yöntem. Şimdi örneği var.
+
+233
+01:18:39,760 --> 01:19:12,610
+algoritma her zaman birim için gelmiş ve bitmemiş işleri bul. Periyodu en küçük olanı seç. Onu bir birim çalıştır. Yeni bir iş gelirse tekrar karşılaştır. Yani bu kesmeli olabilecek şekilde çalışacak. Devam edelim. Mesela başarılı bir örnek. Yine 50'ye 20, 100'e 35, utilization'ın %75 olacak şekilde. Şimdi p1'in periyodu 50, p2'nin periyodu 100. O zaman p1 daha öncelikli.
+
+234
+01:19:12,910 --> 01:19:48,130
+p1'i kullandık diyoruz. Şimdi p ve d'yi eşit kabul etmiştik. Bunun execution'ın da 20 şey p'si 50. Şimdi deadline'ı 50 olacağı için 50'den önce bitirdik mi bitirdik. O zaman p1'i memnun ettik. Bu şartı sağladık. Sonra p2'ye sıra geldi. Şu an işte gelenlerden p2 de sıra anında olduğu için p2 de burada işlemeye alınacak. 35 birimi tamamlayamadan kesintiye uğrayacak.
+
+235
+01:19:48,660 --> 01:20:17,250
+ama bakın p2'nin bir sonraki şey yüzde gelecek yani deadline'ı kaçırmadık burada kesintiye uğradık ama deadline'ı kaçırmadık o anlamda herhangi bir sıkıntılı durum yok sonra p1 tekrar 50'de geliyor 20 birim alıyoruz p2'nin kalan 5 birimini sağlıyoruz şu zamana kadar yani şuraya geldiğimizde p1 iki defa geldi hiçbir şekilde deadline'ı kaçmadı p1 p2 bir defa geldi deadline'ı kaçmadı
+
+236
+01:20:17,250 --> 01:20:35,190
+bakın şu senaryo bundan sonra sanki t eşittir 0'daymış gibi devam edip gidiyor. İşlemci kullanımı %75 nasıl söylüyoruz? İşte 20 burada dolu, 30 burada dolu, 20 burada dolu, ne oldu? 70. 5 de burada dolu, 75, %25 boş. Bunu da bu şekilde sağlamış oluyoruz.
+
+237
+01:20:35,190 --> 01:21:04,400
+rate monotonic scheduling'in başarılı bir örneği bu. İşlerin gelişleri, ondan sonra çalışma süreleri, işlemcinin boşta kalması bu. Peki her zaman bu kadar başarılı mı? Elbette değil. Bazı durumlarda o deadline'ı kaçırabilirsin. Şimdi peki rate monotonic scheduling'te böyle iki tane proses değil de daha fazla proses olsa acaba bu işlemci kullanımı ne durumlara gelebilir? Şimdi bunun bir bağıntısı var.
+
+238
+01:21:04,400 --> 01:21:12,960
+CPU utilization en tane periyodik görev için şöyle bir sınırlama getiriyor arkadaşlar.
+
+239
+01:21:14,090 --> 01:21:16,800
+Bunun ispatı şeyde var.
+
+240
+01:21:17,420 --> 01:21:20,020
+Kitabımızda uzun uzun anlatmamızı okumanızı tavsiye ederim.
+
+241
+01:21:21,100 --> 01:21:25,410
+N çarpı 2 üzeri 1 bölü N-1 şeklinde.
+
+242
+01:21:25,410 --> 01:21:32,390
+Sizin bir tane göreviniz varsa zaten %2 olduğunda %82'ye düştü.
+
+243
+01:21:32,470 --> 01:21:34,610
+3 olduğunda %78'e kadar.
+
+244
+01:21:34,610 --> 01:21:51,510
+sonsuza geldiğinizde eleni 2 üzerinde baktığınızda 0.693'e kadar bu gelebiliyor. Yani %69 kullanıma kadar inebiliyor. Örneğin en eşittir 2 için burada %77 sonucunu görüyoruz.
+
+245
+01:21:51,510 --> 01:22:25,230
+Şimdi U'unuz sizin sınırınızdan küçükse çizelgeleme kesinlikle mümkündür. Sınırınızdan büyükse bazı durumlarda çizelgeleme, scheduling yapılabilir, bazı durumlarda yapılamaz. Özellikle U birden büyükse imkansız bir durum oluyor. Buna bakmak gerekiyor. Bu sınır yine yeterli ama gerekli olmayan yani gereklilik ve yeterlik dediğimiz iki tane önemli kriter vardır. Hem o olacak hem olacak. Bu sınır dediğim şey yeterli ama gerekli olmayan bir test.
+
+246
+01:22:26,750 --> 01:22:34,370
+test başarısızsa çizel gelemez diyemiyoruz. Scheduling'e bakıyoruz ona göre karar veriyoruz.
+
+247
+01:22:34,370 --> 01:22:44,720
+[öğrenci] paylaşırız yani sıkıntı yok. İş bitince en son hatırlatın bana yine.
+
+248
+01:22:44,720 --> 01:22:49,580
+Şimdi bu birinci durum. Devam ediyoruz. Şimdi başarısız örnek.
+
+249
+01:22:49,580 --> 01:22:58,370
+T'miz 50, T'miz 25, burada T'miz 80, T'nin 35 olduğu durum.
+
+250
+01:22:58,370 --> 01:23:33,590
+bakın yine iki tane proses var yani şuradakine göre baktığımızda buradayız. Öncekinde de yani %75'te orada %82'ye kadar da yani onu sağlamıştık. Şimdi her şey aynı. Şimdi 25 bölü 50 artı 35 bölü 80 işte 0.5 0.973 937 sınırına geliyor. Bu red monotonic sınırı da bana neyi söylüyor?
+
+251
+01:23:33,590 --> 01:24:06,460
+Şurada baktığımızda 0.828 şunu söylüyor. Şimdi bu 9 yani buradan elde ettiğimiz değer bundan büyük olduğu için bunun bir garantisi yok. Şimdi garantinin olmadığının bir görüntüsü. Her ikisi de t-an t-şit-0'a geldiler. Hangisinin önceliği daha yüksek? İşte p-1 daha yüksek. p-1'i alıyorsunuz. 25 birim koşturuyorsunuz. Deadline'ı kaçırdık mı? Kaçırmadık. Çünkü p ile de bunda eşit kabul ediliyor.
+
+252
+01:24:06,460 --> 01:24:39,040
+Sonra p2 geliyor, çalışmaya başlıyor, t eşittir 50'ye kadar çalışacak çünkü t eşittir 50'de kendisinden daha önceki olan p1 tekrar geliyor. Tamam 25 birim çalıştırdık, kalan 10 birimini şurada çalıştıracağız. Şimdi bu geliyor 25 daha çalıştı, çalışmak zorunda, bunu kesintileyemez. p2 p1'i kesemez ama p1 p2'yi keser. 75'den 5 birim daha çalıştırıyoruz sonra ne oldu?
+
+253
+01:24:39,040 --> 01:25:11,500
+P2'nin deadline'ı kaçmış oluyor. Ve bu senaryo hep böyle artık periyodik olarak işte şuradan sonraki aşamalarda baktığınız zaman böyle devam edip gidecek. Bakın bir garantisinin olmadığını hani ben burada az önceki birinci örnekteki baktığımda her şey güzel yürümdü ama bakın şurada ufak bir değişiklik periyodunun azalması ne olacak böyle bir garanti dışına çıkartmış oluyor. Real time sistemlerde şu da söz konusu arkadaşlar sizin periyodunuz başlangıçta yüzdü.
+
+254
+01:25:12,460 --> 01:25:19,460
+Öyle bir durum meydana geldi ki örneğin hava koşulları diyelim işte uçak uçuyor bir yerlerde o periyodu arttırmak zorundasınız.
+
+255
+01:25:19,460 --> 01:25:30,410
+Öyle bir duruma düştünüz. O duruma düştüğünüzden kaynaklı olarak o planlama algoritması ne olmuş oluyor? Burada sıkıntıya girmiş oluyor.
+
+256
+01:25:30,410 --> 01:25:43,350
+Peki bu algoritma bize neyi veriyor? Yani önceliği verirken aslında periyoda göre öncelik vermek biraz akıllıca birinci yaklaşıma göre.
+
+257
+01:25:43,350 --> 01:25:54,990
+birinci algoritmaya göre. Ama daha da iyileştirme durumu olacak. CPU %100 ulaşmadığı halde şu rate monetized skecimiz başarısız oldu.
+
+258
+01:25:54,990 --> 01:26:02,330
+Bunun bir sınırı yani biz deadline'ı kaçırtabiliyoruz. Çözümü işte şurada EDF demişiz.
+
+259
+01:26:02,330 --> 01:26:11,110
+Devam edelim. Ha görevli örnek şey kesin analizin olduğu bir şey mesela üç tane var. Üç görevli örnek demişiz.
+
+260
+01:26:11,110 --> 01:26:42,060
+P1, P2, P3. Dolayısıyla önceliklerimiz P1, P2, P3 olacak. Yani bunun periyodu 4, bununki 5, bununki 10. %77. Şimdi 3 olduğunda şöyle gelelim. %78 olacak. Şuna göre bir tanesi %75. Yani bu gösteriyor ve şeye baktığınız zaman her bir şekilde ne yapabiliyorsunuz? Deadline'ı sağlayabiliyorsunuz. Burada başarılı bir örneğimiz var.
+
+261
+01:26:42,060 --> 01:27:15,760
+yani ikinci örneği ekstra bir örnek olsun istemiştim kitaptakinden ayrı olarak. Peki ne olsun? Early deadline'ı first olan dinamik öncelikli olarak karar verebileceğimiz az önceki statikti. Önceliği buna göre belirleyeceğimiz bir şey. Mutlak son teslim tarihi yakın olanı biz daha önce CQ'ye alalım. Çünkü onun işi acil. Periyoda bakmıyoruz. Deadline'a göre bakıyoruz.
+
+262
+01:27:15,760 --> 01:27:20,950
+geliş zamanı artı deadline üzerinden en küçüğü olanı seçeceğiz.
+
+263
+01:27:22,060 --> 01:27:24,040
+Ve burada da şöyle bir durum var.
+
+264
+01:27:24,200 --> 01:27:28,220
+Öncelikler her yeni iş geldiğinde yeniden hesaplama zorundasınız.
+
+265
+01:27:28,840 --> 01:27:32,400
+Az öncekilerde bakın dediğim şu örneğe tekrar geri gireyim.
+
+266
+01:27:32,960 --> 01:27:35,340
+Şurada gördüğünüz senaryon aynısı burada devam ediyor.
+
+267
+01:27:35,340 --> 01:27:36,960
+Kendini sürekli kopyalamış gibi.
+
+268
+01:27:37,400 --> 01:27:38,460
+Statik bir durum var.
+
+269
+01:27:39,040 --> 01:27:41,380
+Ama burada olay dinamik hale geliyor.
+
+270
+01:27:42,480 --> 01:27:47,420
+Peki bir iş çalıştırılabilir olunca son teslimini sisteme bildirecek.
+
+271
+01:27:47,520 --> 01:28:07,350
+benim işim şu zamana kadar bitmesi lazım. Bunu bildirecek. Önceliği bu son testin deadline'a göre atıyoruz. En erkeni en yüksek öncelikli olarak belirliyoruz. Yeni gelen işin son testini daha erkense çalışanı kesiyoruz. Yani burada bir prentif yapıda söz konusu.
+
+272
+01:28:07,350 --> 01:28:27,140
+Periodic olmak zorunluluğumuz yok. İşlem süresinin sabit olması da gerekmiyor. Periodic olarak CPU utilization, birden küçük olan her kümede, yani çizer gireme mümkün. Tek işlemci çalışıyorsak, deadline'ımız ve T'mizin eşit olduğunu görüyoruz.
+
+273
+01:28:27,140 --> 01:28:34,740
+Şimdi bazı şeyler üççeye çevirdiği için belki zor anlaşılmaz gelebilir ben İngilizce'den söyleyeyim.
+
+274
+01:28:35,980 --> 01:28:44,050
+Pratikte uygulamada context switching ve interrupt latency maliyetleri nedeniyle burada da %7'e ulaşmak zor.
+
+275
+01:28:45,780 --> 01:28:50,280
+Aşırı yük altında bu algoritmada hangi görevini kaçıracağını öngöremediği durumlar var.
+
+276
+01:28:51,520 --> 01:28:52,400
+Örneklerine bakalım.
+
+277
+01:28:55,740 --> 01:28:59,150
+Şimdi rate monitoring az önce başarısız olmuştu.
+
+278
+01:28:59,150 --> 01:29:00,850
+Early deadline'a bakıyoruz.
+
+279
+01:29:02,170 --> 01:29:03,570
+T0 anındayız.
+
+280
+01:29:03,570 --> 01:29:35,960
+Bunun deadline'ı 50, p'yi de kabul ettik, bunun deadline'ı 80. Hangisi daha erken? p1 daha erken. Dolayısıyla p1'i önce aldık çalıştırdık. p1'i çalıştırdıktan sonra p2'ye sıra verdik. Şimdi şu aşamada 25 bitikten sonra 60'a kadar p2 kesintisiz çalıştı. Az öncekinde böyle bir şey yoktu dikkat ederseniz. Biraz durup biraz çalıştık.
+
+281
+01:29:35,960 --> 01:30:03,960
+Şimdi p1'in bir sonraki deadline'ı ne zaman? Mesela şuralarda baktığımızda p1'in bir sonraki deadline'ı yüzde gelecek. p2'nin deadline'ı 80'de. Bakın şu aşamada p1 öncelikliyken deadline nedeniyle çünkü bunun deadline'ı 50 idi. P1 öncelikli. Şuralarda burada burada burada burada p2 öncelikli hale geliyor. Öncelikler değişti. 80 olduğu için.
+
+282
+01:30:03,960 --> 01:30:37,400
+Burayı geçtikten sonra p1 zaten p2 tamamlanmış oldu p2'nin bir sonraki deadline ne zaman? işte 160'da p1'in bir sonraki deadline'ı 100'de. Burada artık bu önceki hale geliyor. Burada devam ediyor. Şuraya geldiğinde ilginç bir durum var. 15 birim çalıştı. Bu çalışma durumunda p1 geldi. p1'in deadline'ı daha yakın olduğu için burada. Bakın bu 80'den 160'a burada 150 var.
+
+283
+01:30:37,400 --> 01:30:46,990
+p1'i yine alıyorsunuz, çalıştırıyorsunuz, p2'yi kesiyorsunuz, burada devam ettiriyorsunuz ve bu şekilde bu akış devam edip gidiyor.
+
+284
+01:30:49,100 --> 01:30:55,960
+Bütün son teslimler, deadline'lar karşılandı mı? Karşılandı. CPU mesela nerelerde boş kaldı?
+
+285
+01:30:56,660 --> 01:31:02,720
+Şimdi sıfırdan 100'e kadar baktığımızda hemen hemen tamamen bile dolu.
+
+286
+01:31:02,720 --> 01:31:09,310
+Yani %100 kullandım. Sonra baktığımızda şu aralığı bir boşluk var. CPU utilization da gayet iyi.
+
+287
+01:31:09,310 --> 01:31:14,500
+Az önce rate monotonic başarısız oldukunda burada earliest deadline
+
+288
+01:31:14,500 --> 01:31:21,950
+Bakın ama burada çok algoritmanı trace ederken anlatırken bile şu zorluğu yaşıyorsun
+
+289
+01:31:21,950 --> 01:31:25,800
+Herhangi bir T anında örneğin şurayı çektim
+
+290
+01:31:25,800 --> 01:31:34,370
+Kimin çalışacağına karar vereceksek yani P2 çalışmaya devam etsin mi etmesin mi buna karar vermek için
+
+291
+01:31:34,370 --> 01:31:38,920
+Kimin deadline'ı daha yakın ona bakmamız gerekiyor
+
+292
+01:31:38,920 --> 01:31:44,770
+Mesela burada en azından şurada düşünün
+
+293
+01:31:44,770 --> 01:32:01,800
+15'i bitirdik 16'ya devam etsin mi etmesin mi? Çünkü 16'ya geldiğimde p1 de bir şey istiyor, p2 de bir şey istiyor. Ki p2 zaten çalışıyor durumda. Ne yapıyorsun? Deadline'larına bakıyorsun. Kimin deadline'ı daha önce? Bunu sürekli bu tarz durumlarda kontrol etmek gerekiyor.
+
+294
+01:32:01,800 --> 01:32:28,320
+earliest deadline'ın olduğu durumda bakın şurada %100 şey yoktu ama burada %100 kullanım örneği işte PS4, T2, PS6, T3 olan bir şey var. Yani aslında dikkat ederseniz şunlar arasında bir oranlama hani %50 oranlama olduğu durum işte tam anlamıyla biri buluyorsun. Rack monitoring ile yaptığınızda deadline'ı kaçırıyorsunuz. Çizel gelemeyi uzun uzun anlatmıyorum.
+
+295
+01:32:28,320 --> 01:32:59,660
+earliest deadline first yaptığınızda hem deadline'ları tutturuyorsunuz, kaçırmıyorsunuz hem de CPU utilization. Bakın burada da CPU utilization aynı. Burada da aynı yani yüzde yüz diyebiliriz. Ama deadline bunda kaçtığı için algoritma yani hard bir real time sistemse kabul değil. Early deadline first de bu kabul hale geliyor. Devam edelim. Şunlar özet halleri.
+
+296
+01:32:59,660 --> 01:33:25,620
+Şimdi bir diğer algoritma Deadline Monotonic Scheduling D'yi biz biraz önce p'ye eşit kabul etmiştik. Deadline p'den küçükse yani şu an geldik bir sonraki geleceğimiz yer burada. Deadline'ımızda işte buradan bir sonraki gelene kadar arada bir yerde bitirsek olur diyorduk.
+
+297
+01:33:25,620 --> 01:33:33,520
+Redmonting bunu varsayıyor. Ama gerçek hayat her zaman böyle değil. Ben şu an geldim.
+
+298
+01:33:33,520 --> 01:33:40,100
+21'im işlemme zamanım var. Hani burası periyodumun işte P diyelim.
+
+299
+01:33:40,100 --> 01:33:48,290
+T bu kadar burst yapacağım. Buradan da şuraya kadar işte şu kadar sürede de deadline'ım var.
+
+300
+01:33:48,290 --> 01:33:54,870
+Buraya kadar bitirmiş olmam lazım. Yani bana vereceksen şu aralarda bir yerde var burada kesin bitmesi lazım.
+
+301
+01:33:54,870 --> 01:34:29,620
+Bir sonraki periyodum da burada. Bakın bu D'nin P'den küçük olduğu durum. Göreli öncelik görevi, şurayı yanlış yazmışız. Son teslime göre verilir. D'si küçükse önceliği yüksek. Yani burada deadline'ı yine dikkat ediyoruz ama deadline periyoda eşit değil. Statik öncelikli algoritmalar için bu optimal olabiliyor. Mesela rate monotonik'te P'si 10'muş, T'si 3'müş, D'si 10'muş.
+
+302
+01:34:29,620 --> 01:34:33,180
+Ondan sonra 20'ymiş, 6'ymiş, 8'ymiş
+
+303
+01:34:33,180 --> 01:34:36,490
+Burada P2'ye öncelik veriyorsunuz
+
+304
+01:34:36,490 --> 01:34:39,970
+P2'ye öncelik verdiğimizde
+
+305
+01:34:39,970 --> 01:34:43,920
+Pardon P'ye öncelik veriyoruz
+
+306
+01:34:43,920 --> 01:34:45,800
+Rate monotonik bunu bu şekilde yapıyor
+
+307
+01:34:45,800 --> 01:34:48,840
+Deadline monotonik de tam tersinden gidiyoruz
+
+308
+01:34:48,840 --> 01:34:50,220
+Çünkü D'si daha küçük
+
+309
+01:34:50,220 --> 01:34:53,340
+Algoritmaları karşılaştırmalı olarak da eklemiştim
+
+310
+01:34:53,340 --> 01:34:56,590
+P1 ve P2 arasında
+
+311
+01:34:56,590 --> 01:34:58,790
+P2 daha öncelikli olduğu için bu gelecek
+
+312
+01:34:58,790 --> 01:35:00,700
+6 birim çalışacak
+
+313
+01:35:00,700 --> 01:35:29,830
+6 birim çalışırken p2'nin son teslimini deadline'ı sağlıyor muyuz? Sağlıyoruz. Sonra p1 geldi, ikisi de aynı anda geldi kabul edelim. Bir dakika [öğrenci] bakacağım. İkisi de aynı anda geldi kabul edelim. p1 onda gelecek. Onda geleceği için ve bunun deadline'ı da 10 olduğu için sağlamış oluyor. p1'i alıyorsunuz. Burada son teslimleri şey yapıyoruz.
+
+314
+01:35:29,830 --> 01:36:00,630
+Eğer hiçbir türlü konfirmasyon d küçük p'yi karşılamazsa ne oluyor? Yani o tarz bir şeyde yani muhtemelen şey ya işlemci sayısını arttıracaksın, hardware solution gibi bir şeye ihtiyaç var. Çünkü yani mevcut elindeki şartlar, donanım bunu fiziki olarak sağlayamıyorsa hardware solution de ancak bunu sözlersin. Anlatabildim mi?
+
+315
+01:36:00,630 --> 01:36:35,730
+yoksa yani düşün şey var uçağın var veya işte çok ciddi çalışan bir işte fabrikada bir hayati öneme sahip bir şey var. Burada yüzde yüz olarak bu şartı sağlayamıyorsan yani sonucu ciddi şeylere neden olacaktır şey oluyorsa hardware solution gibi şeylere ekstra ya işlem ünitesi koyarsın bir şey koyarsın öyle olabilir. Evet. Bu deadline monotonikte de rate monotonikten böyle bir avantaj var diyebiliriz.
+
+316
+01:36:35,850 --> 01:36:48,860
+devam edelim. Şimdi bu least lax the first veya minimum select dediğimiz şey boşluğu en az olan iş önce çalıştırılacak şekilde.
+
+317
+01:36:50,260 --> 01:36:58,060
+Boşluk işini ne kadar bekleyebileceğini söylüyor. Yani bu aslında şöyle yani deadline var ama bu iş şu kadar süre bekleyebilir.
+
+318
+01:36:58,060 --> 01:37:06,320
+Bu da deadline'dan şu anki zamanı çıkarıp kalan çalışma süresini de çıkarıp lax dediğimiz bir değer elde ediyorsunuz.
+
+319
+01:37:06,320 --> 01:37:16,420
+Örneğin deadline'ımız A için 10, kalan 8 birimlik süremiz var, t eşittir sıfır anındayız bulunduğumuz yer
+
+320
+01:37:16,420 --> 01:37:25,420
+Şimdi ben bulunduğum yerden 8 birim kadar daha kalan sürem var, 2 birim bir şeyimiz var, değerimiz var
+
+321
+01:37:25,420 --> 01:37:32,440
+Burada da son teslimimiz 9, kalan süremiz 2, yani 7 birimini hallettik
+
+322
+01:37:32,440 --> 01:38:03,690
+bu early deadline bunu seçerken LLF A'yı seçiyor. Şimdi çalışan işin laxity değeri sabit kalır. Bekleyenler iki azalır demişiz. Laxity'ler eşitlenince iki sürekli birbirini keser. Burada da öyle bir şey oluyor ki öyle bir duruma geliyorsunuz. İkisinin de laxity değeri eşit olabiliyor. O zaman bu birbirini kesen, birbirini durduran trashing dediğimiz çöp toplama şeyi.
+
+323
+01:38:03,690 --> 01:38:35,710
+tek işlemcide optimal olabiliyor ama çok sık şimdi biz buradaki yaptığımız bütün işlemlerde context switching'i birazcık devre dışı bıraktık. Çok sık context switching olan şeylerde bir de her an lax hesaplama maliyeti var. Bu dikkate alınması lazım. Teorik olarak çok işlemcil sistemlerde daha anlamlıdır denmiş. Bunun tabii örneği yok arkadaşlar. Örnek illa ki zorlarsanız yapılır.
+
+324
+01:38:35,710 --> 01:39:09,900
+Şimdi bir de kitabımızda anlatılan proportional orantılı paylaşım. Hani CPU burst olarak düşündüğümüzde A 50 birim işlem gerektiriyor, B'ye bu kadar, C'ye bu kadar gerektiriyor. O zaman herkesin ihtiyacı kadar bir şeyle öncelik verelim. Yani bu da aslında öncelik durumu. En pay alan bir uygulama toplam CPU süresinin şu kadarlık oranını garantilecek. İşte 100 payınız var. A'ya %50, B'ye %15, %15, C'ye %20 veriyorsunuz.
+
+325
+01:39:09,980 --> 01:39:38,780
+Burada baktığın zaman dağıtılmamış kadar %15'lik bir boş alıyor. Yani bir CPU utilization'da böyle bir durum var. Örneğin yeni bir D geldi 30 pay istendi. 115 bu zamanlayıcı garanti edemediği için bu payı şey yapıyor ama bu tarz durumda CPU garanti edilebilir. İşte bu tarz bir şeyde yeni bir şey geldiğinde boşluk miktarınızı dengeleyebiliyorsanız olabiliyor veya yeniden orantılama yapmanız lazım.
+
+326
+01:39:38,780 --> 01:40:10,670
+Şimdi POSIX içerisinde bunu Ferhat Bey çok çok detaylı anlattı. Bunlara geçiyorum. Real-time threadler için sınıflama, scheduling sınıfları var arkadaşlar. First come first orbit kuyruğu, round robin kuyruğu ve sisteme bağlı system dependent olarak yapan zamanlamalar söz konusu. Bu şekilde scheduler'larınızı kodlamayla da ayarlayabiliyorsunuz tabi işletim sistemi yazarken.
+
+327
+01:40:10,670 --> 01:40:47,660
+Şimdi priority inversion, priority inheritance dediğimiz önemli bir şey var. Şimdi bu nedir? Bir kural. 97 yılında Mars Pathfinder aracı var. Bunu okuyabilirsiniz. Kabul edelim ki öncelik atadık proseslere. Real time sistemler. Burada şöyle bir şey oluyor. Önceliğin terslenmesi priority inversion sorunu dediğimiz. Örneğin yüksek öncelikli bir prosesimiz var. Buna high, high dedik.
+
+328
+01:40:47,660 --> 01:40:59,780
+high düşük öncelikli bir sürecin tuttuğu yani lobun tuttuğu semaforu bekliyor. Bunlar birbiriyle sonuçta beraber iş yapan prosesler dedik.
+
+329
+01:41:01,190 --> 01:41:17,640
+High lobun elinde olan bir kaynağı bekliyor. Şimdi bu olabilir mi? Olabilir. Yani lob şu an bir şekilde işlemciye sahip oldu veya bir kaynağı semafora sahip oldu.
+
+330
+01:41:17,640 --> 01:41:47,980
+onu elinde tutuyor onunla işlemlerine devam ediyor. O bitirecek sonra high onun elindeki kaynağı alacak bakın inter-process communication var, process senkronizasyon var bu olayda. Böyle bir durumdayız, senaryodayız. Bu işlem yapılırken kabul edelim ki bu ikisi arasında orta öncelikli bir M prosesi veya thread'i CPU'yu ele geçiriyor. Scheduling mantığından kaynaklı olabilir, başka şeyden olabilir.
+
+331
+01:41:47,980 --> 01:42:20,320
+low'un çalışmasını engelliyor. Şimdi CPU'da M var. Low CPU'da değil. Semaphore'u elinde tutuyor ama CPU'ya sahip değil. CPU'ya sahip olamadığı için işlemlerini devam ettiremiyor ve semafor'u elindeki bulunduğu kaynağı release edemiyor, bırakamıyor. Hatırlayın semafor kodunu. Dolayısıyla ne olmuş oluyor? M dolaylı yoldan H'ı bloke etmiş oluyor.
+
+332
+01:42:20,320 --> 01:42:41,590
+Yani low işine devam etse sıkıntı olmayacak ve devam edecek, semaforu teslim edecek, semaforu daha sonra high bir şekilde elde edecek, sistem bu şekilde bloklanmış oluyor, işte Mars Pathfinder meselesi, detayını, tarihi olayı okuyun arkadaşlar
+
+333
+01:42:41,590 --> 01:42:56,720
+Burada bir priority'lerden kaynaklı olarak sıkıntı var, peki bunu nasıl çözmüşler? Priority'yi inverse ederek, yüksek öncelikli bir süreç, gerektiği zaman düşük öncelikle
+
+334
+01:42:56,720 --> 01:43:19,880
+veya düşük öncelikli bir süreci gerektiği zaman yüksek öncelikli. Yani bu geçici olarak priority'leri tersleyerek ne yapıyorsunuz bu problemi daha sonra çözüm bulunduklar ama ilk durumda bu problem bir sıkıntı oluşturmuş. Mesela priority inheritance yokken ve varken ne olduğu durum?
+
+335
+01:43:19,880 --> 01:43:56,480
+işte low var, medium var, high var. Low çalışıyor. Medium bunu işlemciyi ele geçiriyor. Sonra tabi bu şeyler priority değerleri gibi düşünebilirsiniz arkadaşlar. Gerçi priority değerleri değil de. Sonra medium çıkıyor tekrar low çalışıyor. O süreçte bakın ne oldu? Daha yüksek öncelikli bir proses beklemiş oluyor. Öncelikli kalıtım priority inheritance dediğimiz şeyle ne yapıyorsunuz?
+
+336
+01:43:56,480 --> 01:43:59,960
+priority inversion sorunu bu şekilde çözebilirsiniz.
+
+337
+01:44:01,280 --> 01:44:02,060
+Low çalışıyor.
+
+338
+01:44:03,490 --> 01:44:07,200
+Şurada bu bekleme süresini, burada tabi ikisini de bekliyor.
+
+339
+01:44:09,800 --> 01:44:13,840
+Priority inheritance yaparak, kalıtım yaparak ne yapıyorsunuz?
+
+340
+01:44:13,880 --> 01:44:15,120
+Biri önceliğe alıyorsunuz.
+
+341
+01:44:16,220 --> 01:44:18,160
+Ondan sonra devam edip gidiyor.
+
+342
+01:44:20,810 --> 01:44:25,150
+L kilidi tutarken bir de demiş ki H ve M gelir.
+
+343
+01:44:25,150 --> 01:44:27,970
+Kalıtım yokken M, L'yi keser, H uzun süre bekler.
+
+344
+01:44:28,490 --> 01:44:32,710
+Kalıtım burada bu bekleme süresini azaltıyor.
+
+345
+01:44:33,170 --> 01:44:41,810
+iş bitince tekrardan öncelikler eski haline geri dönüyor. İlla ki öncelikler değişecek değil. Sürekli kalacak değil.
+
+346
+01:44:41,810 --> 01:44:49,600
+Evet arkadaşlar, real time scheduling konusunda bahsettiğimiz algoritmalar ve ekstra kriterler.
+
+347
+01:44:49,600 --> 01:45:01,700
+Yani dersin ilk slide'larında bahsettiğimiz CPU utilization gibi gibi, throughput, waiting time gibi kriterleri dışında ekstra kriterler olduğunu ve bunların neler olabileceğini söyledik.
+
+348
+01:45:01,700 --> 01:45:11,390
+Mesela burada az önce [öğrenci] söyledi de p1, p2, p3 tabi bu bir şey simülasyon gibi düşünebilirsiniz.
+
+349
+01:45:11,390 --> 01:45:26,500
+Burada yapalım. Yani proseslerin burada değerlerini değiştirip işte rate monotonic mi, işte EDP mi, bunları böyle oyun oynar gibi yapacağınız bir şey hazırlamıştım.
+
+350
+01:45:26,500 --> 01:45:34,110
+Böyle bakın herhangi bir durumda mesela bakın son teslimler karşılandı demiş.
+
+351
+01:45:34,110 --> 01:45:41,590
+Mesela deadline'ını burada ayarlayabiliyorsunuz şöyle bir tane bozalım da kötü çılgın.
+
+352
+01:45:41,590 --> 01:45:50,770
+Evet mesela bakın şöyle olduğunda son teslimlerin kaçtığını gibi gibi farklı algoritmalarla kıyaslayan bir şey.
+
+353
+01:45:50,770 --> 01:45:53,490
+Tabi burada 4 tane prosese kadar imkan verdim.
+
+354
+01:45:53,490 --> 01:46:27,620
+Zaten şey [öğrenci] söylediğin yani burada bunu istediğiniz gibi çözebileceksin yani paylaşınca bu bir HTML yani ekstra bir kuruluma gerek yok incelersiniz algoritmaları karşılayın ama şunu garanti etmiyorum arkada çalışan algoritmalar inşallah doğru duyan yapay zeka ile yaptım ama sonuçta yani her durumu hani bu deadline algoritmalarının çalıştığını da ben garanti etmiyorum onu da söyleyeyim illa ki bir yerlerde sonuçta yapay zeka da bazen yanlış yapabiliyor
+
+355
+01:46:27,620 --> 01:46:59,140
+ama derse bir ekstra hazırlık olsun. Çünkü dersin slide'ları bazı durumlarda özellikle bu konuda çok soyut gidiyor. Anlaşılırlığı zor. Herhalde bu biraz daha faydalı olmuştur. Şurada da birkaç tane örnek soru bıraktım. Buna bakarsınız. Ders notlarının olduğu klasüre bunu yükleyeceğim. Şeyleri incelemeniz için. Şimdi geliyorum slide'ıma. Şunlardan bahsettikten sonra buradaki tamamen her şey arkadaşlar,
+
+356
+01:46:59,140 --> 01:47:05,980
+İşte rate monotonic, deadline'ın missing olduğu durum. Yani buradaki örnektense şeydeki örnek daha mantıklı.
+
+357
+01:47:06,600 --> 01:47:23,070
+Early deadline first, proportional scheduling, real time, postx örneğimiz var. Mesela buradaki örneğe baktığımızda hangi process, hangi pardon buradaki threadlerin hangi scheduling mantığında çalıştığını işte printflerle ekrana bastırabiliyorsunuz.
+
+358
+01:47:23,070 --> 01:47:54,910
+yani kodu çalıştırmak çok zor değil direkt kopyala yapıştır yapıp çalıştırın. İşletim sistemi örneklerinden hızlıca bahsedeceğim. Dersin sonunda da yaklaşıyoruz. Şimdi Linux 2.5 öncesi ve işte 2.6 sonrası aslında burada bir priority basic round robin de içeren bir şey kullanıyor. Şimdi 2.5 constant order dediğimiz O1 scheduling time ile çalışan bir şeyi 2.5 ve sonrasında bir
+
+359
+01:47:54,910 --> 01:48:11,660
+planlama algoritması şey yapmış, önceliklere göre çalışıyor, öncelikleri işte real time olanları 0'dan 99'a veya onun dışındakileri 100'den 100'a kadar farklı öncelik seviyelerini gösteren bir mantık kullanmışlar.
+
+360
+01:48:13,400 --> 01:48:27,860
+Bazı durumlarda iyi çalıştığı daha sonra güncellendiği söyleniyor işte 2.6 ve sonrası completely fair schedule dediğimiz yine priority based ama burada şey biraz farklılaşıyor.
+
+361
+01:48:27,860 --> 01:48:31,730
+mekanizmalar birazcık farklılaşıyor.
+
+362
+01:48:31,830 --> 01:48:33,930
+Yani ekstra çözüm yöntemleri sunmuşlar.
+
+363
+01:48:34,010 --> 01:48:35,870
+Önceki tecrübelerinden kaynaklı olarak.
+
+364
+01:48:35,990 --> 01:48:39,640
+Sonuçta bakın bu bir şey arkadaşlar.
+
+365
+01:48:40,400 --> 01:48:43,580
+Bir süreç, bir yaklaşım önce benimseniyor.
+
+366
+01:48:44,330 --> 01:48:46,510
+Geçenlerde işte Ferhat Bey de anlattı.
+
+367
+01:48:46,510 --> 01:48:49,960
+Yani hatta Ferhat Bey çok güzel bir kelime kullandı.
+
+368
+01:48:50,040 --> 01:48:52,120
+O kelimenin üzerinde birazdan konuşacağız.
+
+369
+01:48:52,280 --> 01:48:53,160
+Protokol dedi.
+
+370
+01:48:54,650 --> 01:48:55,950
+Yani bu bir algoritma değil.
+
+371
+01:48:56,150 --> 01:48:58,210
+Sadece hadi kodu yazdım çalışsın değil.
+
+372
+01:48:58,210 --> 01:49:04,290
+Yani yapıyorsun, yeni yeni ihtiyaçlar duyuyorsun, sonuçta yazılım yapıyorsun, bu bir program da değil sadece
+
+373
+01:49:04,290 --> 01:49:12,900
+Belli protokoller güncellenebiliyor, yani önceden doğru kabul ettiğin şey şu an yanlış veya eksik
+
+374
+01:49:12,900 --> 01:49:16,600
+Kendini buna göre güncelliyorsun ve bu süreç böyle sürekli devam ediyor
+
+375
+01:49:16,600 --> 01:49:22,160
+Ama biz dersin başında işte first come first forward da bir yöntem, scheduling de
+
+376
+01:49:22,160 --> 01:49:26,900
+Öncelik de bir yöntem, round robin de bir yöntem, sonra bunların karmaşık hali de bir yöntem
+
+377
+01:49:26,900 --> 01:49:57,410
+bakın bu karmaşık hallerinin örneklerini burada görebiliyoruz. İşte burada cfs'in performansını en iyileştirmek için red black tree'lerden falan faydalandıklarına işin biraz hikaye tarafı var. Hangi priority değerlerinin olduğunu gösteriyor. Windows'da yine priority based ve printable scheduling görülüyor. Hatta Windows'da bunu şöyle test manager'ı açabilirsem bunu şuradan gösterebiliriz.
+
+378
+01:49:57,410 --> 01:50:52,840
+Windows 11'de resource following, yine hakka. Burada bunların priority bilgilerini ekleyebiliyorduk arkadaşlar da. Diğerlerde bunun bir şeyi var yani bunu real time falan yapabiliyorsunuz. Performance olabilir, app story yok. Details. Nerede details? Soldaki menü. Sesli söylerseniz. Ha şurada belki. Ha evet bakın. Set priority dediğimiz. Bakın set affinity dediğimiz bir şey var.
+
+379
+01:50:53,120 --> 01:51:20,080
+diyor ki ben bu az önce Affinity'yi söylemiştim bu prosesi sadece CPU 0'da çalışsın istiyor. Ona göre bellek ve şey ayarlaması yapılabiliyor. Set priority. Bunun ekstra mesela şeyleri de var gerekirse bir ara dersi bununla doldurmayalım. Burada dispatcher'ın adı kendi scheduler bakın.
+
+380
+01:51:20,080 --> 01:51:52,010
+Karat Bey geçenlerde proses kavramına derste ne dedi arkadaşlar? Proses'e karşılık bir şey söylemişti. Arink 630'da proses'in adı ne dedi? Burada olanlarınız var. Teşekkür ederim. Partition demişti. Partition'ı normal işletim sistemi kitaplarına bakarsanız, bizim ana kaynaklarımız belli.
+
+381
+01:51:52,010 --> 01:52:22,180
+disk'in partition'ı anlaştılar ama orada isimlendirme çok çok değişik. Yerine göre job da diyorsun, test de diyorsun, process de diyorsun, thread de diyorsun, partition da diyorsun. Burada da Windows demiş ki bizim scheduler'ımızın adı dispatcher olsun. Yani isim vermekte hiçbir engel yok. Ama nasıl çalıştığını işte preemptive ve priority basis çalışıyor. Şu az önce gösterdiğimiz önceliklerin kendi içinde 31 tane variable öncelik klası var.
+
+382
+01:52:22,280 --> 01:52:56,260
+gibi gibi bunları devam ettirebiliriz. Şu partitionların ne olduğunu işte real time high above normal gibi bunların bir matrisi var. Ya ezberlenecek şeyler değil. Sonra Solaris'e giriyor. Şimdi son olarak şunlardan bahsedip biraz da sınavla alakalı konuşup dersi tamamlayacağız. Peki bu algoritmalar acaba bir işletim sistemi tarafından dersin başından beri konuştuğumuz algoritmalar neye göre değerlendirilecek?
+
+383
+01:52:56,260 --> 01:53:22,100
+bazı kriterle söyledik de burada konunun genelini slide'da toparlayan bir şey. Bir kere bir tecrübe ve deneysel çalışmalarla, deneyanla bir şeyler elde edersiniz. Özellikle real time bir sistemde çalışan gereksinimleri ne kadar karşıladığına bakarsın, gözlem yaparsın. Bu gözlemleri de desteklemek için deterministik modellere ihtiyacın var. Deterministik kriterlere ihtiyacın var bu modellerde.
+
+384
+01:53:22,100 --> 01:53:51,990
+İşte bizim bahsettiğimiz dersin başında konuştuğumuz average waiting time, turnaround time, CPU utilization gibi kriterleri ne yaparsın? Test edersin. Testi nasıl yapacağız? Burada test case'leri oluşturuluyor arkadaşlar. Bir işletim sistemi yayına almadan önce farklı prosesler ve farklı burst site'lerle veriler var. Bunların acaba optimum değeri nedir? Eksik olan, sıkıntı olan bir şey var mı?
+
+385
+01:53:51,990 --> 01:54:19,810
+veya scheduling yapalım derken bunun bir sonraki konusu deadline. Deadline başta olmak üzere veya servition başta olmak üzere acaba ne sorunlar meydana geliyor? Bunların hepsini etraflıca test etmek gerekiyor. Sadece waiting time, turnaround time değil. Bu test case'leri sonucunda biz analitik değerlendirme imkanımız oluyor. Mesela burada en basit haliyle dersin kitabında demiş ki böyle bir tek bir verimiz var. Tek bir veri ama içinde beş tane proses var.
+
+386
+01:54:19,810 --> 01:54:35,670
+Bunu ben waiting time'ı kısas alarak, average waiting time'ı tek bir kriter olarak alsaydım, first come first robot 28, non-prem to scp 13, round robin 23 elde ediyormuş.
+
+387
+01:54:36,640 --> 01:54:48,040
+Buna şey eklersin, turn around time'ı eklersin, diğerlerini eklersin ve buna göre ortak bir, yani hepsinin içerisinden en iyisi ne olabilir veya en uygunu ne olabilir bunu seçme imkanı olabiliyor.
+
+388
+01:54:48,040 --> 01:55:21,520
+tabi seçilen kuyrukların modelleri var eğer multi level feedback queue gibi şey kullanıyorsanız farklı kuyruklar seçmeniz gerekiyor. Bir diğer kriter de little formula bizim kuyruğumuzun ortalama uzunluğu neyse kuyruktaki ortalama bekleme süresi w ise lambda ne olacak? Average ortalama ulaşma süresi kuyruktaki gibi şey olacak ve burada little low dediğimiz stabil bir durumda hani değişken
+
+389
+01:55:21,520 --> 01:55:36,360
+olmadığı durumda. Prosesler, kuyruktan ayrılan prosesler şu eşitliği sağlaması lazım. Bu skelinik algoritmalarının ve dağılımların,
+
+390
+01:55:36,480 --> 01:55:47,880
+kuyruğa ulaşma dağılımlarının bir şeyini gösteren bir eşitlik. Mesela ortalama 7 tane prosesimiz var, saniyede ulaşan 7 tane prosesimiz var.
+
+391
+01:55:47,880 --> 01:56:22,620
+ve 14 tane proseste kuyrukta. O zaman neyi sağlaması lazım? Kağıt üzerinde. Ortalama bekleme süresi, proses başına 2 saniye olacak. Sizin algoritmalarınız bu kriteri sağlıyorsa mesela bu şarttan geçti diyebilirsiniz. Bir diğer şey de bu kuyruklama modelleri olduğu için aslında simülasyonlar yapılıyor. Bu simülasyonlar da genel olarak bu sketching algoritmaları veya
+
+392
+01:56:22,620 --> 01:56:32,220
+veya işte belli kriterleri test case'leri ile sürekli deneyler yapıyorsunuz yani çalıştırıyorsunuz gerçeği almadan önce real time ile real time veya normal
+
+393
+01:56:32,220 --> 01:56:41,690
+buradan elde edilen değerlerle bir başarım kriteri burada da random number generator gibi hani öyle bir olmayan
+
+394
+01:56:41,690 --> 01:56:51,840
+proses ve o prosesin burst time gibi farklı değerleri kullanarak şeyler gerçekleşiyor bu kısım çok şey değil işte
+
+395
+01:56:51,840 --> 01:57:20,300
+bakın burada bir simülasyonla first come first service, short job first'in ve round robin CPU ne kadar kullanılmış, I.O. ne kadar yapılmış böyle bir execution yaptırtıp sürekli deneyip buna bir sonuç. Mesela bu yapay zekanın geldiği yerde de böyle. Şu an yapay zeka dersinde gelecek dönem göreceksiniz de mesela bir şey vardı.
+
+396
+01:57:20,300 --> 01:57:46,310
+satranç oynayan Alphaziro'ydu galiba. Yapay zeka var. O hale nasıl geliyor? Sürekli böyle birçok şey oyun oynaya oynaya kendine tecrübe edindiriyor. Ama bunu simülasyonla çok fazla yaptırıyorsunuz. Hani Kasparov 7 adım sonrasını düşünebilirken yanılmıyorsam işte tarihi detayları bazen unutuyoruz.
+
+397
+01:57:46,310 --> 01:57:50,350
+şey 20 adım sonrasını düşürebilecek hale geliyor.
+
+398
+01:57:50,450 --> 01:57:52,190
+Alfa zero eğer yanlış değilsem.
+
+399
+01:57:52,310 --> 01:57:53,370
+O kursunuzu yaparsınız.
+
+400
+01:57:53,870 --> 01:57:56,120
+Bunun şey şu, yolu şu.
+
+401
+01:57:57,090 --> 01:58:00,740
+O kadar çok Monte Carlo simülasyonları falan da deniyor buna.
+
+402
+01:58:00,740 --> 01:58:07,080
+Deneme yapılmış ve o denemeden elde edilen tecrübe öğretilmiş ki sanki gerçekmiş gibi oluyor.
+
+403
+01:58:07,860 --> 01:58:09,940
+Hatta bunun bir başka örneğini de şöyle söyleyelim.
+
+404
+01:58:10,660 --> 01:58:11,880
+Bir dart tahtası var.
+
+405
+01:58:13,920 --> 01:58:16,760
+Hani bir birim çember gibi düşünebilirsiniz bu dart tahtasını.
+
+406
+01:58:16,760 --> 01:58:23,490
+bir de bu dart tahtasının etrafında tahtanın olduğu köşeyi düşünen bir kare, birim kare diyelim ona da.
+
+407
+01:58:24,120 --> 01:58:25,420
+Çok düzgün çizemedim belki ama.
+
+408
+01:58:27,880 --> 01:58:34,020
+Şimdi siz bu dart tahtasına birim çember ve birim kare atış yapıyorsunuz.
+
+409
+01:58:34,440 --> 01:58:36,360
+Sürekli sonsuz defa atış yaptınız.
+
+410
+01:58:37,740 --> 01:58:42,600
+Sonsuz defa atış yaptığınızda dart tahtasının içine düşenlere D diyelim.
+
+411
+01:58:43,860 --> 01:58:46,820
+Dışına düşenlere tabii tahtayı vurduğunuzu kabul ediyoruz.
+
+412
+01:58:46,820 --> 01:58:49,180
+Yani sıfırla bir arasında rastgele sayılar üretin.
+
+413
+01:58:49,180 --> 01:58:57,500
+ürettiğiniz rastgele sayılar ya tahtanın birim çemberin içine ya da birim çemberin dışındaki birim karenin içerisine düşecek.
+
+414
+01:58:57,560 --> 01:58:58,500
+Onlara da n diyelim.
+
+415
+01:58:59,450 --> 01:59:03,300
+Bunu çok yüksek oranda yaptığımızda bu oran pi sayısına yaklaşıyor.
+
+416
+01:59:03,520 --> 01:59:04,180
+3.14.
+
+417
+01:59:04,940 --> 01:59:05,620
+İspatı var.
+
+418
+01:59:06,520 --> 01:59:14,520
+Aynen burada olduğu gibi bu tarz problemlerde de çok fazla simülasyon denemeleriyle bir iyileştirme yapıltıyor.
+
+419
+01:59:14,520 --> 01:59:17,360
+Zaman zaman bu iyileştirme tabii ki yenilenebiliyor.
+
+420
+01:59:18,160 --> 01:59:19,340
+Sorumuz var mı arkadaşlar?
+
+421
+01:59:19,340 --> 01:59:55,920
+biraz daha bekleteceğim ondan sonra 5 dakikada sizden sabır bekliyorum. Şimdi prosesleri ikinci hafta create ettik forkla bilmem neyle. Interprocess communication yöntemleriyle işte shared memory veya işte message passing yöntemleriyle haberleştirdik. Sonra bu işlemleri yaparken haberleştirirken senkronizasyon ihtiyacı doğdu. Doğdu. Critical section meselesinden kaynaklı olarak. Bir şekilde o senkronizasyonu sağladık. Bu işlemleri yaparken elbette prosesi bir skeçte
+
+422
+01:59:55,920 --> 02:00:07,130
+schedule yapmamız gerekti. Çünkü işlemci kullanacaklardı. CPU scheduling yapma gerekliliği doğdu. Onu da yaptık. Hem schedule etmede hem haberleşmede hem
+
+423
+02:00:07,130 --> 02:00:18,780
+synchronize etmede bazı şeyleri yanlış yapıyorsak olabilecek doğal konuş deadlock. Deadlock ayrıca konu olarak anlatacağım da sınavda gelecek hafta sınavımız olduğu için bu işin olayının kısa bir
+
+424
+02:00:18,780 --> 02:00:53,590
+özetini bahsedeyim. Deadlock, proseslerin belli bir duruma gelip o durumdan daha ileri duruma gelememiş. Yani bir aslında wait durumu alıyorsunuz. O wait durumdan hiç kimse çıkamıyor. Birbirini bekleme durumları var ve bu deadlock'ın dört tane ana şartı var. Eğer mutual exclusion durumu varsa bir kaynağı, paylaşılan bir kaynağı, belirli bir zamanda tek bir proses tutabiliyorsa, bakın bir kaynaktan bahsediyoruz. Mesela işlenmiş.
+
+425
+02:00:53,590 --> 02:01:02,170
+bir prosesin sahip olduğu bir kaynağı öbür prosesle ihtiyaç duyuyorsa ve o ihtiyaçtan kaynaklı olarak bekliyorsa
+
+426
+02:01:02,170 --> 02:01:04,890
+işlemciyi birisi kullanıyor öbürü o işlemciyi bekliyor
+
+427
+02:01:04,890 --> 02:01:07,490
+semaforu birisi kullanıyor öbürü o semaforu bekliyor
+
+428
+02:01:07,490 --> 02:01:16,320
+ve proseslerin bir kaynağı bulatması için gönüllü bir yöntem sunulmuşsa
+
+429
+02:01:16,320 --> 02:01:19,100
+ben işlemciyi ancak gönüllü olarak bırakabilirim
+
+430
+02:01:19,100 --> 02:01:21,500
+semaforu ancak gönüllü olarak bırakabilirim
+
+431
+02:01:21,500 --> 02:01:22,520
+böyle bir durum varsa
+
+432
+02:01:22,520 --> 02:01:33,220
+ve yine aynı şekilde p0 bir şekilde p1 bekliyor, p1, p2 bekliyor, p2, p3 bekliyor, p3, p4 bekliyor, p4 de p0 bekliyor.
+
+433
+02:01:33,320 --> 02:01:42,470
+Bunu genişletebilirsiniz. Kaynakları bekleme açısından böyle bir döngüsel bir durum varsa bakın bu haberleşmeden kaynaklı olabilir.
+
+434
+02:01:43,250 --> 02:01:51,320
+Senkronizasyondan kaynaklı olabilir. Scheduling'den kaynaklı olabilir. Bu 4 şartın 4'ü de aynı anda meydana geliyorsa deadlock oluşuyor.
+
+435
+02:01:51,320 --> 02:02:36,650
+Bunun örneklerini özellikle semaphorda verdim. Orada bir deadlock durumu olabiliyordu. Ve bu deadlock olduğunda şimdi işletim sistemleri demiş ki ben bu deadlock'ı acaba nasıl çözerim? Bir dakika neredeydi o? Saniye arkadaşlar. Şunu geçiyorum. Deadlock'ı ya önleyeceğim, deadlock'tan kaçınacağım. Bu bir çözüm mü çözüm? Detayları burada var sonra bakacağız.
+
+436
+02:02:36,650 --> 02:02:50,650
+deadlock nasıl önlenir, deadlock'tan nasıl kaçınılır. Fakat bu işi yaparken, şimdi scheduling'de bir işlem maliyeti o kadar detaydan bahsettik.
+
+437
+02:02:51,530 --> 02:02:59,830
+Deadlock'ı önlemekten veya deadlock'tan kaçınırken ortaya konan maliyet çaba, hani attığın taş ürküttüğün kuşa değmiyor denir ya,
+
+438
+02:03:00,130 --> 02:03:11,450
+aramızda yabancı varsa belki bunu anlamayacak ama geride kalan çoğumuzu anlar. Deadlock'ı önleme veya deadlock'tan kaçınmak için gerçekleştirilen algoritmik maliyet çok pahalıya
+
+439
+02:03:11,450 --> 02:03:46,900
+mal olmuş. O zaman demişler ki biz deadlock detection'ı da geçelim. Deadlock'ı ignore edelim. Nasıl ignore edelim? Ben işletim sistemi olarak bakın buraya kadarki olay hep şey şu 45 slide'lık şeyin hepsinde. Deadlock nasıl önlenir? Deadlock'tan nasıl kaçınır? Deadlock'ı hani oldu, deadlock olduktan sonra deadlock'tan nasıl kurtulunur? Bunlarla hikaye, kağıt üzerindeki hikayeler. Belki 70-80 yıllık işletim sistemi geliştirme,
+
+440
+02:03:46,900 --> 02:04:18,930
+tecrübesi demiş ki biz deadlock'ı tamamen göz ardı edeceğiz. Nasıl göz ardı edeceğiz? Ben kernel olarak, işletim sisteminin çekirdeği olarak, işletim sistemi servisleri olarak, deadlock'ın olmayacağı şekilde işimi doğru düzgün yapacağım. Interprocess communication'ı, scheduling'i, ondan sonra ne bileyim, proseslerin senkronizasyonu, doğru düzgün işimi yapacağım. Kullanıcı prosesleri, kendisi deadlock olursa onların bileceği şey. Ben işletim sistemi olarak görevim sistemi olabildiğince light kullandırmak,
+
+441
+02:04:18,930 --> 02:04:26,090
+kaynakları iyi yönetmek, deadlock olduğunda veya deadlock'ı önlemek için yapacağın maliyet sistemi kötü kullanmama neden oluyor.
+
+442
+02:04:26,550 --> 02:04:35,100
+Sistemi yoruyor. Dolayısıyla kernel'ın tasarımında deadlock olmayacağını farz ederek ne yapıyor? Bir tasarım gerçekleşiyor.
+
+443
+02:04:35,100 --> 02:04:41,880
+Ama senin user prosesin kilitleniyorsa, deadlock'a neden oluyorsa orada da diyor ki sen kendi başının çaresine bak kodunu revize et.
+
+444
+02:04:42,910 --> 02:04:48,530
+Deadlock'ın ignore edilmesi, deadlock'la baş edilmeye gerek duyulmaması meselesi.
+
+445
+02:04:48,530 --> 02:04:56,210
+4 tane şartın 4'ü olursa deadlock oluyor. O zaman o şartlardan bir tanesini kırarsan deadlock olmaz.
+
+446
+02:04:57,140 --> 02:05:01,720
+Code yazarken doğru düzgün code yaz demişler ve buna göre bir şey yapmışlar.
+
+447
+02:05:01,720 --> 02:05:08,720
+Tabi kernel o 4 şartın 4'ünü de sağlayacak şekilde deadlock olmayacak şekilde sağlam yazılması gerekiyor.
+
+448
+02:05:08,840 --> 02:05:13,960
+Zaten işletim sistemleri zaman içerisinde deadlock nedeniyle güncelleme aldıkları oluyor.
+
+449
+02:05:13,960 --> 02:05:19,390
+Deadlock konusunu sınavdan sonra yine ayrıca detaylandıracağım ama bu anlattığım genel anlayış,
+
+450
+02:05:19,810 --> 02:05:26,030
+Deadlock'ın şartları ve Deadlock'la neden baş edilmemesinin nedeni, neden baş edilmediği,
+
+451
+02:05:26,360 --> 02:05:30,860
+kısaca bunu söylemiş olalım. Şimdi sınavla alakalı da bahsedip bitireceğim. Şimdi sınavımız test olacak arkadaşlar.
+
+452
+02:05:31,750 --> 02:05:40,860
+Pazar testi günü saat 5'e ayarlandı biliyorum ve bu gördüğümüz Deadlock'ın kısa özeti dahil olmak üzere
+
+453
+02:05:40,860 --> 02:05:42,740
+birinci vize konularını kapsayacak.
+
+454
+02:05:43,490 --> 02:05:45,550
+Şimdi testimiz çoktan çok seçmeli.
+
+455
+02:05:46,390 --> 02:05:47,970
+Bu mantığı birazcık anlatalım.
+
+456
+02:05:48,070 --> 02:05:49,710
+Sorunuz varsa alayım ondan sonra dersi bitireceğim.
+
+457
+02:05:50,270 --> 02:05:52,010
+Kabul edelim ki 5 tane seçeneğimiz var.
+
+458
+02:05:52,860 --> 02:05:55,020
+Bazen 4 doluyor da ben 5 üzerinden örnek vereyim.
+
+459
+02:05:56,780 --> 02:06:02,400
+Doğru cevaplarımız bu ve bu yani A ve B, A ve C doğru cevap olsun.
+
+460
+02:06:03,240 --> 02:06:09,080
+Siz A'yı seçerseniz 2 taneden 1 tanesini seçtiğiniz için buradan %50 puan alıyorsunuz.
+
+461
+02:06:09,080 --> 02:06:10,140
+Örneğin soru 5 puan.
+
+462
+02:06:11,230 --> 02:06:13,210
+A'yı seçtiğinizde 2,5 puan alıyorsunuz.
+
+463
+02:06:13,390 --> 02:06:35,440
+A ve C'yi seçerseniz 5 puan alıyorsunuz. Ama A, C dışında A, B, C seçtiniz. Buradan 0 ya da eksi puan alacaksınız. Eksi puanı yanlış doğruyu götürür. 4 yanlış bir doğruyu, 5 yanlış bir doğruyu götürür. Bunu diğer grupla kesinleştirmedik. Onun için şu an en az 0 puan diyorum.
+
+464
+02:06:35,440 --> 02:07:01,020
+Burada şöyle mantıksız sorular oluyor. Hocam işte yani bir tane en azından doğru seçeneği işaretlemişiz. Ona puan verseydiniz. Yani A, B ve C'ye işaretledim. Tamam bunu da işaretledim. Bari bundan biraz puan alalım. O zaman herkes her işareti seçeneği işaretler. Onun da işin içinden çıkılmaz. Bu mantıksız bir istek. Onun için böyle bir isteği zaten kabul etmiyoruz. Yani kabul edilecek bir şey değil.
+
+465
+02:07:01,020 --> 02:07:33,590
+Sırayla geliyorum arkadaşlar. Sorunuz varsa alacağım. Dolayısıyla seçeneklerimiz çoktan çok seçmeli. Mantık bu. Herhangi bir sorunun 3 tane doğru cevabı olabilir. 5 tane seçenekten 5'i de doğru olabilir. 1'i de doğru olabilir. Burada hedefimiz doğruyu doğru bilmek, yanlışı sallamamak, atmamak. Yanlışında yanlış olduğunu bilmek. Onun için sınav aslında birinci sınavda üretim yapıyorsunuz. Yanlış bir şey ürettiğinizde sorularınız tamamen çöpe gidiyor.
+
+466
+02:07:33,590 --> 02:08:03,650
+Ama burada bir tane sorum etni var. Altta da 4 veya 5 tane seçenek var. O sorum etniyle alakalı 4-5 seçenekten hangisinin doğruyken doğru yanlışken yanlış olduğunu bileceksiniz. Ona göre atmadan işaretlerseniz hiçbir sıkıntı olmaz. Çoktan çok seçmeli dedim. İçerik bu şekilde. Şimdi retetle alakalı diğer grup ne yaptı bilmiyorum der. Onu tekrar whatsapp'tan duyururum veya mail atarım. Normalde retet dahil değil arkadaşlar. Finalde dahil olacak.
+
+467
+02:08:03,650 --> 02:08:12,070
+ama diğer grup hangi aşamaya geldi onu bir soralım. Red Hat dahil dersen Red Hat'in işte Linux System Administration
+
+468
+02:08:12,070 --> 02:08:19,200
+ve Red Hat System Administration 1 ve 2 dersleri var. Birden mi soracağız, ikiden mi soracağız, ikisinden de sormayacağız
+
+469
+02:08:19,200 --> 02:08:26,950
+onu tekrar duyururum ama şu an için dahil değil gibi düşünebilirsiniz. Soru sayısı 30, 35, 40'a kadar gelir.
+
+470
+02:08:26,950 --> 02:08:53,620
+soru da sürede bununla orantılı olur. Yani 10 soruluk bir test olmaz. En az 25 soru. En fazla da işte 35-40 gibi. 50 soruya kadar ulaşabilir ama uygun bir süre verilir. Yanlışın doğruyu götürmesi şundan bahsediyoruz. Yani şu 3 yanlış bir doğruyu götürünce bunun eksi puan olmasından bahsediyoruz.
+
+471
+02:08:53,620 --> 02:09:23,700
+Yani orada öğrenci kendi sorumluluğunu bilecek. Yani eğer şunun eksi olması size sıkıntıysa atmayacaksınız arkadaşlar. Hedef burada sadece doğruları tespit edip yanlışları sallarım. Oradan da birkaç puan toplarım değil. Yanlışın yanlış olduğunda bilip işaretlemememiz gerekiyor. Ben aslında şuna bakıyorum. Öğrenci bunu işaretlemiş, doğruyu doğru biliyor. Bunu işaretlemiş, doğru biliyor. Şunların da yanlış olduğunu bildiği için işaretlememiş. Benim hedefim burada bu.
+
+472
+02:09:24,370 --> 02:09:31,290
+Siz burada çok yüksek puan alırsınız, çok düşük puan alırsınız ona bir şey diyemem. Çok kısa bir bekleteceğim arkadaşlar bir saniye.
+
+473
+02:09:31,290 --> 02:10:53,530
+Bir kere şunda bir beis yok arkadaşlar. Yanlış seçilen bir şey en azından 0 puana götürür. Ama bunun eksi olup olmamasından bahsediyorsak,
+
+474
+02:10:53,530 --> 02:11:01,720
+onun için diğer grupta konuşacağım. Ben de bazı zamanlar eksi uygulamıyorum ama o konuda şu an bir şey demiyorum diğer grupta ortak karar vereceğim için.
+
+475
+02:11:01,720 --> 02:11:31,960
+Red Hat'le alakalı yarın Cihan Hoca'yla zaten bir toplantımız var. En kötü yarına kadar yanıtlarım var. Red Hat yok gibi düşünebilirsiniz arkadaşlar. Olsa da zaten Red Hat'in sınavda 40 soru sormuş olayım. Red Hat'ten size 20 tane soru soracak değilim. Bu size bir çıkarım herhalde oluşturacaktır. 3 veya 4 soru, belki 5 soru olacak. 5 soru 100 puanlık sınavda 40 sorunun içerisinde ne kadar orana sahip düşünün.
+
+476
+02:11:31,960 --> 02:12:06,090
+Şu ana kadar reddet'i takip ettiyseniz zaten bu kadar endişe etmenize de gerek yok. Reddet'i takip etmediyseniz finale bıraktıysanız final süresi içerisinde de reddetten kısa sürede orayı bitirebileceğinizi zannetmiyorum. O da ayrı bir mesele. Onu da ayrı konuşmak lazım. Eksi puan alırsanız sıfıra indiriyoruz. Yani o diğer şeyleri etkilemiyor. Yani bilen yapacaktır [öğrenci]. O konuda düşüncelerine saygı duyuyorum ama yani burada bilgi esas.
+
+477
+02:12:06,090 --> 02:12:36,110
+Bizim yaptığımız sınavlarda emin ol öyle temel sorular var ki o temel sorularda bile derse katılmamaktan, kitabı okumamaktan, derse ilgili bir noktan çok yanlış yapanlar var. Yüksek puan alanların en çok yaygın özelliği şu. Derse ya katılıyor ya kitabı izliyor ya da ders kayıtlarını bir şekilde takip ediyor. Düşünün derse Türkçe anlatıyorum ama yabancı arkadaşlar var. Yabancı arkadaşlara söylediğim şey kitabı takip edindim. Onlar yüksek alıyorlar. Dersi gelip dinlemeyen bizden olan arkadaşlar hiçbir şey yapamıyor. Çünkü en temel proses kavramını bile
+
+478
+02:12:36,110 --> 02:13:11,270
+bilemeyenler var. O kadar basit sorular içerisinde bir şeyler yapılamıyorsa burada öğrenci kabahatiyacı kendisini arayacak. Onun için zaten şurada bir beis yok. Yanlış işaretleme bir tane yanlış işaretlenmesi en az sıfır olur. Negatif olma durumunda diğer grupla konuşacağız. Çaplar için ayrı ayrı mesela yok. Çaplar için öyle bir şey yok. Yani herkes aynı. Sınav İngilizce arkadaşlar. Zaten dersin dilini İngilizce açmak zorunda kalıyoruz. Onun için sınav İngilizce. Kısıtlı zaman olmaması için süreyi de uygun tutacağız. [öğrenci] senin sorunlarının
+
+479
+02:13:11,290 --> 02:13:41,870
+alakalı onu da cevap bulmuş olayım. Başka sorusu olan var mı arkadaşlar? Yani puanlandırmanın bizim tarafımızdan nasıl yapılacağınıza yönelik bize çok fazla tavsiye vermesi gerek yok. Biz zaten hem dersin iyi bir şekilde değerlendirilmesi için hem de size en uygun şey için en uygun çözüm için bir orta yol bulmaya çalışıyoruz. Ama bunu yaparken de millete AA puanı dağıtacak kadar kolay bir test yapmak hedefimiz değil. Yani bir dersin sınavının kolay olması, o dersin çok
+
+480
+02:13:41,870 --> 02:14:12,780
+iyi olduğunu ölçecek bir durumda değil. Zor olması da aynı şekilde ölçmeyi sağlamıyor. Olabildiğince notların dağılması, dağılımın üniform değil de şey olması, ne derler, gauss distribution'a uygun olması. Biz de onun için ne yapıyoruz? Soruları, kolay sorular, orta sorular, zor sorular, dersin çıktıkları var, hedefleri var. Bunları sağlayacak şekilde düzenliyoruz. Ama yani yaklaşık 220 kişi içinden dersi takip etmemek veya farklı nedenlerle en temel konulara bir de sahip
+
+481
+02:14:12,780 --> 02:14:44,200
+neyse bir öğrenci zaten zor soruları yapamayacak. Kolay sorularla çok zorlanacak. Göreceğiz ki birçok kişi belki kırkın altında alacak. Bu da dersin sınavının kabahati değil. Hatta bunun deneyini de şöyle geçen dönem yapmıştım. Eksi puanları tamamen sıfıra düşürdüm. Sıfıra düşürdüğümde ortalama 4-5 puan artıyordu. Yani öğrenci atmamayı öğrendiyse zaten burada sıkıntı yok. Onu bu şekilde söyleyebilirim. Peki başka sorusu olan var mı arkadaşlar? Farklı sorular.
+
+482
+02:14:44,200 --> 02:15:09,040
+Ferhat Bey'in slide'ı geldi. Onu ders notlarının olduğu klasöre aktardım. Bu bir adöründeki HTML slide'ında gün içerisinde ders notlarının olduğu klasöre aktarım. Oradan indirebilirsiniz. Peki arkadaşlar hepinize pazartesi başarılar diliyorum. Salı günü zaten normal derste görüşeceğiz. İyi günler, hoşçakalın.
+
