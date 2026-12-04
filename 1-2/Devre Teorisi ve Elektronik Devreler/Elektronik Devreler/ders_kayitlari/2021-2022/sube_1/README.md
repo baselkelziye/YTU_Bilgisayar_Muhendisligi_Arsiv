@@ -1,4 +1,4 @@
-# Elektronik Devreler Ders Kayıtları
+# Elektronik Devreler Ders Kayıtları & Çalışma Özetleri
 
 > **Not:** İsterseniz bu dersin altyazı (.srt) dosyasını Gemini Notebook gibi bir yapay zeka aracına yükleyerek ders hakkında daha detaylı soru-cevaplar yapabilir ve dersi verimli çalışabilirsiniz.
 
@@ -9,20 +9,24 @@
 * **Akademik Yıl:** 2021-2022
 * **Şube:** BLM2032 - 1
 
-Bu dizin, ilgili ders kayıtlarının altyazılarını (.srt) içermektedir. Notlar henüz yazılmamıştır.
+Bu dizin, ilgili ders kayıtlarının altyazılarını ve notu yazılmış dersler için kısa ve genişletilmiş notlarını içermektedir.
+
+* **Kısa not:** Tekrar için. Dersin konuları, hocanın vurguları ve kısa tekrar maddeleri.
+* **Genişletilmiş not:** Dersi izlemeden öğrenmek için. Dersin anlatım akışını baştan sona, örnekleri ve soru-cevaplarıyla anlatır.
+* `altyazilar/`: ders kayıtlarının altyazıları (.srt). Notların PDF'leri `kisa_notlar/` ve `genisletilmis_notlar/` klasörlerinde, markdown kaynakları bu klasörlerin içindeki `markdown/` klasöründedir.
 
 ## 📚 Ders Kayıtları Dizini
 
 Ders numaraları, kayıt arşivindeki ders kaydı sıra numaralarıdır (hafta numarası değildir). Notu olmayan dersler "—" ile gösterilmiştir.
 
-| Ders No | Tarih | Altyazı |
-| :---: | :---: | :---: |
-| **Ders 1** | 11 Mart 2022 Cuma | [SRT](altyazilar/ders_1.srt) |
-| **Ders 2** | 18 Mart 2022 Cuma | [SRT](altyazilar/ders_2.srt) |
-| **Ders 3** | 1 Nisan 2022 Cuma | [SRT](altyazilar/ders_3.srt) |
-| **Ders 4** | 15 Nisan 2022 Cuma | [SRT](altyazilar/ders_4.srt) |
-| **Ders 5** | 29 Nisan 2022 Cuma | [SRT](altyazilar/ders_5.srt) |
-| **Ders 6** | 6 Mayıs 2022 Cuma | [SRT](altyazilar/ders_6.srt) |
-| **Ders 7** | 27 Mayıs 2022 Cuma | [SRT](altyazilar/ders_7.srt) |
+| Ders No | Tarih | Ders İçeriği / Konu Başlıkları | Altyazı | Kısa Not | Genişletilmiş Not |
+| :---: | :---: | :--- | :---: | :---: | :---: |
+| **Ders 1** | 11 Mart 2022 Cuma | Analogdan Sayısala: Örnekleme, Nicemleme ve Elektronik Sistemlere Giriş | [SRT](altyazilar/ders_1.srt) | [Markdown](kisa_notlar/markdown/ders_1_ozet.md) · [PDF](kisa_notlar/ders_1_ozet.pdf) | [Markdown](genisletilmis_notlar/markdown/ders_1_genisletilmis.md) · [PDF](genisletilmis_notlar/ders_1_genisletilmis.pdf) |
+| **Ders 2** | 18 Mart 2022 Cuma | Diyotlar: Yarı İletken Temelleri, pn Eklemi ve Temel Diyot Devreleri | [SRT](altyazilar/ders_2.srt) | [Markdown](kisa_notlar/markdown/ders_2_ozet.md) · [PDF](kisa_notlar/ders_2_ozet.pdf) | [Markdown](genisletilmis_notlar/markdown/ders_2_genisletilmis.md) · [PDF](genisletilmis_notlar/ders_2_genisletilmis.pdf) |
+| **Ders 3** | 1 Nisan 2022 Cuma | Kenetleyici Devreler, Zener Diyotlar ve BJT Transistörlere Giriş | [SRT](altyazilar/ders_3.srt) | [Markdown](kisa_notlar/markdown/ders_3_ozet.md) · [PDF](kisa_notlar/ders_3_ozet.pdf) | [Markdown](genisletilmis_notlar/markdown/ders_3_genisletilmis.md) · [PDF](genisletilmis_notlar/ders_3_genisletilmis.pdf) |
+| **Ders 4** | 15 Nisan 2022 Cuma |  | [SRT](altyazilar/ders_4.srt) | [Markdown](kisa_notlar/markdown/ders_4_ozet.md) · [PDF](kisa_notlar/ders_4_ozet.pdf) | — |
+| **Ders 5** | 29 Nisan 2022 Cuma | Birinci Vize Soru Çözümleri: Diyot-Transistör Mantık Devresi, Köprü Doğrultucu, Zener Regülatör ve Gerilim Geri Beslemeli Kutuplama | [SRT](altyazilar/ders_5.srt) | [Markdown](kisa_notlar/markdown/ders_5_ozet.md) · [PDF](kisa_notlar/ders_5_ozet.pdf) | [Markdown](genisletilmis_notlar/markdown/ders_5_genisletilmis.md) · [PDF](genisletilmis_notlar/ders_5_genisletilmis.pdf) |
+| **Ders 6** | 6 Mayıs 2022 Cuma | Alan Etkili Transistörler (FET): JFET, D-MOSFET ve E-MOSFET | [SRT](altyazilar/ders_6.srt) | [Markdown](kisa_notlar/markdown/ders_6_ozet.md) · [PDF](kisa_notlar/ders_6_ozet.pdf) | [Markdown](genisletilmis_notlar/markdown/ders_6_genisletilmis.md) · [PDF](genisletilmis_notlar/ders_6_genisletilmis.pdf) |
+| **Ders 7** | 27 Mayıs 2022 Cuma | FET Problem Çözümü: Transfer Eğrileri ve DC Kutuplama | [SRT](altyazilar/ders_7.srt) | [Markdown](kisa_notlar/markdown/ders_7_ozet.md) · [PDF](kisa_notlar/ders_7_ozet.pdf) | [Markdown](genisletilmis_notlar/markdown/ders_7_genisletilmis.md) · [PDF](genisletilmis_notlar/ders_7_genisletilmis.pdf) |
 
 Ders tarihleri ve eksik kayıtların ayrıntısı için `altyazilar/README.md` dosyasına bakın.
