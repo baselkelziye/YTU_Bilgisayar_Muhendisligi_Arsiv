@@ -4,5 +4,5 @@
 
 | Şube | Dönem | Hoca | Klasör |
 | :---: | :---: | :--- | :--- |
-| 1 | Bahar | ERKAN USLU | [sube_1/](sube_1/) |
+| 1 | Bahar | Erkan Uslu | [sube_1/](sube_1/) |
 | 4 | Bahar | Ali Can Karaca | [sube_4/](sube_4/) |
