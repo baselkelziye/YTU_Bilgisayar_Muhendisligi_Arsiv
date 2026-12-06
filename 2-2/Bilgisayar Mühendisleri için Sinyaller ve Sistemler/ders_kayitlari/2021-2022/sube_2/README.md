@@ -1,4 +1,4 @@
-# Bilgisayar Mühendisleri için Sinyaller ve Sistemler Ders Kayıtları
+# Bilgisayar Mühendisleri için Sinyaller ve Sistemler Ders Kayıtları & Çalışma Özetleri
 
 > **Not:** İsterseniz bu dersin altyazı (.srt) dosyasını Gemini Notebook gibi bir yapay zeka aracına yükleyerek ders hakkında daha detaylı soru-cevaplar yapabilir ve dersi verimli çalışabilirsiniz.
 
@@ -9,16 +9,20 @@
 * **Akademik Yıl:** 2021-2022
 * **Şube:** BLM2041 - 2
 
-Bu dizin, ilgili ders kayıtlarının altyazılarını (.srt) içermektedir. Notlar henüz yazılmamıştır.
+Bu dizin, ilgili ders kayıtlarının altyazılarını ve notu yazılmış dersler için kısa ve genişletilmiş notlarını içermektedir.
+
+* **Kısa not:** Tekrar için. Dersin konuları, hocanın vurguları ve kısa tekrar maddeleri.
+* **Genişletilmiş not:** Dersi izlemeden öğrenmek için. Dersin anlatım akışını baştan sona, örnekleri ve soru-cevaplarıyla anlatır.
+* `altyazilar/`: ders kayıtlarının altyazıları (.srt). Notların PDF'leri `kisa_notlar/` ve `genisletilmis_notlar/` klasörlerinde, markdown kaynakları bu klasörlerin içindeki `markdown/` klasöründedir.
 
 ## 📚 Ders Kayıtları Dizini
 
 Ders numaraları, kayıt arşivindeki ders kaydı sıra numaralarıdır (hafta numarası değildir). Notu olmayan dersler "—" ile gösterilmiştir.
 
-| Ders No | Tarih | Altyazı |
-| :---: | :---: | :---: |
-| **Ders 2** | 30 Kasım 2021 Salı | [SRT](altyazilar/ders_2.srt) |
-| **Ders 5** | 28 Aralık 2021 Salı | [SRT](altyazilar/ders_5.srt) |
+| Ders No | Tarih | Ders İçeriği / Konu Başlıkları | Altyazı | Kısa Not | Genişletilmiş Not |
+| :---: | :---: | :--- | :---: | :---: | :---: |
+| **Ders 2** | 30 Kasım 2021 Salı | Fourier Serileri: Sinüzoidlerle Sentez, Spektrum, Üç Form ve Vize Çözümleri | [SRT](altyazilar/ders_2.srt) | [Markdown](kisa_notlar/markdown/ders_2_ozet.md) · [PDF](kisa_notlar/ders_2_ozet.pdf) | [Markdown](genisletilmis_notlar/markdown/ders_2_genisletilmis.md) · [PDF](genisletilmis_notlar/ders_2_genisletilmis.pdf) |
+| **Ders 5** | 28 Aralık 2021 Salı | Ayrık Zamanlı Fourier Dönüşümü ve Z Dönüşümü | [SRT](altyazilar/ders_5.srt) | [Markdown](kisa_notlar/markdown/ders_5_ozet.md) · [PDF](kisa_notlar/ders_5_ozet.pdf) | [Markdown](genisletilmis_notlar/markdown/ders_5_genisletilmis.md) · [PDF](genisletilmis_notlar/ders_5_genisletilmis.pdf) |
 
 > [!NOTE]
 > 1 numaralı ders kaydı kayıt arşivinde bulunmamaktadır.
