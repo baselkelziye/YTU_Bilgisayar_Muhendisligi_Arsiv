@@ -2,20 +2,20 @@
 
 > [!WARNING]
 > **Bu sayfadaki bilgiler öğrenci yorumlarıdır, resmî bilgi değildir.**
-> - Sınava giren öğrencilerin sesli ve yazılı anlatımlarından derlenmiştir. Sorular **hatırlandığı kadarıyla** yazılmıştır, eksik veya yanlış olabilir.
+> - Sınava giren öğrencilerin anlatımlarından derlenmiştir. Sorular **hatırlandığı kadarıyla** yazılmıştır, eksik veya yanlış olabilir.
 > - Zorluk ve kolaylık değerlendirmeleri **kişiseldir**, kişiden kişiye değişir.
 > - Bu dönemin resmî kılavuzu arşivde yoktur. Sınav düzeni aşağıda öğrencinin anlattığı şekliyle verilmiştir; kesin bilgi için lisansüstü koordinatörüne danışın.
 
 [⬅️ Tüm dönemler](../)
 
-## 📋 Sınav Düzeni (öğrencinin anlattığı şekliyle)
+## 📋 Sınav Düzeni
 
 - Öğrenci yazılı sınav için **7 ders** seçiyor.
 - Sınavda soruları gördükten sonra bu 7 dersten **5'ini** cevaplıyor.
 - Her dersten **2 soru** geliyor, öğrenci bunlardan **1'ini** seçiyor.
 - Önceki dönemlere göre fark: 2022-2023 Bahar kılavuzunda 6 ders seçilip 5'i cevaplanıyordu.
 
-## 💬 Bir Öğrencinin Yazılı Sınav Deneyimi (sesli anlatımdan)
+## 💬 Bir Öğrencinin Yazılı Sınav Deneyimi
 
 - **Hazırlık:** Bu arşivdeki 7 dersin notlarını, ders kayıtlarını ve çıkmış sorularını Gemini Notebook'a yükleyip sesli özetler oluşturdu ve onları dinleyerek çalıştı. Sınavda, bu özetlerle çözülebileceğini düşündüğü dersleri seçti.
 - **İleri Algoritma Analizi ve Tasarımı:** Hesap ve kitap bilgisi gerektiren bir soru geldi. Öğrenci bu dersi seçmedi.
