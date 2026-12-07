@@ -2,6 +2,7 @@
 
 ## 📝 Genel Tavsiyeler
 
+- 💡 Doktora yeterlik sınavına hazırlananlar için sınav düzeni, çıkmış yazılı/sözlü sorular ve öğrenci deneyimleri [Doktora Yeterlik Sınavı](./Doktora%20Yeterlik%20S%C4%B1nav%C4%B1/) klasöründe.
 
 ### 📘 Bilgisayarla Görme
 
@@ -414,6 +415,7 @@
 
 #### 📚 Faydalı Olabilecek Kaynaklar
 
+- 📄 **Çıkmış:** [2020 Online Sınav](./%C4%B0leri%20Bilgisayar%20Mimarisi/cikmis_sorular/2020/ileri_bilgisayar_mimarisi_online_sinav_2020.pdf) ✨
 - 📄 [Genel Çıkmış Sorular](https://drive.google.com/drive/folders/1imIiwx0xxIPWREGP-YqotnFdUku8Ealf)
   - ℹ️ Kaynaklar öğrenciler tarafından oluşturulmuştur. Bundan dolayı içeriklerin doğruluğu garanti edilemez.
 
@@ -680,6 +682,7 @@
 
 #### 📚 Faydalı Olabilecek Kaynaklar
 
+- 📄 **Çıkmış:** [2020 Online Sınav](./Paralel%20ve%20Da%C4%9F%C4%B1t%C4%B1k%20Programlama/cikmis_sorular/2020/paralel_ve_dagitik_programlama_online_sinav_2020.pdf) ✨
 - 📄 [Genel Çıkmış Sorular](https://drive.google.com/drive/folders/1imIiwx0xxIPWREGP-YqotnFdUku8Ealf)
   - ℹ️ Kaynaklar öğrenciler tarafından oluşturulmuştur. Bundan dolayı içeriklerin doğruluğu garanti edilemez.
 
