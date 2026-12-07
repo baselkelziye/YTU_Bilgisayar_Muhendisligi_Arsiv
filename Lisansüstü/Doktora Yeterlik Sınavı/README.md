@@ -24,7 +24,7 @@ YTÜ Fen Bilimleri Enstitüsü Bilgisayar Mühendisliği doktora programının y
 - Yazılı sınav yalnızca **lisansüstü derslerini** kapsar. Öğrenci dönem başında bir ders seçim formu doldurur.
 - Kaç ders seçildiği ve sınavda kaçının cevaplandığı döneme göre değişmiştir:
   - 2022-2023 Bahar kılavuzu: 6 ders seçiliyor, 5'i cevaplanıyor.
-  - 2026-2027 Güz (öğrenci anlatımı): 7 ders seçiliyor, 5'i cevaplanıyor.
+  - 2026-2027 Güz: 7 ders seçiliyor, 5'i cevaplanıyor.
 - Sözlü sınav, dışarıdan üyelerin de bulunduğu bir jüriyle yapılır.
 - Ayrıntılar ve puan barajları için ilgili dönemin klasörüne bakın.
 
