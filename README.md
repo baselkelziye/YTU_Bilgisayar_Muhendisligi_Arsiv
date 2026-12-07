@@ -5523,6 +5523,9 @@ Bu bölümde reponun hazırlanmasında katkıda bulunan insanlar listelenmiştir
 <h4 align='center'>✨ <b><i>Muhammed Nasır Sabır</i></b> ✨</h4>
 <p align='center'><a href='https://github.com/nasirsabir'><b>Github Profili</b></a> &nbsp<a href='https://www.linkedin.com/in/nasirsabir'><b>LinkedIn Profili</b></a></p>
 
+<h4 align='center'>✨ <b><i>Ramazan Pirinç</i></b> ✨</h4>
+<p align='center'><a href='https://github.com/RamazanrP'><b>Github Profili</b></a> &nbsp<a href='https://www.linkedin.com/in/ramazan-pr-546692335/'><b>LinkedIn Profili</b></a></p>
+
 <h4 align='center'>✨ <b><i>Yusuf Safa Köksal</i></b> ✨</h4>
 <p align='center'><a href='https://github.com/yusufsafaa'><b>Github Profili</b></a> &nbsp<a href='https://www.linkedin.com/in/yusufsafakoksal/'><b>LinkedIn Profili</b></a></p>
 
@@ -5561,9 +5564,6 @@ Bu bölümde reponun hazırlanmasında katkıda bulunan insanlar listelenmiştir
 
 <h5 align='center'>🔹 <b><i>Osman Yiğit Küçükkıratlı</i></b> 🔹</h5>
 <p align='center'><a href='https://github.com/yigitkiratli'><b>Github Profili</b></a> &nbsp<a href='https://www.linkedin.com/in/yigitkucukkiratli/'><b>LinkedIn Profili</b></a></p>
-
-<h5 align='center'>🔹 <b><i>Ramazan Pirinç</i></b> 🔹</h5>
-<p align='center'><a href='https://github.com/RamazanrP'><b>Github Profili</b></a> &nbsp<a href='https://www.linkedin.com/in/ramazan-pr-546692335/'><b>LinkedIn Profili</b></a></p>
 
 <h5 align='center'>🔹 <b><i>Sait Yalçın</i></b> 🔹</h5>
 <p align='center'><a href='https://github.com/saityalcn'><b>Github Profili</b></a> &nbsp<a href='https://www.linkedin.com/in/saityalcin/'><b>LinkedIn Profili</b></a></p>
