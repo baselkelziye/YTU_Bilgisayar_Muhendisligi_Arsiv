@@ -1,10 +1,10 @@
 # Yönetim Bilgi Sistemleri Ders Kayıtları Altyazıları
 
-Bu klasör, 2020-2021 Güz eğitim öğretim yılındaki Yönetim Bilgi Sistemleri ders kayıtlarının altyazılarını içerir.
+Bu klasör, 2020-2021 eğitim öğretim yılı Güz dönemindeki Yönetim Bilgi Sistemleri (BLM4710 - 1. şube) ders kayıtlarının altyazılarını içerir.
 
 * **Dersi Veren Akademisyen:** Prof. Dr. Oya Kalıpsız
 
-Dersler 8 Ekim 2020 Perşembe günü başlamıştır. Dosya adlarındaki `ders_x.srt` ifadesinde `x`, ilgili kaydın ders haftasını gösterir. Tarihler YTÜ Video Ambarı kayıt tablosundan alınmıştır.
+Dosya adlarındaki `ders_x.srt` ifadesinde `x`, ders haftasını değil, ilgili kaydın kayıt arşivindeki ders sıra numarasını gösterir; `_lab` ekli dosyalar aynı haftanın lab oturumlarıdır. Altyazılardaki öğrenci adları ve kişisel bilgiler `[öğrenci]` / `[kişisel bilgi]` ile maskelenmiştir.
 
 ## Hafta Bilgisi
 
@@ -20,10 +20,3 @@ Dersler 8 Ekim 2020 Perşembe günü başlamıştır. Dosya adlarındaki `ders_x
 - `ders_12.srt`: 24 Aralık 2020
 - `ders_13.srt`: 31 Aralık 2020
 - `ders_14.srt`: 7 Ocak 2021
-
-## Eksik Kayıtlar
-
-- 4. hafta (29 Ekim 2020, Cumhuriyet Bayramı) kayıt bulunmamaktadır.
-- 8. hafta (26 Kasım 2020) kayıt bulunmamaktadır.
-
-**Not:** İsterseniz bu kayıtları Gemini Notebook gibi bir araca atıp daha istifadeli hale getirebilirsiniz.
