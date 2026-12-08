@@ -1,0 +1,151 @@
+# Ders 5 Çalışma Özeti: Prosesler: Kavram, Durumlar, PCB, Zamanlayıcılar, fork/exec/wait ve Zombi-Yetim Prosesler
+
+## Genel Konular
+
+- Proses (işlem) kavramı
+  - Proses, programın çalışan hâlidir. İkincil bellekte duran program pasif bir yapıdır; çalıştırılınca aktif bir yapı olan proses oluşur.
+  - Bir programdan birden fazla proses oluşabilir (aynı programı birden fazla kullanıcının çalıştırması gibi). Tersi pek mümkün değildir.
+  - İşletim sistemi programı değil, onu temsil eden prosesi tanır.
+  - Sınıf ve nesne benzetmesi: sınıf kod yazarken tanımlanan yapıdır, nesne çalışma anında sınıftan oluşur. Program ve proses arasındaki ilişki de buna benzer.
+  - Job, task ve process terimleri tarihsel gelişim nedeniyle birbirinin yerine kullanılır. Linux'ta proses yapısının adı `task_struct`'tır.
+  - MS-DOS gibi tek kullanıcılı, tek görevli sistemlerde proses kavramına gerek yoktu. Çok programlılık (multiprogramming) ile bu kavram zorunlu hâle geldi.
+- Prosesin parçaları (ekrandan, 00:20:00)
+  - Text section: programın kodu.
+  - Program counter ve işlemci register'ları: prosesin o anki etkinliği. Proses işlemciden alınınca bu değerler saklanır.
+  - Stack: geçici veriler, fonksiyon parametreleri, dönüş adresleri, yerel değişkenler.
+  - Data section: global değişkenler.
+  - Heap: çalışma anında dinamik olarak ayrılan bellek (C'de `malloc`).
+- Proses bellek düzeni (ekrandan, 00:25:00)
+  - Adres 0'dan max'a doğru: text, data, heap, boş alan, stack.
+  - Stack yukarıdan aşağı, heap aşağıdan yukarı doğru büyür; ikisi birbirine doğru genişler.
+  - İşletim sistemi her prosese bütün bellek yalnız kendisine aitmiş gibi gösterir. Ayrıntısı bellek yönetimi konusunda görülecek.
+- Proses durumları ve yaşam döngüsü (ekrandan, 00:30:00)
+  - new: proses oluşturuluyor.
+  - ready: çalışmak için gereken her şey hazır, işlemcinin atanmasını bekliyor.
+  - running: işlemci tarafından çalıştırılıyor.
+  - waiting: bir olayın ya da I/O işleminin tamamlanmasını bekliyor.
+  - terminated: proses işini bitirdi; çıkış durumu okunana kadar kaydı sistemde kalır.
+  - Geçişler: new → ready (admitted), ready → running (scheduler dispatch), running → ready (interrupt), running → waiting (I/O or event wait), waiting → ready (I/O or event completion), running → terminated (exit).
+- Process Control Block (PCB)
+  - İşletim sisteminin her proses için tuttuğu veri yapısıdır.
+  - İçeriği: proses durumu, program counter, CPU register'ları, zamanlama (scheduling) bilgisi, bellek yönetimi bilgisi, accounting bilgisi (kullanılan CPU zamanı gibi), I/O durum bilgisi (açık dosyalar ve erişilen cihazlar).
+  - PCB bellekte tutulur. Önbelleğe (cache) girmesi bir kural değildir.
+- Bağlam değiştirme (context switch) (ekrandan, 00:35:00)
+  - Çalışan prosesin durumu kendi PCB'sine kaydedilir, sıradaki prosesin durumu kendi PCB'sinden yüklenir.
+  - Bu sırada işlemci yararlı iş yapmaz; geçen süre context switch zamanıdır ve bir ek yüktür (overhead).
+  - Süre donanım desteğine ve yazılım tarafına (PCB'nin boyutu, zamanlama kararının karmaşıklığı) bağlıdır.
+  - Bazı işlemcilerde birden fazla register seti vardır; geçiş yalnız aktif register seti işaretçisi değiştirilerek yapılır.
+- Proses zamanlama (scheduling) ve kuyruklar (ekrandan, 00:40:00)
+  - Amaç işlemci kullanımını en çoğa çıkarmak ve zaman paylaşımı için prosesleri hızla değiştirmektir.
+  - Job queue: sistemdeki bütün prosesler. Ready queue: ana bellekte çalışmaya hazır bekleyen prosesler. Device queues: bir I/O cihazını bekleyen prosesler (her cihaz için ayrı kuyruk).
+  - Kuyruklar çoğunlukla bağlı liste (tek ya da çift yönlü) ile tutulur; kuyruk başı ve sonu PCB'leri gösterir.
+  - Linux `task_struct` içinde proses kimliği, durumu, zaman dilimi (time slice) bilgisi, parent prosese ve child proseslere bağlantılar ile açık dosyaların listesi vardır.
+  - Her prosesin varsayılan üç dosya tanımlayıcısı (file descriptor) vardır: 0 standart giriş, 1 standart çıkış, 2 standart hata.
+- Proses zamanlamanın gösterimi (ekrandan, 00:55:00)
+  - Ready queue'dan seçilen proses CPU'da çalışır. CPU'dan şu yollarla çıkabilir: I/O isteği (I/O kuyruğuna gider), zaman diliminin dolması, child proses oluşturma (fork), bir kesmeyi bekleme. Her durumda sonunda ready queue'ya döner.
+- Zamanlayıcı türleri (ekrandan, 01:00:00 ve 01:20:00)
+  - Short-term scheduler (CPU scheduler): ready queue'dan sıradaki prosesi seçer. Çok sık çalışır, milisaniyeler düzeyinde hızlı olmalıdır.
+  - Long-term scheduler (job scheduler): ikincil bellekte bekleyen işlerden hangilerinin belleğe alınacağını seçer. Daha seyrek çalışır, saniyeler düzeyinde daha yavaş olabilir. Bugünkü etkileşimli sistemlerde çoğunlukla bulunmaz.
+  - Medium-term scheduler: bellekteki bir prosesi dışarı alır (swap out), sonra yeniden ready queue'ya getirir (swap in).
+  - I/O-bound proses zamanının çoğunu I/O ile, CPU-bound proses ise hesaplamayla geçirir. Long-term scheduler ikisinden dengeli bir karışım seçmelidir.
+- Proses oluşturma (ekrandan, 01:25:00 ve 01:30:00)
+  - Parent prosesler child prosesler oluşturur, böylece bir proses ağacı oluşur. Prosesler proses kimliği (pid) ile tanınır.
+  - Kaynak paylaşımı seçenekleri: bütün kaynaklar paylaşılır, child parent'ın kaynaklarının bir alt kümesini paylaşır ya da hiç paylaşmaz.
+  - Çalışma seçenekleri: parent ve child eşzamanlı çalışır ya da parent child'ların bitmesini bekler.
+  - `fork()` çağıran prosesin birebir kopyasını oluşturur. Farkları pid ve parent pid'dir.
+  - Child farklı iş yapsın diye iki yol vardır: kaynak kodda `fork()` dönüş değerine göre dallanmak ya da `exec` ailesiyle child'a yeni bir program yüklemek.
+  - Akış: fork() → parent wait() ile bekler; child exec() → exit() ile biter; parent kaldığı yerden devam eder.
+- `fork()` dönüş değeri
+  - Negatif: proses oluşturulamadı (bellek yetersizliği, kullanıcı sınırları vb.). Yalnız parent vardır.
+  - 0: child prosesteyiz.
+  - Pozitif: parent prosesteyiz; değer child'ın pid'idir.
+- Proses sonlandırma (ekrandan, 01:50:00)
+  - Proses son komutunu çalıştırıp `exit` ile işletim sisteminden silinmesini ister. Çıkış durumu `wait` ile parent'a geçer, kaynakları işletim sistemi geri alır.
+  - Parent child'ı sonlandırabilir (abort): child ayrılan kaynakları aşmışsa, child'ın görevi artık gerekmiyorsa ya da parent çıkıyorsa.
+  - Bazı sistemler parent bittiğinde child'ın sürmesine izin vermez; bütün child'lar sonlandırılır (cascading termination).
+  - `atexit()` ile proses sonlanırken çalışacak bir temizlik fonksiyonu kaydedilir.
+- Zombi ve yetim prosesler (ekrandan, 02:00:00)
+  - Zombi (defunct): child bitmiş, parent `wait` ile çıkış durumunu okumamıştır. Kaydı terminated durumda kalır.
+  - Yetim (orphan): parent child'ı beklemeden bitmiştir. Child init prosesine bağlanır.
+- `wait()` (ekrandan, 02:05:00)
+  - `wait(&status)` herhangi bir child bitince döner ve biten child'ın pid'ini verir. Çıkış kodu `status` değişkenine yazılır; `WIFEXITED` ve `WEXITSTATUS` ile okunur.
+  - Child'lar oluşturulma sırasıyla bitmek zorunda değildir.
+
+## Hocanın Özellikle Vurguladığı Kısımlar
+
+- Job, task ve process terimlerinin birbirinin yerine kullanılması
+  - Kitapta ve Linux kaynaklarında bu terimler karışık geçer. Kafa karışmasın diye özellikle belirtildi.
+- terminated durumunun neden var olduğu
+  - Parent, child'ın çıkış durumunu okuyabilmelidir. Bu durum olmasaydı child'ın ürettiği sonuç okunmadan kaybolurdu.
+- Context switch bir ek yüktür
+  - Sürekli proses değiştirmek, asıl iş yerine geçişe zaman harcamak demektir. Süre olabildiğince kısa tutulmalıdır.
+  - Çoklu register seti işe yarar, ama proses sayısı set sayısını aşınca yine ek süre harcanır.
+- PCB önbellekte değil bellekte tutulur
+  - Kaydedilen ve yüklenecek veri önceden bilinmediği için önbellek geçişi hızlandırmaz. Hız ancak çoklu register seti ile kazanılır.
+- `fork` gibi görünen her şey birer sistem çağrısıdır
+  - `fork`, `exec`, `getpid`, `exit` kütüphane fonksiyonu gibi çağrılır, ama arkada ilgili sistem çağrısı tetiklenir.
+- Sistem çağrılarının dönüş değeri kontrol edilmelidir
+  - Slaytlardaki kodlar yer darlığı yüzünden dönüş değerini kontrol etmez. Gerçek kodda önce hata, sonra parent/child ayrımı yapılmalıdır.
+- `exec` sonrası gelen hata mesajı `exec`'in çalışmadığını göstermez
+  - Örnekte `ls` çalışmış, ama dizine erişemediği için kendisi hata üretmiştir.
+- `atexit` yalnız çağrıldığı proseste geçerlidir
+  - Örnekte parent dalında çağrıldığı için yalnız parent'ın sonlanmasında çalışır. `fork`'tan önce çağrılsaydı ikisinde de çalışırdı.
+- Zombi ve yetim proses bırakılmamalıdır
+  - Her `exit`'e karşılık bir `wait` olmalıdır.
+
+## Kısa Tekrar Notları
+
+- Program pasif, proses aktiftir. Bir programdan birden çok proses oluşabilir.
+- Proses parçaları: text, program counter ve register'lar, stack, data, heap.
+- Bellek düzeni (alttan üste): text, data, heap (yukarı büyür), boşluk, stack (aşağı büyür).
+- Beş durum: new, ready, running, waiting, terminated.
+- running → ready: kesme. running → waiting: I/O ya da olay bekleme. waiting → ready: I/O ya da olay tamamlandı.
+- PCB: durum, PC, register'lar, zamanlama, bellek, accounting, I/O bilgisi. Linux'ta `task_struct`.
+- Context switch: PCB'ye kaydet, diğer PCB'den yükle. Bu süre ek yüktür.
+- Kuyruklar: job, ready, device. Genelde bağlı liste ile tutulur.
+- Varsayılan dosya tanımlayıcıları: 0 stdin, 1 stdout, 2 stderr.
+- Short-term: sık ve hızlı (ms). Long-term: seyrek ve yavaş (s), I/O-bound ve CPU-bound dengesine bakar. Medium-term: swap out / swap in.
+- `fork()`: < 0 hata, = 0 child, > 0 parent (child'ın pid'i).
+- `exec` ailesi prosese yeni program yükler; kabuk her dış komut için fork + exec + wait yapar.
+- `exit` ve `return 0`: 0 başarı, sıfır dışı değer hata anlamına gelir.
+- Zombi: child bitti, parent beklemedi. Yetim: parent bitti, child init'e bağlandı.
+- `wait(&status)` herhangi bir child'ı bekler; bitiş sırası oluşturma sırasıyla aynı olmak zorunda değildir.
+
+## Detaylı Açıklamalar
+
+- Proses ve program farkı
+  - Diskte duran program yalnız bir dosyadır. Çalıştırıldığında (komut satırından, çift tıklayarak ya da dokunmatik ekrandan) işletim sistemi kodu belleğe alır. Prosesin eriştiği kaynakları, bir sonraki komutun yerini ve ürettiği veriyi de tutar. Bunların tamamı prosesi oluşturur.
+  - Çok programlı bir sistemde birden çok program aynı anda çalıştığı için her birinin nerede kaldığını tutmak gerekir. MS-DOS gibi tek görevli bir sistemde izlenecek bir şey olmadığından proses kavramına gerek yoktu.
+- Bellek düzeni ve sanal bellek fikri
+  - Text alanı normalde değişmez. Data alanı global değişkenleri tutar. Fonksiyon çağrıları ve geçici değişkenler stack'i, dinamik bellek ayırma heap'i büyütür. Bu yüzden stack üstte, heap altta durur ve birbirlerine doğru genişlerler.
+  - Şekilde altta 0, üstte max yazmasının nedeni, işletim sisteminin her prosese bütün belleği kendisininmiş gibi göstermesidir. Arka planda yalnız kullanılan kısım ayrılır.
+- Durum geçişleri
+  - Yeni oluşan proses hemen ready queue'ya eklenir, çünkü işlemcide büyük olasılıkla başka bir proses çalışmaktadır. Scheduler onu seçince running durumuna geçer.
+  - Çalışan proses I/O başlatırsa waiting durumuna geçer. İşini bitirirse terminated olur. Bir kesme gelirse ready queue'ya geri konur ve kesme servis rutini çalışır.
+  - Prosesler zaman zaman işlemciyi yoğun kullanır, zaman zaman I/O yapar. Bu döngü yaşamları boyunca sürer.
+- PCB'nin rolü
+  - Hocanın benzetmesi: üniversite her öğrencinin bilgilerini bir kayıtta tutar ve öğrenci sınıf atladıkça günceller. Öğrenciye geçen yılın derslerini unuttuk, yeniden al denemez. PCB de prosesin nerede kaldığını tutan kayıttır; proses işlemciye geri verildiğinde kaldığı yerden devam eder.
+- Context switch ayrıntısı
+  - P0 çalışırken bir kesme ya da sistem çağrısı gelir. İşletim sistemi P0'ın durumunu PCB0'a kaydeder, P1'in durumunu PCB1'den yükler ve P1 çalışmaya başlar. Bu arada iki proses de boştadır (idle).
+  - Boşluğun bir kısmı PCB kaydetme ve yüklemeden, bir kısmı da short-term scheduler'ın sıradaki prosesi seçmesinden gelir. Bu yüzden short-term scheduler çok hızlı olmalıdır.
+- Kuyruk yapısı
+  - Ready queue'nun başı (head) ve sonu (tail) vardır. Yeni gelen PCB listenin sonuna eklenir: son PCB'nin boş (null) olan bağlantısı yeni PCB'yi gösterecek, tail de yeni PCB'yi gösterecek biçimde güncellenir.
+  - Disk, teyp, USB ya da terminal gibi her cihaz için de ayrı bir kuyruk vardır.
+- Long-term scheduler ve denge
+  - Hepsi I/O-bound prosesler seçilirse her proses kısa süre çalışıp I/O kuyruğuna gider ve işlemci boş kalır. Hepsi CPU-bound seçilirse hepsi ready queue'da birbirini bekler. Karışık seçim sistemin kullanımını artırır.
+- `fork` ve `exec` ile kabuk
+  - Kabuk bir komut alınca bunun kendi iç komutu mu yoksa dış bir program mı olduğuna bakar. Dış programsa fork ile yeni proses oluşturur, exec ile programı yükler, sonucu bekler ve sonuca göre devam eder.
+  - `exec` tek bir çağrı değil, bir çağrı ailesidir (`execl`, `execlp`, `execv` vb.). Ortam değişkeninin verilip verilmemesi ve yolun nasıl verileceği bakımından farklıdırlar.
+  - Bir Solaris sisteminde proses ağacı açılıştaki ilk prosesle başlar; init ondan oluşur; init'ten ağ servisleri ve oturum açma prosesleri, onlardan da grafik oturum ve kabuk prosesleri doğar. Diğer sistemlerde çağrıların adları farklı olsa da yapı aynıdır: kopya oluştur, kopyaya exec ile yeni program yükle.
+- Çıkış kodları
+  - `main` fonksiyonunun `int` döndürmesinin nedeni, onu çalıştıran prosesin dönüş değerini kontrol edebilmesidir. Genel kabul: 0 başarı, sıfırdan farklı değer hata. Kodların anlamı programa özgüdür.
+  - Ders sonrası not: Hoca hata durumunda tercihen negatif bir değerle ya da 1001, 2000, 3000 gibi kodlarla çıkılabileceğini söyledi. Unix'te parent `wait` ile çıkış kodunun yalnız en düşük 8 bitini alır. Bu yüzden `exit(-1)` 255, `exit(1001)` 233, `exit(2000)` 208, `exit(3000)` 184 olarak okunur (Linux'ta denendi). Anlamlı kodlar 0-255 aralığında seçilmelidir.
+- `exit` ve `return`
+  - `main` içinde `return` sonunda exit'e gider. Thread konusunda görüleceği gibi bir thread içinde `exit` çağrılırsa yalnız thread değil, bütün proses sonlanır.
+  - Proses sonlanınca kaynakları geri alınır, ama çıkış durumu parent okuyana kadar saklanır. Parent beklemeden giderse proses init'e bağlanır, temizliği o yapar.
+  - Bir proses kendi child'ını her zaman sonlandırabilir. Bağımsız başka bir prosesi ise yalnız kullanıcının yetkisi yetiyorsa sonlandırabilir.
+- `atexit` ve tamponlama
+  - Yazma işlemleri tamponlanır. Tampon boşaltılmadan (flush) proses sonlanırsa yazıldığı sanılan veri dosyaya ulaşmaz. `atexit` ile kaydedilen fonksiyonda tampon boşaltılabilir, ayrılan bellek serbest bırakılabilir.
+- Slayttaki C örneklerinin hepsi (`fork1.c`, `fork2.c`, `exec.c`, `atexit.c`, `zombie1.c`, `wait1.c`) ekrandan alınarak `gcc -Wall` ile uyarısız derlendi ve Linux'ta çalıştırıldı; ayrıntılı kodlar ve çıktılar genişletilmiş nottadır.
+
+* **Not:** İsterseniz bu dersin altyazı (.srt) dosyasını Gemini Notebook gibi bir yapay zeka aracına yükleyerek ders hakkında daha detaylı soru-cevaplar yapabilir ve dersi verimli çalışabilirsiniz.
