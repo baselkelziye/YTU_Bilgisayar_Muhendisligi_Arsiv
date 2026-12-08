@@ -39,7 +39,7 @@ Aşağıdaki tabloda her bir dersin konusu ile kısa ve genişletilmiş notları
 | **Ders 19** | Uygulama: Thread'ler ve Senkronizasyon, Dosya İşlemleri, Tip Dönüşümü ve İç Sınıflar | [Markdown](kisa_notlar/markdown/ders_19_ozet.md) · [PDF](kisa_notlar/ders_19_ozet.pdf) | [Markdown](genisletilmis_notlar/markdown/ders_19_genisletilmis.md) · [PDF](genisletilmis_notlar/ders_19_genisletilmis.pdf) |
 | **Ders 20** | İşletim Sistemi Kavramları, Java'da Thread'ler, JUnit, Thread Havuzu ve Senkronizasyon | [Markdown](kisa_notlar/markdown/ders_20_ozet.md) · [PDF](kisa_notlar/ders_20_ozet.pdf) | [Markdown](genisletilmis_notlar/markdown/ders_20_genisletilmis.md) · [PDF](genisletilmis_notlar/ders_20_genisletilmis.pdf) |
 | **Ders 22** | Üretici-Tüketici Problemi, Swing ile GUI ve Olay Yönetimi, Katmanlı Mimari, MVC, MVP ve MVVM | [Markdown](kisa_notlar/markdown/ders_22_ozet.md) · [PDF](kisa_notlar/ders_22_ozet.pdf) | [Markdown](genisletilmis_notlar/markdown/ders_22_genisletilmis.md) · [PDF](genisletilmis_notlar/ders_22_genisletilmis.pdf) |
-| **Ders 23** | Laboratuvar Sınavı Oturumu: Serileştirme ile Dosyaya Kaydetme (Kısa Kayıt) | [Markdown](kisa_notlar/markdown/ders_23_ozet.md) · [PDF](kisa_notlar/ders_23_ozet.pdf) | — |
+| **Ders 23** | Laboratuvar Sınavı Oturumu: Serileştirme ile Dosyaya Kaydetme (Kısa Kayıt) | [Markdown](kisa_notlar/markdown/ders_23_ozet.md) · [PDF](kisa_notlar/ders_23_ozet.pdf) | [Markdown](genisletilmis_notlar/markdown/ders_23_genisletilmis.md) · [PDF](genisletilmis_notlar/ders_23_genisletilmis.pdf) |
 
 > [!NOTE]
 > 12, 14, 15 ve 21 numaralı kayıtlar arşivde bulunmamaktadır. 12 ve 19 Mayıs 2021 haftalarında idari izin ve 19 Mayıs tatili nedeniyle ders yapılmamıştır.
