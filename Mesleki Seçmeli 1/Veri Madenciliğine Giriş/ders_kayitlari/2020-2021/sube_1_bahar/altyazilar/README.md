@@ -1,10 +1,10 @@
 # Veri Madenciliğine Giriş Ders Kayıtları Altyazıları
 
-Bu klasör, 2020-2021 Bahar eğitim öğretim yılındaki Veri Madenciliğine Giriş ders kayıtlarının altyazılarını içerir. Aynı yılın diğer şube ya da dönem kayıtları bir üst klasördedir (`../`).
+Bu klasör, 2020-2021 eğitim öğretim yılı Bahar dönemindeki Veri Madenciliğine Giriş (BLM4800 - 1. şube) ders kayıtlarının altyazılarını içerir.
 
-* **Dersi Veren Akademisyen:** Songül Varlı
+* **Dersi Veren Akademisyen:** Prof. Dr. Songül Varlı
 
-Dersler 12 Mart 2021 günü başlamıştır. Dosya adlarındaki `ders_x.srt` ifadesinde `x`, ilgili kaydın ders haftasını gösterir.
+Dosya adlarındaki `ders_x.srt` ifadesinde `x`, ders haftasını değil, ilgili kaydın kayıt arşivindeki ders sıra numarasını gösterir; `_lab` ekli dosyalar aynı haftanın lab oturumlarıdır. Altyazılardaki öğrenci adları ve kişisel bilgiler `[öğrenci]` / `[kişisel bilgi]` ile maskelenmiştir.
 
 ## Hafta Bilgisi
 
@@ -19,11 +19,3 @@ Dersler 12 Mart 2021 günü başlamıştır. Dosya adlarındaki `ders_x.srt` ifa
 - `ders_12.srt`: 28 Mayıs 2021
 - `ders_13.srt`: 4 Haziran 2021
 - `ders_14.srt`: 11 Haziran 2021
-
-## Eksik Kayıtlar
-
-- 7. hafta kayıt bulunmamaktadır.
-- 8. hafta kayıt bulunmamaktadır.
-- 10. hafta kayıt bulunmamaktadır.
-
-**Not:** İsterseniz bu kayıtları Gemini Notebook gibi bir araca atıp daha istifadeli hale getirebilirsiniz.
