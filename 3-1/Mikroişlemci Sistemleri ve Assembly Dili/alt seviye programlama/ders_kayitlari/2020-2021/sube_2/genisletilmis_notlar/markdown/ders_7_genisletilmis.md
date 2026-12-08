@@ -1,53 +1,85 @@
-# Ders 7 Genişletilmiş Notu: EXE Programlarının Derlenmesi ve DEBUG ile İzlenmesi
+# Ders 7 Genişletilmiş Notu: EXE Programlarının Derlenmesi, DEBUG ile İzlenmesi ve Örnek Programlar
 
 > Bu not, ders kaydının altyazısından hazırlanmış ayrıntılı ders notudur. Kısa tekrar için aynı dersin kısa notuna bakın.
 
 ## İçindekiler
 
-- 1. Örnek 1'in Yeniden Yazılması: Üçgenin Tipi
-- 2. Her EXE Programında Bulunan Beş Satır
-- 3. MASM ile Derleme ve LST, CRF Dosyaları
-- 4. LINK ile Bağlama ve MAP Dosyası
-- 5. Kod Segmentinin ve EXE Dosyasının Boyutu
-- 6. DEBUG ile Adım Adım İzleme
-- 7. Programı Farklı Değerlerle Denemek
-- 8. Soru-Cevap: Araçlar, Visual Studio, Yığın ve RETF
-- 9. Segmentlerle Birlikte Kullanılan Yazmaçlar
-- 10. Örnek 2: Dizinin Sıralı Olup Olmadığı
-- 11. Örnek 2'nin Derlenmesi ve Soru-Cevap
-- 12. Örnek 3: Yıl Sonu Notları
+- 1. Üçgen tipi programının EXE olarak yazılması
+- 2. DOSBox'ta derleme ve bağlama
+- 3. LST, CRF ve MAP dosyaları; kod segment boyutu
+- 4. EXE dosyasının boyutu ve çalıştırılması
+- 5. DEBUG ile programın adım adım izlenmesi
+- 6. Arada gelen sorular: Visual Studio, yığın işaretçisi ve dönüş
+- 7. Örnek 2: dizinin küçükten büyüğe sıralı olup olmadığı
+- 8. Derleme adımlarının tekrarı ve DEBUG ayrıntıları
+- 9. Örnek 3: başarısız, bütünlemeye kalan ve başarılı öğrenci sayısı
 - Örnek Sorular
 - Dersin Toparlaması
 
-## 1. Örnek 1'in Yeniden Yazılması: Üçgenin Tipi
+## 1. Üçgen tipi programının EXE olarak yazılması
 
-Önceki derste akış diyagramı çizilip kodu yazılan üçgen sorusu bu derste Notepad++'ta baştan yazıldı ve ilk kez DOSBox'ta derlenip çalıştırıldı. Soru slaytta şöyledir (ekrandan, 00:05:00):
+Ders, bir önceki hafta akış diyagramı çizilip kodlanan "üçgenin kenarları" örneğiyle başladı. Bu kez amaç, aynı programı baştan sona bir editörde (Notepad++) tam bir EXE tipi program olarak yazmak, DOSBox içinde derleyip bağlamak ve DEBUG ile adım adım çalıştırmaktı. Notepad++'ta dil olarak assembly seçilince anahtar sözcükler renklenir; hoca bunun yazım hatalarını fark etmeyi kolaylaştırdığını gösterdi.
 
-> 3 kenarı bilinen üçgenin tipini bulunuz. tip = 1 ⇒ eşkenar, tip = 2 ⇒ ikizkenar, tip = 3 ⇒ çeşitkenar.
+### 1.1 Segmentler
 
-EXE tipi programda üç segment vardır: data segment, stack segment ve code segment. Sıralarının derleyici açısından önemi yoktur. Ama genelde data ve stack segmenti üste yazılır, çünkü kod segmenti uzayıp gider. Notepad++'ta "Diller" menüsünden assembly seçilince kod renklendirilir ve yazım yanlışları daha kolay fark edilir.
+EXE tipi programda üç segment vardır: data segment, stack segment ve code segment. Sıralarının bir önemi yoktur, derleyici ne yapılmak istendiğini anlar. Alışkanlık olarak data ve stack segment üste yazılır, çünkü code segment uzayıp gider.
 
-Data segmentinde üç kenar byte olarak tanımlanır. Sonucun yazılacağı `tip` değişkeninin başlangıç değeri önemli olmadığı için `?` konur. Stack segmenti mutlaka `STACK` birleşim tipiyle tanımlanır, böylece yığın organizasyonunda çalışır. `DW 12 DUP(?)` 12 word'lük, yani 12 kez PUSH yapılabilecek bir yer ayırır. Programa kesme geldiğinde kesme mekanizması ya da işletim sistemi de zaman zaman bu yığını kullanır. Bu yüzden ihtiyaçtan en az 4-5 word büyük yığın ayrılmalıdır.
+Data segmentte üç kenar uzunluğu byte olarak tanımlandı (12, 17, 12) ve sonuç için `tip` değişkeni ayrıldı. Başlangıç değeri önemli olmayan değişkenler `?` ile tanımlanır. Segment `ENDS` ile kapatılır.
 
-Kod segmentine girer girmez `ASSUME` ile hangi segment adının hangi segment yazmacına karşılık geldiği söylenir. Segment adları serbesttir. Sonra ana yordam tanımlanır. C'de `main` fonksiyonu nasıl zorunluysa burada da bir ana yordam gerekir, ama adı `main` olmak zorunda değildir. Bu örnekte adı `ANA`'dır. Programın tamamı (ekrandan, 00:45:00):
+Stack segment `SEGMENT PARA STACK 'yigin'` biçiminde tanımlandı. Birleştirme tipinin mutlaka `STACK` yazılması gerekir, ki segment yığın düzeninde çalışsın. İçine `DW 12 DUP(?)` ile 12 word'lük, yani 12 kez `PUSH` yapılabilecek bir alan ayrıldı.
+
+> **Hocanın vurgusu:** Programa bir kesme geldiğinde kesme mekanizması ya da işletim sistemi zaman zaman bizim yığınımızı da kullanır. Bu yüzden yığın ihtiyacımızdan en az 4-5 word büyük tanımlanmalıdır.
+
+Code segment de `PARA` hizalamalı ve `'kod'` sınıflı tanımlandı. Hoca hizalama seçeneklerinin ilerleyen haftalarda ayrıca görüleceğini söyledi. Code segmentin hemen başında `ASSUME` ile hangi segment yazmacının hangi segment adıyla kullanılacağı söylenir (`CS:codesg, DS:datasg, SS:stacksg`). Segment adları serbestçe seçilebildiği için bu bildirim zorunludur.
+
+### 1.2 Ana yordam
+
+Ardından ana yordam `ANA PROC FAR` ile tanımlandı. C'de nasıl mutlaka bir `main` fonksiyonu varsa burada da bir ana yordam olmalıdır; ama adının `main` olması gerekmez, istenildiği gibi adlandırılabilir. Programın sonunda `END ANA` yazılarak hangi yordamın ana yordam olarak çalıştırılacağı belirtilir.
+
+### 1.3 Her EXE programındaki beş satır
+
+Program çalışmaya başladığında hangi code segmentte olduğumuz bellidir, ama verinin hangi data segmentten alınacağını programın kendisi ayarlamalıdır. Yapılmak istenen aslında `MOV DS, datasg` işlemidir, fakat komut setinde böyle bir komut yoktur. Bu yüzden değer önce segment yazmacı olmayan bir yazmaca (AX) alınır, sonra AX'ten DS'ye aktarılır:
 
 ```asm
-datasg   SEGMENT PARA 'veri'
+MOV AX, datasg   ; data segment degerinin ayarlanmasi
+MOV DS, AX
+```
+
+Ancak DS'nin değeri değiştirildiğinde, programdan önce işletim sisteminin ya da başka bir programın kullandığı data segment değeri hiçbir yere saklanmadan kaybolur. Program bitince oraya geri dönülebilmesi gerekir. Bunun için DS yığına atılır. Fiziksel adres segment değerinin 16 ile çarpılıp ofsete eklenmesiyle bulunduğu için yığına segmentle birlikte bir ofset değeri de konmalıdır; teamül gereği bu ofset 0'dır:
+
+```asm
+PUSH DS          ; geri donus adreslerinin ayarlanmasi
+XOR AX, AX
+PUSH AX
+```
+
+> **Hocanın vurgusu:** Bu beş satır istisnasız bütün EXE tipi programlarda bulunur. Tek fark data segmente verilen addır.
+
+Hoca bu satırların anlamının kesmeler haftasında daha iyi oturacağını söyledi.
+
+### 1.4 Programın gövdesi
+
+Gövdede A, B ve C değerleri AL, BL ve CL'ye alındı. AL ile BL eşitse `J1`'e gidilir. Değilse AL ile CL, o da eşit değilse BL ile CL karşılaştırılır; bunlardan biri eşitse üçgen ikizkenardır ve `J2`'ye gidilir. Hiçbiri eşit değilse `tip` = 3 (çeşitkenar) yazılıp `SON`'a atlanır. Hoca yazarken BL–CL karşılaştırmasını unuttuğunu fark edip ekledi. `J1`'de AL aynı zamanda CL'ye de eşitse üçgen eşkenardır (`tip` = 1), değilse `J2`'ye gidilir; `J2`'de `tip` = 2 yazılır.
+
+Yordam `RETF` ile biter. Yordamın tipi `FAR` ise `RETF`, `NEAR` ise `RET` ile dönülür. Sonra `ENDP`, `ENDS` ve `END ANA` yazılır. Ekrandaki son hali şöyledir (ekrandan, 00:45:00):
+
+```asm
+datasg   SEGMENT BYTE 'veri'
 a        DB 12
 b        DB 17
 c        DB 12
 tip      DB ?
 datasg   ENDS
-stacksg  SEGMENT PARA STACK 'yigin'
+stacksg  SEGMENT BYTE STACK 'yigin'
          DW 12 DUP(?)
 stacksg  ENDS
 codesg   SEGMENT PARA 'kod'
          ASSUME CS:codesg, DS:datasg, SS:stacksg
 ANA      PROC FAR
-         PUSH DS              ; geri donus adreslerinin ayarlanmasi
+         PUSH DS          ; geri donus adreslerinin ayarlanmasi
          XOR AX, AX
          PUSH AX
-         MOV AX, datasg       ; data segment degerinin ayarlanmasi
+         MOV AX, datasg   ; data segment degerinin ayarlanmasi
          MOV DS, AX
          MOV AL, a
          MOV BL, b
@@ -71,38 +103,13 @@ codesg   ENDS
          END ANA
 ```
 
-> **Ders sonrası not:** 00:45:00 karesinde `datasg` ve `stacksg` satırlarında `PARA` yerine `BYTE` yazıyor. Bu, 5. bölümdeki hizalama denemesinden kalan değişikliktir. Programın ilk hali `PARA` ile yazılmıştı (ekrandan, 00:15:00).
+Data ve stack segmentteki `BYTE` hizalaması, hocanın Bölüm 3.3'te hizalamanın etkisini göstermek için yaptığı değişikliktir; ilk yazımda üç segment de `PARA` idi (ekrandan, 00:15:00).
 
-Kodun mantığı şöyledir. Kenarlar AL, BL ve CL'ye alınır. AL ile BL eşitse `J1`'e gidilir. Orada AL CL'ye de eşitse üçgen eşkenardır (`tip = 1`), değilse ikizkenardır (`J2`, `tip = 2`). AL ile BL eşit değilse AL ile CL, sonra BL ile CL karşılaştırılır. Bunlardan biri eşitse ikizkenardır. Hiçbiri eşit değilse çeşitkenardır (`tip = 3`). Hoca kodu yazarken `CMP BL, CL` karşılaştırmasını unuttuğunu fark edip ekledi.
+Hoca, yazım (sözdizimi) hatası yapılırsa derleyicinin uyaracağını; yazım doğru ama mantık yanlışsa (örneğin bir koşul yanlış kurulmuşsa) bunun ancak DEBUG aşamasında fark edileceğini söyledi.
 
-FAR yordamdan `RETF` ile, NEAR yordamdan `F` olmadan `RET` ile dönülür. Sonra yordam `ENDP`, kod segmenti `ENDS` ile kapatılır. Programın bittiğini gösteren `END` komutundan sonra hangi yordamın ana yordam olarak çalıştırılacağı yazılır.
+## 2. DOSBox'ta derleme ve bağlama
 
-Yazım (sözdizimi) hatası yapılırsa derleyici uyarır. Mantıksal bir hata, örneğin bir `if` koşulunun yanlış kurulması ise ancak DEBUG aşamasında fark edilir.
-
-## 2. Her EXE Programında Bulunan Beş Satır
-
-Program çalışmadan önce segment yazmaçlarında (DS, SS, CS) çeşitli değerler vardır. Kod çalışmaya başladığında hangi kod segmentinde olunduğu bellidir. Ama verinin hangi data segmentinden alınacağı programcı tarafından ayarlanmalıdır. Yapılmak istenen aslında `MOV DS, datasg`'dir. Komut kümesinde (instruction set) segment yazmacına doğrudan böyle bir değer atayan komut yoktur. Bu yüzden datasg'nin 4 haneli onaltılık değeri önce AX'e alınır, sonra AX'ten DS'ye aktarılır:
-
-```asm
-MOV AX, datasg
-MOV DS, AX
-```
-
-DS'ye yeni değer yazıldığı anda eski değeri kaybolur. Oysa program bittiğinde işletim sisteminin ya da programı çağıran başka bir programın kullandığı data segmentine geri dönülebilmelidir. Bu yüzden eski DS değeri önce yığına atılır. Fiziksel adrese erişmek için segment değeri 16 ile çarpılıp offset eklendiğini hatırlayın. Bir adres için hem segment hem offset gerekir. DS'nin hangi offseti verilirse verilsin sorun olmaz. Bu nedenle segment olarak DS, offset olarak 0 yığına konur:
-
-```asm
-PUSH DS        ; geri donus adreslerinin ayarlanmasi
-XOR AX, AX
-PUSH AX
-```
-
-İlk üç satıra "geri dönüş adreslerinin ayarlanması", son iki satıra "data segment değerinin ayarlanması" denir. Bu beş satır istisnasız bütün EXE programlarında vardır. Tek fark data segmentine verilen addır. Hoca bunun nedeninin kesmeler (interrupt) anlatılınca daha iyi anlaşılacağını söyledi.
-
-> **Hocanın vurgusu:** Bu beş satır ana kod bloğuna başlamadan önce yapılan, her EXE programında olması gereken standart satırlardır.
-
-## 3. MASM ile Derleme ve LST, CRF Dosyaları
-
-Kaynak dosya `.asm` uzantısıyla kaydedildi (`191120a.asm`). Hoca dosyaları tarih ve harfle adlandırıyor: o günün ilk örneği `a`, ikincisi `b`. DOSBox'ta yerel disk önce bağlanır, sonra dosyanın olduğu klasöre geçilir (ekrandan, 00:20:00):
+Dosya `.asm` uzantısıyla kaydedildi (`191120a.asm`; hoca dosyalara tarih ve sıra harfi veriyor). Uzantının türü aslında çok önemli değildir. DOSBox'ta önce disk bağlanır ve çalışma klasörüne gidilir (ekrandan, 00:20:00):
 
 ```text
 Z:\>mount C C:\
@@ -112,31 +119,37 @@ C:\ASM>dir 19*
 C:\ASM>masm 191120a.asm
 ```
 
-`dir 19*` ile adı `19` ile başlayan dosyalar listelenir. `*` "devamı herhangi bir şey olabilir" demektir. `dir` komutu klasördeki dosyaları ve alt klasörleri gösterir.
+### 2.1 MASM
 
-MASM (Microsoft Macro Assembler) derleyicidir. Komut satırında C derlerken kullanılan GCC'nin karşılığı gibi düşünülebilir. Sonda `;` olmadan çalıştırılınca MASM üç soru sorar:
+Derleyicinin adı MASM'dir. Komutun sonuna noktalı virgül konmazsa MASM çeşitli sorular sorar:
 
-- OBJ dosyasının adı: derleme başarılı olursa üretilecek nesne (object) kodu dosyası. Örnekte `test` verildi.
-- LST dosyasının adı: varsayılanı `NUL.LST`'dir, yani ad verilmezse oluşturulmaz. Örnekte `test` verildi.
-- CRF dosyasının adı: çapraz referans (cross reference) dosyası. Bu da varsayılan olarak oluşturulmaz. Örnekte `test` verildi.
+- Başarılı derlerse oluşturacağı nesne (OBJ) dosyasının adı ne olsun? (Varsayılan, kaynakla aynı ad.) Hoca ad olarak `test` verdi.
+- Kaynak kodun, makine kodunun ve segment tanımlarının birlikte görüldüğü LST dosyası oluşturulsun mu? Varsayılan `NUL.LST`'dir, yani ad verilmezse oluşturulmaz. Hoca `test.lst` istedi.
+- Çapraz başvuru (CRF) dosyası oluşturulsun mu? Bu da varsayılan olarak `NUL`'dur. Birden çok yordam varsa yordamların birbirine nasıl bağlandığını gösterir. Hoca bunu da `test` adıyla oluşturdu.
 
-Derleme sonunda "0 Warning Errors, 0 Severe Errors" yazdı. Birine uyarı, diğerine hata denebilir.
+Derleme "0 Warning Errors, 0 Severe Errors" ile bitti.
 
-> **Hocanın vurgusu:** Bu tarafta birkaç durum dışında uyarı ile hata aynı şeydir. Yüksek seviyeli dillerde yüzlerce uyarıyla kod çalışabilir, ama burada uyarı bile olmamalıdır.
+> **Hocanın vurgusu:** Assembly'de birkaç durum dışında uyarı ile hata aynı şeydir; uyarı bile olmamalıdır. Java'da yüzlerce uyarıyla çalışan kod gibi düşünüp uyarılara aldanmayın.
 
-LST dosyasında yazılan kodun birebir aynısı, yorum satırlarıyla birlikte görülür. Her satırın yanında komutun offseti ve makine kodu (OBJ kod) karşılığı vardır. Örneğin bir CMP komutu iki onaltılık byte'tır. Segmentlerin hizalama, birleşim ve sınıf tipleri ile boyutları da listelenir. Birleşim tipi verilmeyen segment için `NONE` yazar. Bellekteki bir değişkene atıf yapan komutlarda adres henüz verilmemiştir, çünkü adresi program çalıştırılırken işletim sistemi verir. Bu yerler LST dosyasında `R` ile işaretlenir.
+Komut `masm 191120a.asm;` biçiminde noktalı virgülle verilirse hiçbir şey sormaz, yalnız `191120a.obj` dosyasını üretir.
 
-CRF dosyası, program birden fazla yordam içerdiğinde bu yordamların ve sembollerin birbirine nasıl bağlandığını gösterir. Nasıl kullanıldığı ilerideki derslerde görülecek. Notepad++'ta açıldığında ikili (binary) bir içerik görülür (ekrandan, 00:25:00).
+### 2.2 LINK
 
-Bu yardımcı dosyalar istenmiyorsa komutun sonuna `;` konur: `masm 191120a.asm;` soru sormadan yalnız `191120a.obj` dosyasını üretir.
+Hatasız derlenen OBJ dosyası bağlayıcıdan (LINK) geçirilir. Noktalı virgül konmazsa LINK de sorular sorar: oluşturulacak EXE dosyasının adı (Enter'a basılırsa kaynakla aynı ad), MAP dosyasının adı (hoca `test` verdi) ve kullanılacak kütüphaneler (bu derste kütüphane kullanılmadığı için Enter). Bağlama sonunda uyarı ya da hata yazılmıyorsa işlem başarılıdır. Noktalı virgülle (`link 191120a.obj;`) verilirse doğrudan `191120a.exe` oluşur.
 
-## 4. LINK ile Bağlama ve MAP Dosyası
+## 3. LST, CRF ve MAP dosyaları; kod segment boyutu
 
-Hatasız derlenen OBJ dosyası LINK'ten geçirilir: `link 191120a.obj`. Sonda `;` yoksa LINK de soru sorar. EXE dosyasının adı için Enter'a basılırsa `191120a.exe` üretilir. MAP dosyası için ad verilirse (örnekte `test`) MAP dosyası da üretilir. Kütüphane sorusu bu derste hiç kullanılmayacağı için Enter ile geçilir. Bağlama başarılıysa uyarı ya da hata yazılmaz.
+### 3.1 LST dosyası
 
-Neden tek adımda EXE üretilmiyor sorusuna hoca birkaç ders sonra birden fazla OBJ dosyası ayrı ayrı oluşturulup birlikte bağlanacağını söyledi. Bağlama adımının ayrı olmasının nedeni budur.
+LST dosyasında yazılan kodun birebir aynısı, yorum satırlarıyla birlikte bulunur. Her satırın yanında komutun makine kodu (OBJ karşılığı) yazar. Örneğin bir `CMP` komutunun karşılığı iki onaltılık bayttan oluşur, yani 2 bayttır. Dosyanın sonunda her segmentin boyutu, hizalaması, birleştirme tipi (tanımlanmamışsa boş), sınıfı, kullanılan etiket ve değişkenler ile hata durumu listelenir.
 
-MAP dosyası segmentlerin nereye yerleştiğini gösterir (ekrandan, 00:30:00):
+Bellekteki bir değişkene başvuran komutlarda adres alanının yanında `R` işareti görülür. Bunun nedeni, değişkenin adresinin henüz belli olmamasıdır; adres program çalıştırılırken işletim sistemi tarafından verilir.
+
+CRF dosyası da Notepad++ ile açılabildi, ama içeriği büyük ölçüde okunmaz karakterlerden oluşuyordu (ekrandan, 00:25:00). Hoca kullanımının ilerleyen derslerde görüleceğini söyledi.
+
+### 3.2 MAP dosyası
+
+MAP dosyası her sınıf tipindeki segmentin bellekte nereye yerleştirildiğini gösterir (ekrandan, 00:30:00):
 
 ```text
  Start  Stop   Length Name     Class
@@ -147,435 +160,498 @@ MAP dosyası segmentlerin nereye yerleştiğini gösterir (ekrandan, 00:30:00):
  Program entry point at 0003:0000
 ```
 
-Veri segmenti 4 byte'tır: üç kenar ve `tip`. Yığın `18h` byte'tır. 12 word = 24 byte = `18h` (16 + 8). Kod segmenti `3Ah` byte'tır.
+Data segmentin boyutu 4 bayttır (a, b, c, tip). Yığın 12 word = 24 bayt = `18h` bayttır. Code segment `3Ah` bayttır.
 
-Hoca ardından segment hizalamasının etkisini göstermek için data segmentinin, sonra stack segmentinin hizalamasını `PARA` yerine `BYTE` yaptı ve yeniden derleyip `test2.map` üretti. Beklediği fark o gün görünmedi ve hoca bunu sonra yeniden göstereceğini söyleyerek geçti. <!-- BELİRSİZ: hizalama denemesinde gösterilmek istenen fark altyazıda açıklanmıyor -->
+> **Ek bilgi (derste anlatılmadı):** `PARA` hizalamasında her segment 16'nın katı olan bir adreste başlar. Bu yüzden 4 baytlık data segmentten sonra yığın `00010H`'de, yığından sonra code segment `00030H`'de başlıyor; aradaki baytlar boş kalır. `BYTE` hizalamada segment bir önceki segmentin hemen ardından başlayabilir. Hoca bu farkı göstermek istedi, ama değişiklik o anda MAP dosyasına yansımadı.
 
-## 5. Kod Segmentinin ve EXE Dosyasının Boyutu
+### 3.3 Hizalama denemesi
 
-Kod segmentinin boyutu birkaç yolla bulunabilir. Birincisi LST dosyasındaki makine kodu byte'larını tek tek saymaktır. İkincisi her komutun kaç byte olduğuna komut kümesinden bakmaktır. Hoca bunun en yavaş yol olduğunu, sınav süresinin yetmediğini söyleyenlerin genelde bu yolu seçtiğini belirtti. Üçüncüsü offsetleri izlemektir. İlk komut `PUSH DS` 0000 offsetinden başlar ve 1 byte'tır. Sonraki komutların başladığı offsetler şöyle hesaplanır:
+Bir öğrencinin daha önce "Hizalama neyi değiştiriyor?" diye sorduğunu hatırlatan hoca, data segmentin hizalamasını `BYTE` yaptı, yeniden derleyip `test2.map` adıyla bağladı. Beklediği fark görünmeyince stack segmenti de `BYTE` yaptı; ancak açık olan MAP dosyası güncellenmiş haliyle gösterilemedi ve hoca buna daha sonra bakacağını söyleyerek konuyu kapattı.
 
-| Komut | Boy (byte) | Başlangıç offseti |
-|---|---|---|
-| `PUSH DS` | 1 | 0 |
-| `XOR AX, AX` | 2 | 1 |
-| `PUSH AX` | 1 | 3 |
-| `MOV AX, datasg` | 3 | 4 |
-| `MOV DS, AX` | 2 | 7 |
-| `MOV AL, a` | 3 | 9 |
-| `MOV BL, b` | 4 | 12 (`0Ch`) |
-| `MOV CL, c` | 4 | 16 (`10h`) |
-| `CMP AL, BL` | 2 | `14h` |
-| `JE J1` | 2 | `16h` |
+### 3.4 Kod segment boyutunun hesaplanması
 
-Son komut `RETF`'in makine kodu `CB`'dir, 1 byte'tır ve `39h` offsetindedir. Kod segmenti 0'dan `39h`'ye kadar gider, boyutu `3Ah` = 3 · 16 + 10 = 58 byte'tır. LST'deki byte'lar tek tek sayılsa da 58 çıkar.
+LST dosyasında code segment 0 ofsetinden başlar ve her komut boyu kadar ilerler: `PUSH DS` 1 bayt olduğu için sonraki komut 1'de, `XOR AX,AX` 2 bayt olduğu için sonraki 1 + 2 = 3'te, `PUSH AX` 1 bayt olduğu için 3 + 1 = 4'te, `MOV AX,datasg` 3 bayt olduğu için 4 + 3 = 7'de başlar; aynı biçimde 7 + 2 = 9, 9 + 3 = 12, 12 + 4 = 16 diye devam eder. Son komut `RETF`'in makine kodu `CB`'dir ve 1 bayttır; `0039h`'dan `003Ah`'ya gelinir. Dolayısıyla:
 
-> **Hocanın vurgusu:** "Kod segmentinin boyutu ne kadardır?" türünden sorular sorulur. Cevap LST, MAP ya da DEBUG'daki son komutun offsetinden hızlıca bulunabilir.
+$$\text{3Ah} = 3 \cdot 16 + 10 = 58 \text{ bayt}$$
 
-`dir 191120a.*` ile ASM, OBJ ve EXE dosyaları listelendi. EXE dosyası 618 byte'tır. Kod yalnız 58 byte iken dosyanın bu kadar büyük olmasının nedeni, EXE dosyasının başına programın nasıl yükleneceği ve çalıştırılacağı gibi bilgileri tutan bir başlık (header) eklenmesidir. Bu başlık 512 byte'tır. Geri kalanı data, stack ve code segmentleridir. Derleyici birkaç byte'ı da başka işler için koymuş olabilir. MAP dosyasına göre programın bellek görüntüsü `00000h` ile `00069h` arasıdır, yani `6Ah` = 106 byte'tır. 512 + 106 = 618 eder (ara adım eklendi).
+> **Hocanın vurgusu:** "Kod segmentin boyutu ne kadardır?" sınavda sorulan bir sorudur. Komutlar tek tek sayılabilir, her komutun boyu komut setinden bulunabilir ya da doğrudan LST dosyasına bakılabilir.
 
-## 6. DEBUG ile Adım Adım İzleme
+## 4. EXE dosyasının boyutu ve çalıştırılması
 
-EXE dosyası `191120a.exe` ya da yalnız `191120a` yazılarak çalıştırılabilir. Program çalışır ve hemen biter. Ekrana bir şey yazmadığı için hiçbir şey görülmez. C'de sonucu printf ile yazdırmayan bir programda olduğu gibi. Bu yüzden program `debug 191120a.exe` ile adım adım incelenir. Bu derste DEBUG komutlarının bir kısmı görüldü:
+`dir 191120a.*` ile bakıldığında bir ASM, bir OBJ ve bir EXE dosyası görüldü. Ekranda EXE dosyası 619 bayt görünüyor (ekrandan, 00:35:00); hoca 618 diye okudu. Kodu birlikte incelerken 58 bayt bulunmuştu; aradaki farkın nedeni EXE başlığıdır. EXE programların başına, programın nasıl çalıştırılacağı ve belleklerin nasıl yönetileceği gibi bilgileri tutan bir başlık (header) eklenir ve bu başlık 512 bayt yer kaplar. Geri kalanı data, code ve stack segmentlerine, belki de derleyicinin eklediği birkaç ek bayta aittir.
 
-- `U` (unassemble): kod segmentinin başından itibaren komutları makine kodlarıyla gösterir. Tekrar `U` denince devam eder. `RETF`'ten sonraki satırlar bellekte rastgele duran değerlerin komut karşılıklarıdır, programla ilgisi yoktur.
-- `R`: yazmaçların o anki değerlerini, bayrakları ve sıradaki komutu gösterir.
-- `T` (trace): sıradaki tek komutu çalıştırır.
-- `G` (go): programı başarılı biçimde sonlanana kadar çalıştırır.
-- `D` (display): belleği gösterir. `D ds:0` data segmentini 0 offsetinden gösterir.
-- `L` (load): programı yeniden yükler.
-- `Q` (quit): DEBUG'dan çıkar.
+Program komut satırına adı yazılarak (uzantı yazılmasa bile) çalıştırılabilir. Çalıştı ve hemen bitti; çünkü yalnızca üçgenin tipini bulup bir değişkene yazıyor. Bu, C'de bir hesap yapıp sonucu `printf` ile yazdırmamaya benzer: program çalışır ve kapanır. Henüz ekrana yazma ya da klavyeden okuma görülmediği için sonucu görmenin yolu programı DEBUG ile adım adım izlemektir.
 
-`R` çıktısında AX, BX, CX, DX, SP, BP, SI, DI, DS, ES, SS, CS, IP ve sekiz bayrağın durumu görülür. Örneğin elde yoksa `NC` (no carry), yön bayrağı yukarı doğruysa `UP` yazar. Bu kısaltmaların hepsini ezberlemek gerekmez. Bunlar komut kümesinde değil, DEBUG'a özgü gösterimlerdir. Alt satırda sıradaki komutun `CS:offset` adresi, makine kodu ve komut yer alır.
+## 5. DEBUG ile programın adım adım izlenmesi
 
-> **Hocanın vurgusu:** DEBUG ortamında görülen her sayı, sonunda `H` yazmasa da onaltılıktır.
+Program `debug 191120a.exe` ile DEBUG'a yüklendi.
 
-İzleme şöyle ilerledi (ekrandan, 00:40:00):
+### 5.1 U ve R komutları
 
-```text
-AX=FFFF BX=0000 CX=006A DX=0000 SP=0018 BP=0000 SI=0000 DI=0000
-DS=075A ES=075A SS=076B CS=076D IP=0000 NV UP EI PL NZ NA PO NC
-076D:0000 1E        PUSH DS
--t
-AX=FFFF BX=0000 CX=006A DX=0000 SP=0016 BP=0000 SI=0000 DI=0000
-DS=075A ES=075A SS=076B CS=076D IP=0001 NV UP EI PL NZ NA PO NC
-076D:0001 33C0      XOR AX,AX
-```
+`U` (unassemble) komutu, code segmentin başından itibaren yazılan komutları gösterir; tekrar `U` denirse devam eder. `RETF`'e kadar olan komutlar bizimdir; `RETF` ile geldiğimiz yere döneceğimiz için ondan sonraki komutlar bellekteki rastgele değerlerin ya da başka programların komut karşılıklarıdır ve bizi ilgilendirmez.
 
-`PUSH DS` 1 byte olduğu için CS değişmez, IP 1 artar. AX, BX, CX, DX, BP, SI, DI ve segment yazmaçları değişmez. Değişen SP'dir: `0018h`'den `0016h`'ye düşer. Yığının kapasitesi `18h` = 24 byte = 12 word'tür ve yığına her zaman word konduğu için SP 2 azalır.
+`R` komutu yazmaçların o anki durumunu gösterir: AX, BX, CX, DX, SP, BP, SI, DI, DS, ES, SS, CS, IP ve sekiz bayrağın durumu. Örneğin elde yokken `NC` (no carry), yön bayrağı yukarı doğruyken `UP` yazar. Hoca bunların ezberlenmesine gerek olmadığını, zamanla alışılacağını söyledi. En alttaki satır sıradaki çalıştırılacak komutu, adresini (CS:ofset) ve makine kodunu gösterir; buradan komutun kaç bayt olduğu görülür.
 
-`XOR AX, AX` 2 byte'tır, IP 1 + 2 = 3 olur. AX `0000` olur. PUSH komutu bayrakları etkilemez, XOR etkiler. Bu adımda sıfır bayrağı `NZ`'den `ZR`'ye, eşlik bayrağı `PO`'dan (odd parity) `PE`'ye (even parity) geçer. `PUSH AX` ile 0 yığına konur, SP yine 2 azalır.
+> **Hocanın vurgusu:** DEBUG ortamında görülen her şey, sonunda `h` yazmasa bile onaltılıktır.
 
-Sıradaki `MOV AX, 076A` komutunda datasg'nin değeri görülür: `076Ah`. O anki DS ise `075Ah`'dir. `T` ile bu değer AX'e, sonra `MOV DS, AX` ile DS'ye alınır. Artık `D ds:0` programın verisini gösterir (ekrandan, 00:45:00):
+Ekranda başlangıç durumu şöyleydi (ekrandan, 00:40:00): `AX=FFFF BX=0000 CX=006A DX=0000 SP=0018 BP=0000 SI=0000 DI=0000 DS=075A ES=075A SS=076B CS=076D IP=0000`, bayraklar `NV UP EI PL NZ NA PO NC`, sıradaki komut `076D:0000 1E PUSH DS`.
 
-```text
-076A:0000  0C 11 0C 00 ...
-```
+### 5.2 T komutuyla ilk adımlar
 
-12 = `0Ch`, 17 = `11h`, 12 = `0Ch`. Dördüncü byte `tip` için ayrılan yerdir. `?` ile tanımlandığı için içinde ne olacağı belli değildir. O anda bellekte 0 olduğu için 0 görülür.
+Komut çalıştırmak için `T` (trace) kullanılır. Hoca her adımdan önce neyin değişeceğini tahmin ettirdi:
 
-`MOV AL, [0000]` satırında köşeli parantez bir adres gösterir. Veri söz konusu olduğu için bu adres data segmentindedir. Komut data segmentinin 0 offsetindeki bir byte'ı AL'ye alır. Bir byte alındığı, ilk operand AL byte olduğu için bellidir. DEBUG satırın sonunda o adresteki değeri de gösterir: `DS:0000=0C`. `T` ile AL `0Ch` olur. Sonra BL'ye 0001 adresindeki `11h`, CL'ye `0Ch` gelir.
+- `PUSH DS` (1 bayt): CS değişmez, IP 0 → 1 olur. AX, BX, CX, DX değişmez. Yığına bir word atıldığı için SP `0018` → `0016` olur. BP, SI, DI ve segment yazmaçları değişmez.
+- `XOR AX,AX` (2 bayt): IP 1 + 2 = 3 olur, AX = 0 olur. `PUSH` komutu bayrakları etkilemez, ama `XOR` etkiler: sıfır bayrağı `NZ` → `ZR`, eşlik bayrağı `PO` → `PE` oldu.
+- `PUSH AX`: SP `0014` olur, IP ilerler.
+- `MOV AX,076A` ve `MOV DS,AX`: AX'e kendi data segmentimizin değeri `076A` alınır, sonra DS `075A`'dan `076A`'ya geçer (ekrandan, 00:45:00).
 
-`CMP AL, BL` (IP = `14h`) çalışır. AL ile BL eşit değildir. Sıradaki `JE J1` DEBUG'da `JZ` olarak görünür. Jump equal ile jump zero aynı komuttur, derleyici `JE`'yi `JZ` olarak çevirir. Eşitlik olmadığı için sıçrama olmaz, IP 2 byte ilerleyip `16h`'den `18h`'ye geçer. `CMP AL, CL` eşittir, bu yüzden `JZ` IP'yi `0034h`'ye götürür. Bu adres `J2`'dir.
+SP'nin neden `18`'den `16`'ya düştüğünü hoca şöyle açıkladı: yığın 12 word = 24 bayt = `18h` bayt kapasitelidir. Yığına atılan her şey word tipindedir, yani 2 bayttır. 2 bayt düşülünce SP `0016h` olur.
 
-`J2`'deki komut DEBUG'da `MOV BYTE PTR [0003], 02` olarak görünür. Önceki MOV komutlarında operandlardan biri byte yazmaç olduğu için işlemin boyu belliydi. Burada operand bir sayıdır ve 2 değeri bu adrese byte, word ya da doubleword olarak yazılabilir. Bu yüzden boyut başa `BYTE PTR` ile yazılır. `RETF`'ten önce `D ds:0` ile veri yeniden gösterildi: `0C 11 0C 02`. Sonuç ikizkenardır. `RETF` ile dönüldükten sonra çeşitli işlemler, örneğin `INT 20`, çalışır ve program biter (ekrandan, 00:50:00).
+### 5.3 Data segmentin görüntülenmesi
 
-> **Ek bilgi (derste anlatılmadı):** Başta yığına konan eski DS ve 0, DOS'un programın önüne koyduğu PSP (Program Segment Prefix) bölgesinin başını gösterir. PSP'nin ilk iki byte'ı `INT 20h` komutudur. `RETF` bu adrese döndüğü için `INT 20h` çalışır ve program DOS'a döner. 00:50:00 karesinde `RETF`'ten sonra `075A:0000 INT 20` satırının görülmesi bundandır.
+DS ayarlandıktan sonra `D` (display) komutuyla `d ds:0` yazılarak data segment görüntülendi. Beklenen değerler 12 → `0C`, 17 → `11`, 12 → `0C` ve `tip` için `?` idi. Ekranda `0C 11 0C 00` görüldü (ekrandan, 00:45:00). `?` ile tanımlanan bayt bu çalıştırmada 0 çıktı; bellekte orada 0 varmış, her zaman 0 gelmeyebilir. Sonuç bu dördüncü baytta 1, 2 ya da 3 olarak görülecektir.
 
-## 7. Programı Farklı Değerlerle Denemek
+### 5.4 Karşılaştırmalar ve dallanma
 
-Program olası bütün durumlar için ayrı ayrı denendi. Her değişiklikten sonra yeniden `masm`, `link` ve `debug` yapılması gerekir. Bu kez `T` ile yalnız ilk beş satır çalıştırıldı, sonra `G` ile program sonuna kadar götürüldü ve `D ds:0` ile sonuç okundu:
+`MOV AL,[0000]` satırında köşeli parantez adres anlamına gelir: veri olduğu için data segmentin 0. adresindeki değer alınır. DEBUG böyle satırlarda o adresteki değeri de yanına yazar (`DS:0000=0C`).
 
-- `c` 17 yapıldı: veri `0C 11 11`, sonuç 2 (ikizkenar). Kare bu durumu gösteriyor (ekrandan, 00:50:00).
-- Başka bir ikizkenar kombinasyonu daha denendi, sonuç yine 2. <!-- BELİRSİZ: hangi kenarın değiştirildiği altyazıda net değil -->
-- Bir kenar 18 yapıldı: veri `0C 11 12`, sonuç 3 (çeşitkenar).
-- Üç kenar da 18 yapıldı: sonuç 1 (eşkenar).
+**Soru:** 1 baytlık veri alınacağı nereden anlaşılıyor?
+**Cevap:** İlk operand (AL) byte olduğu için ikincisi de byte olmak zorundadır.
 
-> **Hocanın vurgusu:** Yazdığınız programı bütün olası değerler için ayrı ayrı deneyerek test etmelisiniz.
+AL `0C`, BL `11`, CL `0C` oldu. IP `0014`'teyken `CMP AL,BL` çalıştı; AL ile BL eşit olmadığı için sonraki `JE J1` dallanmadı. DEBUG bu komutu `JZ` olarak gösterir; `JE` ile `JZ` aynı komuttur. 2 baytlık atlama komutu dallanmadığı için IP 16 + 2 = 18 olur ve bir alttan devam edilir. `CMP AL,CL`'de iki değer eşit olduğu için bu kez `0034`'e dallanıldı. Burada `MOV tip, 2` komutu `MOV BYTE PTR [0003],02` olarak görüldü. Önceki `MOV AL,[0000]`'da boyut AL'den anlaşılıyordu; ama bir adrese sabit sayı yazarken sayı byte, word ya da double word olarak yerleştirilebileceği için boyut `BYTE PTR` ile belirtilmiştir (ekrandan, 00:40:00).
 
-Bir öğrenci ilk beş komut çalışmadan data segmentine bakılınca neden farklı şeyler göründüğünü sordu. Hoca o anda DS'nin programa ait olmadığını, programın kendi data segmentine ancak DS'yi ayarlayan iki satır çalışınca erişildiğini anlattı.
+`RETF`'ten önce `d ds:0` ile `0C 11 0C 02` görüldü; `tip` = 2, yani ikizkenar. `RETF` ile dönülünce program `INT 20` gibi işlemlerle sonlandı (ekrandan, 00:50:00).
 
-Hoca EXE programlarını DOSBox üzerinden komut satırında derleyip, oluşan makine kodlarını ve adım adım izlemeyi gözlemlemeyi önerdi.
+### 5.5 G ve Q komutları; bütün durumların denenmesi
 
-## 8. Soru-Cevap: Araçlar, Visual Studio, Yığın ve RETF
+Hoca programı farklı değerlerle yeniden derleyip bağladı ve bu kez `G` (go) komutunu gösterdi. `G`, programı başarılı biçimde sonlanana kadar, `RETF` dahil bütün satırları çalıştırır. Önce baştaki beş satır `T` ile çalıştırılıp DS ayarlanır, sonra `G` denir, ardından `d ds:0` ile sonuca bakılır.
 
-**Soru:** DOSBox'ta MASM ile derlerken "illegal command" hatası alınıyor. Nasıl çözülür?
-**Cevap:** DOSBox'ta bağlanan klasörde (`C:\ASM`) `MASM.EXE`, `LINK.EXE`, `DEBUG`, `EDIT` ve çapraz referans araçları gibi programların bulunması gerekir. Bunlar ayrı birer programdır ve klasörde yoksa komut tanınmaz.
+- c = 17 yapılınca (12, 17, 17) sonuç yine 2 (ikizkenar) çıktı.
+- Değerler birbirinden farklı yapılınca sonuç 3 (çeşitkenar) çıktı.
+- Üçü eşit yapılınca sonuç 1 (eşkenar) çıktı.
 
-**Soru:** Hangi programlar kullanılacak?
-**Cevap:** Üç program: MASM ile derlenir, LINK ile bağlanır, DEBUG ile çalıştırılıp izlenir.
+`Q` (quit) komutu DEBUG'dan çıkar.
 
-**Soru:** Visual Studio'da data segment, ENDS gibi ifadeler sözdizimi hatası veriyor. Neden?
-**Cevap:** Visual Studio'da C dosyasının içindeki assembly bloğunda tam program yazılamaz. Yalnız kod kesimi yazılabilir. Data ve stack segmenti tanımlanmaz, yığına DS atma gibi başlangıç satırları da yazılmaz, doğrudan kod bloğuyla başlanır. Kullanılacak değişkenler (örnekteki a, b, c, tip) yukarıda C tarafında tanımlanır. Hoca ayrıca dosyanın C++ değil C uzantılı olması gerektiğini söyledi. Bu yol, EXE programı DOSBox'ta çalıştırmayı öğrenmeden önce kodu deneyebilmek için gösterilmişti. Artık tam EXE programı yazılıp DOSBox'ta derlenebiliyor. Bir şeyi hızlıca denemek ve sonucu C ile ekrana yazdırmak için Visual Studio yine kullanılabilir.
+**Soru:** Beş satırı çalıştırmadan data segmente bakarsak ne görürüz?
+**Cevap:** O an DS'nin gösterdiği segment bizim data segmentimiz değildir. Data segment, değer ayarlayan iki satır (`MOV AX,datasg` ve `MOV DS,AX`) çalıştığı anda bizim segmentimize döner.
 
-**Soru:** Visual Studio'da baştan sona yalnız assembly'den oluşan `.asm` dosyası yazılamıyor mu?
-**Cevap:** Yazılabiliyor. Bu, dönemin son haftasının konusu.
+> **Hocanın vurgusu:** Yazdığınız programı bu şekilde bütün olası değerler için ayrı ayrı çalıştırarak test etmelisiniz.
 
-**Soru:** DEBUG'da stack pointer neye göre değişiyor?
-**Cevap:** Yığın `DW 12 DUP(?)` ile tanımlandı. 12 word = 24 byte'tır. Onaltılık karşılığı: 24'ten 16 çıkınca 8 kalır, yani bir 16 ve bir 8 vardır, `18h`. Yığına bir şey konunca, örneğin DS, bu bir word'tür. `18h`'den 2 çıkar, `16h` kalır. Yığında kalan alan azaldığı için SP azalır.
+Hoca, EXE programları için DOSBox'u önerdi; komut satırından çalıştırıp hangi makine kodlarının üretildiği ve programın adım adım nasıl izlendiği bu şekilde gözlenebilir.
 
-**Soru:** Yığından bir şey çekilince SP tekrar artar mı?
-**Cevap:** Evet.
+**Soru:** DOSBox'ta MASM'ı çalıştırınca "illegal command" hatası alıyorum.
+**Cevap:** DOSBox'ın bağlandığı klasörde MASM, LINK, DEBUG, EDIT ve çapraz başvuru araçları gibi programların bulunması gerekir. Bunlar birer programdır; hoca hepsini paketleyip paylaşacağını söyledi.
 
-**Soru:** Programın sonunda `POP DS` yapılmıyor. O zaman başta yığına atmanın anlamı ne?
-**Cevap:** Programın sonundaki `RET` ya da `RETF` komutu yığından değer çeker. `RET` yığından bir word, `RETF` iki word çeker. Nereye dönüleceği yığından alınır. Bu işlemler `RETF`'in içinde otomatik olarak tanımlıdır. Hoca bir sonraki programda `RETF` çalışırken yığının nasıl değiştiğinin inceleneceğini söyledi.
+## 6. Arada gelen sorular: Visual Studio, yığın işaretçisi ve dönüş
 
-> **Ek bilgi (derste anlatılmadı):** `RETF` önce IP'yi, sonra CS'yi yığından çeker. Başta önce DS, sonra 0 konduğu için `RETF` IP = 0 ve CS = eski DS değerini alır. Yani eski DS yığından `POP` ile değil, CS olarak çekilir.
+### 6.1 Visual Studio'da satır içi assembly
 
-## 9. Segmentlerle Birlikte Kullanılan Yazmaçlar
+**Soru:** Visual Studio'da `DB`, `SEGMENT`, `ENDS` gibi satırlar sözdizimi hatası veriyor. Neden?
+**Cevap:** Ekranda paylaşılan örnekte bir C++ dosyasının `__asm { }` bloğu içine tam bir EXE programı (data segment, stack segment, `ASSUME`, `PROC`) yazılmıştı ve derleyici "satır içi assembler sözdizimi hatası" veriyordu (ekrandan, 01:10:00). Visual Studio'da bu şekilde tam program yazılamaz. `__asm` bloğu yalnız kod bloğudur: data segment, stack segment ya da baştaki `PUSH DS` gibi koruma satırları yazılmaz, doğrudan kodla başlanır. A, B, C ve `tip` gibi değişkenler yukarıda C değişkeni olarak tanımlanır ve blok içinde kullanılır. Dosyanın uzantısı da C olmalıdır.
 
-Hoca tanım ezberi yerine kavramın sorulacağını söyleyerek bir örnek verdi: segmentlerle birlikte kullanılan yazmaç grupları.
+**Soru:** Visual Studio'da tamamı assembly olan `.asm` dosyası yazılamaz mı?
+**Cevap:** Yazılabilir, ama bu dönemin son haftasının konusudur.
 
-- Kod segmenti (CS) ile instruction pointer (IP).
-- Data segmenti (DS) ile source index (SI), destination index (DI) ve BX.
-- Stack segmenti (SS) ile stack pointer (SP).
+Hoca, Visual Studio yolunun henüz EXE programı anlatılmamışken programları çalıştırabilmek için gösterildiğini söyledi. Artık tam EXE programlar MASM ve LINK ile derlenebildiği için bu yol esas yöntem değildir; ama değişken tanımlamadan bir şeyi hızlıca denemek ya da sonucu C tarafında ekrana yazdırmak için kullanılabilir.
 
-Hoca DS grubunu sayarken önce "base pointer" dedi, hemen BX olarak düzeltti.
+### 6.2 Yığın işaretçisi neden değişiyor?
 
-Hoca ayrıca akış diyagramından program yazma, boşluk doldurma ve uzun bir problemin programını yazma gibi soruların önemli olduğunu belirtti. Örnek olarak "byte tanımlı bir dizinin küçükten büyüğe sıralı olup olmadığını bulan EXE tipi assembly programını yazınız" sorusunu verdi. Bu soru dersin ikinci örneği oldu.
+**Soru:** DEBUG'da SP'nin neye göre değiştiğini anlamadım.
+**Cevap:** Yığın `DW 12 DUP(?)` ile tanımlandı. 12 word, 2 ile çarpılınca 24 bayttır. 24'ün onaltılık karşılığı: bir tane 16 çıkarılınca 8 kalır, yani `18h`. Yığına DS atıldığında bir word, yani 2 bayt atılmış olur; `18h − 2 = 16h` kalır. SP, yığında kalan kullanılabilir alanı gösterir; bu yüzden her `PUSH`'ta azalır.
 
-Pratik için hocanın önerisi şudur: Önceki programlama derslerinde tahtada çözülen bütün programlar, akış diyagramları ve örnekler assembly'de baştan sona yazılmalıdır. Hazır akış diyagramı ve assembly karşılığına bakarak çalışmak yetmez. Kodu kendiniz yazmalısınız.
+**Soru:** Yığından geri bir şey çekersek SP tekrar artar mı?
+**Cevap:** Evet. `PUSH` ile atılan değer `POP` ile çekilince SP yeniden `18h` olur.
 
-> **Hocanın vurgusu:** Bu ders çalışılmadan, pratik yapılmadan kavranamaz. Kod mutlaka baştan sona kendiniz yazılmalıdır.
+### 6.3 `PUSH DS` yapıp neden `POP DS` yapmıyoruz?
 
-## 10. Örnek 2: Dizinin Sıralı Olup Olmadığı
+**Soru:** Programın başında DS'yi yığına atıyoruz, ama sonda `POP` yapmıyoruz. O zaman atmanın anlamı ne?
+**Cevap:** Programın sonundaki dönüş komutu iki çeşittir: `RET` ve `RETF`. `RET` yığından bir word, `RETF` iki word çeker. Dönüşün nereye yapılacağı yığından alınır; bu işlemler `RETF`'in içinde otomatik olarak tanımlıdır. Hoca bir sonraki programda `RETF` sırasında yığının nasıl değiştiğinin incelenmesini önerdi.
 
-Soru (ekrandan, 01:15:00):
+> **Ek bilgi (derste anlatılmadı):** DOS bir EXE programı başlatırken DS'ye programın PSP (Program Segment Prefix) bölgesinin segmentini koyar; PSP'nin 0 ofsetinde de programı sonlandıran `INT 20h` komutu bulunur. `PUSH DS` ve `PUSH 0` ile yığına PSP:0000 adresi bırakılmış olur; `RETF` bu adrese döner ve `INT 20h` programı bitirir. 00:50:00 karesinde dönüş sonrasında `075A:0000 CD20 INT 20` görülmesi bununla uyumludur.
 
-> Byte tanımlı bir dizinin küçükten büyüğe sıralı olup olmadığını bulunuz.
+## 7. Örnek 2: dizinin küçükten büyüğe sıralı olup olmadığı
 
-### 10.1 Akış diyagramı
+İkinci örneğin sorusu ekranda şöyleydi: "Byte tanımlı bir dizinin küçükten büyüğe sıralı olup olmadığını bulunuz." (ekrandan, 01:30:00)
 
-Programda kullanıcıdan bir şey okunmaz, ama değişkenleri belirtmek için girişe `n` ve `dizi[n]` yazıldı. Diyagram şöyledir (ekrandan, 01:30:00):
+### 7.1 Akış diyagramı
+
+Hoca önce akış diyagramını çizdi. Kullanıcıdan bir şey okunmayacak olsa da girdi olarak `n` ve `dizi[n]` gösterildi.
 
 ```text
 START
-  -> n, dizi[n]
-  -> knt <- 0 ; i <- 0
-  -> DÖNGÜ: knt == 0 && i < n-1 ?
-       T: dizi[i] > dizi[i+1] ?
-            T: knt <- 1
-            F: (bir şey yapılmaz)
-          i = i + 1
-          -> DÖNGÜ başına
-       F: knt == 0 ?
-            T: S = 1   (sıralı)
-            F: S = 0   (sırasız)
-          -> STOP
+  -> [n, dizi[n]]
+  -> knt <- 0, i <- 0
+  -> while (knt == 0 && i < n-1):
+         if dizi[i] > dizi[i+1]: knt <- 1
+         i <- i + 1
+  -> if knt == 0:  S = 1   (sirali)
+     else:         S = 0   (sirasiz)
+STOP
 ```
 
-`knt` (kontrol) dizi sıralı olduğu sürece 0 kalır. Döngü içinde sırasızlık bulunursa 1 yapılır ve döngüden çıkılır. Döngüden çıkmanın ikinci yolu dizinin son elemanına gelmektir. O durumda dizi sıralıdır.
+`i` çevrim değişkenidir. Döngü `for` değil `while` mantığıyla kurulur, çünkü dizi sırasızsa sonuna kadar gitmeye gerek yoktur. Hoca bunu 13 milyonluk bir dizi örneğiyle açıkladı: ilk iki elemanın sırasız olduğu anlaşıldıysa bütün diziyi dolaşmanın anlamı yoktur.
 
-Hoca neden `for` değil de `while` kullanıldığını vurguladı. Dizi sırasızsa sonuna kadar gitmeye gerek yoktur. 13 milyon elemanlı bir dizide ilk iki elemanın sırasız olduğu anlaşıldıysa bütün diziyi dolaşmak gereksizdir. Bu yüzden çevrim değişkeni `i` döngünün dışında tanımlanır.
+İki çıkış koşulu vardır. Sırasızlık bulunursa `knt` 1 yapılır ve döngüden çıkılır. Ya da dizinin sonuna gelinmiştir; bu durumda dizi sıralıdır. Koşulun `i < n-1` olmasının nedeni, son eleman ile ondan sonraki (olmayan) elemanın karşılaştırılamamasıdır: son karşılaştırma sondan bir önceki eleman ile son eleman arasındadır. Soru "küçükten büyüğe" dediği için `dizi[i] > dizi[i+1]` durumu sırasızlık demektir. Döngü sonunda `knt` hâlâ 0 ise döngüden ikinci koşul bozulduğu için çıkılmıştır ve dizi sıralıdır.
 
-Koşulun `i < n-1` olmasının nedeni şudur: son eleman ile ondan sonraki eleman karşılaştırılamaz. Karşılaştırma son elemandan bir önceki elemanla son eleman arasında biter. Dizinin son indisi zaten `n-1`'dir.
+Yazmaç seçimi: `n` için CX, kontrol (`knt`) için BX, `i` için SI. Dizinin elemanlarına adresleme yapılacağı için `i`'ye SI, DI ya da BX verilebilir; BX kontrol için kullanıldığından SI seçildi. `S` ayrı bir değişken olarak bırakıldı, dizi de doğrudan bellekte adreslenir.
 
-Döngüden sonra hangi koşulun bozulduğu anlaşılmalıdır. `knt` hâlâ 0 ise hiç sırasızlık bulunmamış, ikinci koşul bozulduğu için çıkılmıştır. Dizi sıralıdır ve `S = 1` olur. Değilse `S = 0` olur.
+### 7.2 Değişkenlerin tanımı
 
-### 10.2 Yazmaç seçimi
+Data segmentte `dizi DB 1, 2, 3, 4, 5`, `n DW 5` ve `s` tanımlandı.
 
-Kodlamaya geçmeden önce hangi değişkenin hangi yazmaçta tutulacağına karar verilir. `n` döngü sayısı olduğu için CX'e, kontrol BX'e konur. `i` dizinin indisi olacağı için SI, DI ya da BX olabilir. BX kontrol için kullanıldığından `i` için SI seçildi. Diziye zaten dizi olarak erişilir. `S` de yalnız sonuçta bir kez yazılan bir değişkendir, yazmaca alınmaz.
+**Soru:** 5 küçük bir sayı; `n` neden byte değil de word?
+**Cevap:** `n` hep CX'e atılarak kullanılacağı için baştan word tanımlanır.
 
-### 10.3 Kod
+`s` için hoca iki tasarım gösterdi. Başlangıç değeri `?` olabilir; ama `s` baştan 0 verilirse dizi sırasız olduğunda `s`'yi değiştirmeye gerek kalmaz, yalnız sıralı olduğunda 1 yapılır. Tersi de yapılabilir: başta 1 verilip yalnız sırasız durumda 0 yapılır. Hoca bu kez başlangıç değerini 0 seçti.
 
-Data segmentinde `n` DW olarak tanımlandı, çünkü CX'e alınacak. `S` için iki tasarım anlatıldı. `S` `?` ile tanımlanırsa iki kolda da değer yazılmalıdır. Başlangıç değeri 0 verilirse yalnız sıralı kolda `MOV S, 1` yazmak yeter. Başlangıç 1 verilip yalnız sırasız kolda 0 yazmak da olurdu. Derste 0 ile başlatma seçildi. Stack `DW 20 DUP(?)`'dır. Kod (ekrandan, 01:45:00 ve 01:55:00):
+Stack segment `DW 20 DUP(?)` ile tanımlandı, code segment ve `MAIN PROC FAR` yazıldı, beş standart satır eklendi.
+
+### 7.3 Kodun yazılması
+
+`i`'nin ilk değeri 0 olduğu için `XOR SI,SI` yazıldı. BX de 0 yapılmalıdır; `XOR BX,BX` daha etkilidir, ama sıfırlamanın tek yolunun bu olmadığını göstermek için `MOV BX,0` yazıldı. Sonra `MOV CX,n` ve `DEC CX` geldi: dizi tamamen sıralıysa karşılaştırma n-1 kez yapılır (1 ile 2, 2 ile 3, 3 ile 4, 4 ile 5; 5'i karşılaştıracak bir eleman yoktur).
+
+`while` döngüsü `CMP` komutlarıyla kurulur. Önce `CMP BX,0`; sıfıra eşit değilse `son_if` etiketine atlanır. Hoca bu satırı önce yanlışlıkla `CMP CX,0` yazdı, bir öğrenci düzeltti. Sonra `CMP SI,CX`; döngü SI, CX'ten küçük olduğu sürece sürer, bu yüzden çıkış koşulu "küçük"ün tersi olan "büyük eşit"tir: `JGE son_if`.
+
+**Soru:** Burada `great`/`less`'li atlamalar kullandık, ama `above`/`below`'lu atlamalar da vardı. Neden onları kullanmadık?
+**Cevap:** Soru işaretli ya da işaretsiz dememiş, bu örnekte ikisi de doğru çalışır. Sınavda soru "işaretli sayılardan oluşan byte tanımlı bir dizi" derse mutlaka `G`/`L`'li, "işaretsiz sayılardan oluşan" derse `A`/`B`'li atlamalar kullanılmalıdır.
+
+Ardından `dizi[i] > dizi[i+1]` karşılaştırması geldi. Byte dizide sonraki eleman bir sonraki adrestedir, yani `dizi[SI+1]`. Hoca `CMP dizi[SI], dizi[SI+1]` yazıp "Bu konuda fikri olan var mı?" diye sordu. Bir öğrenci iki bellek alanının karşılaştırılamayacağını söyledi; hoca doğru olduğunu, komut setinde böyle bir komut bulunmadığını belirtti. Elemanlardan biri önce yazmaca alınır: `MOV AL,dizi[SI]` ve `CMP AL,dizi[SI+1]`.
+
+Küçük eşitse `artir` etiketine atlanır (`JLE artir`); değilse bir alttaki `MOV BX,1` çalışır. Hoca `IF` yapısını şöyle özetledi: ya `true` koluna dallanılır ve `false` kolundan devam edilir, ya da tersi. Her iki durumda da `artir`'a gelinir: `INC SI` ve `JMP don` ile döngünün başındaki ilk karşılaştırmaya dönülür.
+
+Döngüden çıkılan `son_if`'te `CMP BX,0` yapılır; sıfıra eşit değilse `JNE SON` ile sona gidilir, eşitse `MOV s,1` yazılır. `s` başta 0 verildiği için sırasız durumda bir şey yapmaya gerek yoktur. `s DB ?` olsaydı `JNE L1`, ardından `JMP SON` ve `L1:` etiketinde `MOV s,0` yazmak gerekirdi. Hoca bunun bir tasarım şekli olduğunu ve daha az kodla sonuca ulaştırdığını söyledi.
+
+Ekrandaki son kod (ekrandan, 01:55:00 ve 02:15:00):
 
 ```asm
-myds     SEGMENT PARA 'veri'
-dizi     DB 1, 2, 3, 4, 5
-n        DW 5
-s        DB 0
-myds     ENDS
-myss     SEGMENT PARA STACK 'yigin'
-         DW 20 DUP(?)
-myss     ENDS
-mycs     SEGMENT PARA 'kod'
-         ASSUME CS:mycs, SS:myss, DS:myds
-MAIN     PROC FAR
-         PUSH DS
-         XOR AX, AX
-         PUSH AX
-         MOV AX, myds
-         MOV DS, AX
-
-         XOR SI, SI
-         MOV BX, 0
-         MOV CX, n
-         DEC CX
-don:     CMP BX, 0
-         JNE son_if
-         CMP SI, CX
-         JGE son_if
-         MOV AL, dizi[SI]
-         CMP AL, dizi[SI+1]
-         JLE artir
-         MOV BX, 1
-artir:   INC SI
-         JMP don
-son_if:  CMP BX, 0
-         JNE SON
-         MOV s, 1
-SON:     RETF
-MAIN     ENDP
-mycs     ENDS
-         END MAIN
+myds   SEGMENT PARA 'veri'
+dizi   DB 1, 2, 3, 4, 5
+n      DW 5
+s      DB 0
+myds   ENDS
+myss   SEGMENT PARA STACK 'yigin'
+       DW 20 DUP(?)
+myss   ENDS
+mycs   SEGMENT PARA 'kod'
+       ASSUME CS:mycs, SS:myss, DS:myds
+MAIN   PROC FAR
+       PUSH DS
+       XOR AX, AX
+       PUSH AX
+       MOV AX, myds
+       MOV DS, AX
+       XOR SI, SI
+       MOV BX, 0
+       MOV CX, n
+       DEC CX
+don:   CMP BX, 0
+       JNE son_if
+       CMP SI, CX
+       JGE son_if
+       MOV AL, dizi[SI]
+       CMP AL, dizi[SI+1]
+       JLE artir
+       MOV BX, 1
+artir: INC SI
+       JMP don
+son_if: CMP BX, 0
+       JNE SON
+       MOV s, 1
+SON:   RETF
+MAIN   ENDP
+mycs   ENDS
+       END MAIN
 ```
 
-> **Ders sonrası not:** 01:45:00 karesinde `s DB ?` görünüyor. Hoca anlatırken başlangıç değerini 0 yapacağını söyledi ve 01:50:00 karesinde `s DB 0` görünüyor. DEBUG'da da başlangıç değerinin 0 olduğu söylendi. Kod 0 ile yazıldı.
+### 7.4 Kod hakkında sorular
 
-Kodun yapımı şöyle anlatıldı:
+**Soru:** `S` için neden bir yazmaç kullanmadık? Buna nasıl karar verdik?
+**Cevap:** Bir değer programın akışında birden çok kez kullanılıyor, üzerinde işlem yapılıyorsa yazmaçta tutmak mantıklıdır. `S` ise yalnız bir yerde, tek bir kez atanır. Onu yazmaç üzerinden atamak (`MOV AX,1` ve `MOV s,AX` gibi) lüks olur. Önceki örnekte A, B ve C sürekli birbiriyle karşılaştırıldığı için yazmaçlara alınmıştı, ama `tip` alınmamıştı. Alınsaydı karşılaştırmalarda AH'a yazılıp sonda `MOV tip,AH` denebilirdi; kod yine doğru çalışırdı, ama tek kez kullanılan bir değişkeni yazmaca atamak makul değildir. Hoca ayrıca çarpma ve bölme gibi işlemlerin özellikle uzun sürdüğünü belirtti.
 
-- `i` başlangıçta 0'dır: `XOR SI, SI`. Kontrol de 0'dır. Bunun için `XOR BX, BX` daha etkilidir, ama sıfırlamanın tek yolu bu değildir. Farkı göstermek için `MOV BX, 0` yazıldı.
-- `MOV CX, n` ve `DEC CX`: n elemanlı dizide en fazla `n-1` karşılaştırma yapılır. 1 ile 2, 2 ile 3, 3 ile 4, 4 ile 5 karşılaştırılır. 5'ten sonra karşılaştırılacak eleman yoktur.
-- `don:` etiketi while koşulunun başıdır. `CMP BX, 0` ve `JNE son_if`: kontrol 0 değilse döngüden çıkılır. Hoca önce `CMP CX, 0` yazdı. Bir öğrenci BX olması gerektiğini söyledi ve hoca düzeltti.
-- `CMP SI, CX` ve `JGE son_if`: koşul `i < n-1`'dir. Döngüden çıkmak için zıt koşul kullanılır. Küçüğün zıttı büyük eşittir, yani `JGE`.
-- `CMP dizi[SI], dizi[SI+1]` yazılamaz (aşağıdaki soru-cevaba bakın). Önce `MOV AL, dizi[SI]`, sonra `CMP AL, dizi[SI+1]` yapılır. Dizi byte tanımlı olduğu için bir sonraki eleman bir sonraki adrestedir.
-- `JLE artir`: küçük ya da eşitse sırasızlık yoktur ve `artir`'a gidilir. Değilse, yani büyükse, alttaki `MOV BX, 1` çalışır. Hoca if yapısını şöyle kurduğunu anlattı: koşul sağlanmazsa bir kola dallanılır, sağlanırsa alttan devam edilir. İki durumda da sonunda `artir`'a gelinir.
-- `artir:` `INC SI` ile `i` bir artar, `JMP don` ile karşılaştırmanın başına dönülür.
-- `son_if:` döngüden iki koşuldan biriyle çıkılır. `CMP BX, 0`, `JNE SON`: kontrol 0 değilse dizi sırasızdır. `s` zaten 0 olduğu için doğrudan sona gidilir. Eşitse `MOV s, 1`.
+**Soru:** `n`'yi neden `DW` yaptık, `DB` yapmadık?
+**Cevap:** `DW 5`, `DB 5`'ten bir bayt fazla yer kaplar. Ama `n` mutlaka CX'e atılacaktır; dönme işlemleri hep CX üzerinden yapılır. Döngüsel bir şey varsa programcı CX'e baktığında işin en fazla kaç kez yapılacağının orada tutulduğunu varsayar.
 
-`S` `?` ile tanımlansaydı `JNE L1`, ardından `MOV s, 1` ve `JMP SON`, `L1:` etiketinde de `MOV s, 0` yazmak gerekirdi. Başlangıç değeri 0 seçilerek daha az kodla aynı tasarım yapıldı.
+> **Hocanın vurgusu:** Çevrim `while` da olsa `for` da olsa `n` üzerinden yapılıyorsa sayacı mutlaka CX'e koyun; buna "psikolojik olarak" alışın.
 
-**Soru (hoca sordu):** `CMP dizi[SI], dizi[SI+1]` yazılabilir mi?
-**Cevap (bir öğrenci):** İki bellek alanı karşılaştırılamıyor olabilir. Hoca doğruladı: komut kümesinde böyle bir komut yoktur. Önce birini, hangisi olduğu fark etmez, bir yazmaca almak gerekir.
+`n` byte tanımlansaydı doğrudan CX'e konamazdı; `XOR CX,CX` ve `MOV CL,n` (ya da `XOR CH,CH` ve `MOV CL,n`) gibi iki satır gerekirdi. Bu durumda veride bir bayt kazanılırken kodda daha fazla bayt yazılmış olur ve kod daha yavaş çalışır. Bu yüzden `n`'yi word tanımlamak daha makuldür.
 
-> **Hocanın vurgusu:** İki bellek operandını doğrudan karşılaştırmak, sınavda yapılmaması gereken hatalardan biridir.
+**Soru:** `MOV CX,n` yerine `MOV CX,LENGTH dizi` diyebilir miydik?
+**Cevap:** Diyebiliriz. Daha önce görülen sözde komutlarla (`LENGTH`, `SIZE` ve bir öğrencinin hatırlattığı `TYPE`) eleman sayısı ve dizinin bayt boyu bulunabilir. Ama başkalarının kodunda genellikle bu şekilde görülmez; `n` kullanmak yüksek seviyeli dillerdeki yaklaşıma daha yakındır. Hoca bir uyarı da ekledi: dizi byte tanımlı olduğu için bu yöntem rahat çalıştı. Dizi word tanımlı olsaydı SI her adımda 2 artırılacaktı (`ADD SI,2`); CX 4 iken SI 0, 2, 4, 6 diye gideceği için `CMP SI,CX` karşılaştırması bozulurdu.
 
-**Soru:** Above/below'lu komutlar da vardı. Neden greater/less kullanıldı?
-**Cevap:** Soruda dizinin işaretli ya da işaretsiz olduğu söylenmediği için burada greater'lı komut görülmek istendi. İki türlü de çözülebilir. Sorunun "işaretli sayılardan oluşan byte dizisi" demesi durumunda greater/less, "işaretsiz sayılardan oluşan" demesi durumunda above/below kullanılmalıdır. Yani `JGE` yerine `JAE` gelir.
+### 7.5 Derleme ve deneme
 
-### 10.4 Kod üzerine soru-cevap
+Dosya `191120b.asm` olarak kaydedildi, `masm 191120b.asm;` ile hatasız derlendi, `link` ile bağlandı. Hoca DOSBox'ta `mount` komutunun bir yapılandırma dosyasına yazılarak açılışta otomatik yapılabileceğini, ama herkes görsün diye elle yaptığını söyledi. DEBUG'da `U` ile kod `RETF`'e kadar listelendi, beş satır çalıştırılıp `d ds:0` denince `01 02 03 04 05` (dizi), `05 00` (`n`) ve `00` (`s`) görüldü. `n` word tanımlı olduğu için düşük anlamlı bayt düşük adreste, yüksek anlamlı bayt yüksek adreste durur (`0005` → `05 00`).
 
-**Soru:** `S` için neden bir yazmaç kullanılmadı? Buna nasıl karar veriliyor?
-**Cevap:** Bir değer programın akışında birden çok kez kullanılıyor, üzerinde işlem yapılıyorsa yazmaçta tutmak mantıklıdır. `S` ise yalnız bir satırda, sonuç olarak bir kez yazılıyor. Onu yazmaca alıp sonra belleğe yazmak tek kez atanan bir değer için lükstür. Önceki örnekte a, b ve c sürekli birbiriyle karşılaştırıldığı için yazmaçlara alındı. Yazmaç üzerinden işlem daha hızlıdır. `tip` ise yazmaca alınmadı. Alınsaydı her kolda AH'ye değer yazılır, en sonda `MOV tip, AH` yapılırdı. Bu kod da doğru çalışır, zaman açısından da çok fark etmez, ama tek kez kullanılan bir değişkeni yazmaca atamak makul değildir. Hoca çarpma ve bölmenin özellikle uzun süren işlemler olduğunu da ekledi.
+`G` ile program bitirilince `s` 1 oldu, çünkü dizi küçükten büyüğe sıralıdır. Dördüncü eleman 6 yapılıp (`1, 2, 3, 6, 5`) yeniden derlenip bağlanınca `s` 0 kaldı (ekrandan, 02:15:00).
 
-**Soru:** `n` neden DB değil de DW tanımlandı?
-**Cevap:** DW tanım, DB'ye göre veri alanında 1 byte fazla yer tutar. Ama `n` döngü sayacı olarak CX'e konacaktır. DB tanımlansaydı `MOV CX, n` yazılamazdı. Bunun yerine iki satır gerekirdi: `XOR CX, CX` ve `MOV CL, n` ya da `XOR CH, CH` ve `MOV CL, n`. Bu da kod tarafında 3 byte daha fazla yer ve daha yavaş çalışma demektir. Bu yüzden `n`'yi baştan word tanımlamak daha makuldür. Hoca 01:50:00 karesinde bu iki satırlık seçeneği ekranda gösterdi.
+## 8. Derleme adımlarının tekrarı ve DEBUG ayrıntıları
 
-> **Hocanın vurgusu:** Döngüsel bir iş yapılıyorsa sayaç CX'te tutulur. Programı okuyan kişi CX'e bakınca işin en fazla kaç kez yapılacağını orada tuttuğunuzu varsayar. Döngü while ya da for olsun, `n` üzerinden yapılacaksa CX'e koyun. BL ya da CL kullanmak yerine buna alışın.
+### 8.1 DIR komutu
 
-**Soru:** `MOV CX, n` yerine `LENGTH dizi` kullanılabilir miydi?
-**Cevap:** Kullanılabilir. Önceki derste görülen `LENGTH`, `SIZE` ve `TYPE` sözde komutlarıyla dizinin eleman sayısı bulunabilir. Ama başkalarının kodlarında genelde `n` ile yazılmış hali görülür, çünkü yüksek seviyeli dillerdeki yaklaşıma daha yakındır. Hoca ayrıca dizi word tanımlı olsaydı `INC SI` yerine `ADD SI, 2` gerektiğini ve SI'nın 0, 2, 4, 6 diye ilerleyeceğini söyledi. O durumda SI ile CX'i karşılaştırmak doğru sonuç vermez. Bu da `n` üzerinden tanımı dikkatli yapmayı gerektirir.
+Sohbetten gelen bir soru üzerine `dir` komutu açıklandı: komut isteminde bir klasördeki dosyaları listeler (Linux'taki `ls` gibi). Adın yalnız başı hatırlanıyorsa sonuna `*` konur; `*` "herhangi bir şey olabilir" demektir. Örneğin `dir 191120b.*` uzantısı ne olursa olsun bu adlı dosyaları (ASM, OBJ, EXE) gösterir.
 
-## 11. Örnek 2'nin Derlenmesi ve Soru-Cevap
+### 8.2 Dosya adları ve klasör yolu
 
-Dosya `191120b.asm` olarak kaydedildi. DOSBox'ta `mount C C:\`, `C:` ve `cd asm` adımları yeniden gösterildi. Hoca bunun bir yapılandırma dosyasıyla DOSBox açılırken otomatik yapılabileceğini, ama adımlar görülsün diye elle yaptığını söyledi. Sonra `masm 191120b.asm;` hatasız derledi, `link 191120b.obj;` EXE üretti ve `dir 191120b.*` ile ASM, OBJ ve EXE dosyaları görüldü.
-
-`debug 191120b.exe` ile `U` çıktısında komutlar `RETF`'e kadar görüldü (ekrandan, 01:55:00). Örneğin `CMP AL, dizi[SI+1]` DEBUG'da `CMP AL, [SI+0001]`, `MOV s, 1` ise `MOV BYTE PTR [0007], 01` olarak görünür. `s` dizi (0-4) ve `n`'den (5-6) sonra 7 offsetindedir. Başlangıçta `SP = 0028h`'dir (20 word = 40 byte = `28h`).
-
-İlk beş satır `T` ile çalıştırıldıktan sonra `D ds:0` ile `01 02 03 04 05`, ardından `05 00` görüldü. Bu `n`'dir. Word tanımlı olduğu için düşük anlamlı byte düşük adreste, yüksek anlamlı byte yüksek adrestedir. Değer `0005h`'tir. Sonra `s` gelir, başlangıç değeri 0'dır. `G` ile program bitince `s` 1 oldu, çünkü dizi küçükten büyüğe sıralıdır. Sonra dördüncü eleman 6 yapıldı (`1, 2, 3, 6, 5`). Yeniden derleyip bağlayıp çalıştırınca `s` 0 kaldı, çünkü dizi sıralı değildir.
-
-Aradan sonra sohbetten gelen sorular cevaplandı.
-
-**Soru:** Kaydedilen `.asm` dosyası mount işleminden sonra bulunamadı. Neden?
-**Cevap:** Dosya adı kısa olmalıdır, en fazla 5-6, hadi 10 karakter. Alt çizgi, tire gibi karakterler ve Türkçe karakter kullanılmamalıdır. O dönemde Türkçe karakter desteği yoktu diye düşünün. `ornek1.asm`, `ornek2.asm` gibi adlar sorun çıkarmaz.
+**Soru:** `.asm` dosyasını kaydettim, `mount` yaptım ama DOSBox dosyayı bulamıyor.
+**Cevap:** Dosya adı kısa olmalıdır (beş altı, en fazla on karakter kadar), alt çizgi ve tire gibi karakterler kullanılmamalıdır. Türkçe karakter asla kullanılmamalıdır; "o dönemde Türkçe karakterler daha keşfedilmemişti" diye düşünülebilir. `ornek2.asm` gibi adlar sorun çıkarmaz.
 
 **Soru:** Dosyanın kaydedildiği yer önemli mi?
-**Cevap:** Evet. Dosyanın bulunduğu klasörün yolunda da Türkçe karakter ve boşluk olmamalıdır. Hoca bu yüzden masaüstü yerine `C:\asm` klasörünü kullandığını söyledi.
+**Cevap:** Evet. Kaydedilen klasörün yolunda da Türkçe karakter ve boşluk olmamalıdır. Örneğin kullanıcı adında Türkçe karakter ve boşluk varsa masaüstüne kaydedilen dosya buradan açılamaz. Bu yüzden hoca `C:\asm` gibi bir klasör kullanıyor.
 
-**Soru:** Derleme ve bağlama adımları yeniden gösterilebilir mi?
-**Cevap:** `masm 191120b.asm;` ile derlenir. MASM, Microsoft Assembler'ın kısa adıdır. Hata varsa satır numarasıyla bildirilir. Hoca kasıtlı bir hata yaptı ve MASM "15. satırda X diye bir sembol tanımıyorum" dedi. AX yazılacak yere X yazılmıştı. Düzeltilip yeniden derlendi. Sonra `link 191120b.obj;` ile OBJ dosyası bağlanır. `.asm` değil `.obj` yazılır, çünkü derleme sonucunda bu adla bir OBJ dosyası zaten oluşmuştur. Hata yoksa her şey yolundadır. Ekrana bir şey yazan program doğrudan adıyla çalıştırılabilir. Bu program yazmadığı için `debug 191120b.exe` ile çalıştırılır: `U` ile kodlar görülür, `T` ile satırlar tek tek çalıştırılır, istenirse `G` ile sonuna gidilir, `D ds:0` ile sonuca bakılır. Bunun için `s`'nin data segmentinde nerede olduğu bilinmelidir. Son denemede dizi sırasız olduğu için 0 görüldü.
+### 8.3 Hata mesajı ve neden ayrı bağlama
 
-**Soru:** Kod segmentinin ne kadar yer kapladığı hangi dosyadan görülüyordu?
-**Cevap:** LST dosyasından. DEBUG'da `U` ile de bakılabilir. Son komut `RETF` `0036h` offsetindedir, bir sonraki adres `0037h`'dir. Kod segmenti `37h` = 3 · 16 + 7 = 55 byte'tır.
+Hoca derleme adımlarını tekrar gösterdi. Derlemede bir hata çıktı: 15. satırda `x` diye tanınmayan bir sembol vardı. `AX` yazılacak yere `X` yazılmıştı; düzeltilip yeniden derlendi. Hata ve uyarı yoksa bağlamaya geçilir. Bağlanan dosya ASM değil, derlemenin ürettiği OBJ dosyasıdır.
 
-**Soru:** DS ayarlanmadan `G` deyince `D ds:0` farklı sonuçlar gösteriyor. Neden?
-**Cevap:** `G` programı başarıyla bitirir ve sonuç doğru hesaplanır. Ama DEBUG en son bırakılan data segmentinde kalır. `D` ile görüntülenen segment sonuçların yazıldığı segment olmaz. Bu yüzden önce ilk beş satır çalıştırılıp DS ayarlanır, sonra `G` ve `D ds:0` kullanılır.
+**Soru:** Bu neden tek seferde olmuyor?
+**Cevap:** Birkaç ders sonra birden çok OBJ dosyası ayrı ayrı oluşturulup birlikte bağlanacak. Bağlama adımının asıl anlamı o zaman ortaya çıkacak.
 
-**Soru:** `T` ile nerede durulacağı, örneğin DS'nin `076A` olduğu noktaya gelindiği nasıl anlaşılır?
-**Cevap:** `L` ile program yeniden yüklenebilir. Baştaki beş komutun mutlaka çalıştırılması gerekir. `MOV AX, myds` satırı AX'e veri segmentinin değerini alır. `MOV DS, AX` çalışınca DS'nin değiştiği görülür. Bundan sonra data segmenti görüntülenebilir. Öncesinde `D ds:0` anlamsız değerler gösterir. Sonrasında `1, 2, 3, 4, 5` görülür.
+EXE program, ekrana yazma ya da klavyeden okuma yapıyorsa doğrudan adıyla çalıştırılabilir. Bu derste öyle bir şey yapılmadığı için DEBUG ile çalıştırılır: `U` ile kod görülür, `T` ile satırlar tek tek çalıştırılır (döngü ne kadar dönecekse o kadar `T`), sonucu doğrudan görmek için herhangi bir anda `G` denir, sonra `d ds:0` ile sonuca bakılır. Bunun için aranan değişkenin data segmentte nerede olduğunu bilmek gerekir.
 
-## 12. Örnek 3: Yıl Sonu Notları
+### 8.4 Kod segment boyutunun DEBUG'dan bulunması
 
-### 12.1 Soru
+**Soru:** Kod segmentin ne kadar yer kapladığını hangi dosyada görüyorduk, OBJ mi?
+**Cevap:** LST dosyasında. DEBUG'da da görülebilir: `U` ile listelenince en son `RETF`'ten sonraki adres `0037h`'dır (ekrandan, 01:55:00). Yani kod $3 \cdot 16 + 7 = 55$ bayt yer kaplar.
 
-Ekrandaki soru şöyledir (ekrandan, 02:25:00):
+### 8.5 DS ayarlanmadan G denirse
 
-> Alt Seviye Programlama dersinin yıl sonu notları hesaplanmaktadır. Eşik değerin altında notu olan öğrenciler başarısız, eşik değerin üstünde notu olan öğrencilerin not ortalaması hesaplanır ve ortalamanın altındaki öğrenciler bütünlemeye girmeye hak kazanır. Ortalamanın üstündeki öğrenciler ise dersten başarılı sayılır. 280 kişinin aldığı dersten başarılı, başarısız ve bütünlemeye kalan öğrenci sayısını bulunuz.
+**Soru:** Baştaki ayarları yapmadan `G` dersem `d ds:0` farklı sonuç gösteriyor.
+**Cevap:** `G` programı başarıyla sonlandırır ve sonuçlar doğru hesaplanır. Ama DEBUG'da en son bırakılan DS değeri, sonuçların yazıldığı data segment değildir; `D` ile görüntülenen yer başka bir segment olur. Bu yüzden önce DS'yi ayarlayan satırlar çalıştırılır, sonra `G` ve `d ds:0` denir.
 
-<!-- BELİRSİZ: soru metninin satır sonları kameranın altında kalıyor; "öğrenciler" ve "sayılır" sözcükleri altyazıdaki anlatımdan tamamlandı -->
+**Soru:** `T` ile nerede duracağımızı nasıl anlayacağız?
+**Cevap:** `L` (load) komutuyla program yeniden yüklenebilir. Beş standart satır mutlaka çalıştırılmalıdır. `MOV AX,myds` satırı AX'e segment değerini alır; `MOV DS,AX` satırı çalışınca DS'nin değiştiği görülür. Bundan sonra data segment görüntülenebilir. Hoca bunu `L` ile gösterdi: yüklemeden hemen sonra `d ds:0` anlamsız değerler gösterdi; beş satırdan sonra `01 02 03 04 05` görüldü.
 
-Hoca eşiği örnek olarak 40 aldı: 40'ın altında kalan başarısızdır. 40'ın üstündekilerin yıl sonu not ortalaması alınır. Ortalamanın altında kalanlar bütünlemeye girer, üstünde kalanlar başarılı sayılır.
+## 9. Örnek 3: başarısız, bütünlemeye kalan ve başarılı öğrenci sayısı
 
-### 12.2 Akış diyagramı
+### 9.1 Soru
 
-Hoca assembly'ye geçmeden algoritmayı akış diyagramıyla tasarladı (ekrandan, 02:25:00 ve 02:45:00):
+Ekrandaki soru (ekrandan, 02:25:00): "Alt Seviye Programlama dersinin yıl sonu notları hesaplanmaktadır. Eşik değerin altında notu olan öğrenciler başarısız, eşik değerin üstünde notu olan öğrencilerin not ortalaması hesaplanır ve ortalamanın altında kalan öğrenciler bütünlemeye girmeye hak kazanır. Ortalamanın üstündeki öğrenciler ise dersten başarılı sayılır. 280 kişinin aldığı dersten başarılı, başarısız ve bütünlemeye kalan öğrenci sayısını bulunuz." <!-- BELİRSİZ: sorunun sağ kenarı karede kesik; "olan ö[ğrenciler]", "altında [kalan]", "başarılı[dır]" kısımları hocanın anlatımından tamamlandı -->
+
+Hoca örneği şöyle anlattı: eşik değer 40 olsun; 40'ın altında kalan öğrenci başarısızdır. 40 ve üstündeki öğrencilerin ortalaması (çan) hesaplanır; bunun altında kalanlar bütünlemeye girer, üstünde kalanlar başarılıdır.
+
+### 9.2 Akış diyagramı
+
+Hoca, assembly ile hiç ilgisi olmadan algoritmanın önce akış diyagramında tasarlandığını vurguladı (ekrandan, 02:25:00 ve 02:45:00):
 
 ```text
 START
-  -> esik, n, not[n]
-  -> kalan = 0 ; but = 0 ; basarili = 0 ; topNot = 0
-  -> i <- 0 .. n-1 (adım 1) döngüsü:
-       not[i] >= esik ?
-         T: topNot += not[i]
-         F: kalan++
-     döngü bitince -> (1)
-(1)
+  -> [esik, n, not[n]]
+  -> kalan = 0, but = 0, basarili = 0, topNot = 0
+  -> for i = 0 .. n-1:
+         if not[i] >= esik:  topNot += not[i]
+         else:               kalan++
   -> esikustu = n - kalan
      ort = topNot / esikustu
-  -> i <- 0 .. n-1 (adım 1) döngüsü:
-       ort <= not[i] ?
-         T: basarili++
-         F: not[i] >= esik ?
-              T: but++
-              F: (bir şey yapılmaz)
-     döngü bitince -> STOP
+  -> for i = 0 .. n-1:
+         if ort <= not[i]:        basarili++
+         else if not[i] >= esik:  but++
+STOP
 ```
 
-İlk döngüde eşiğin altındaki öğrenciler kalan sayısını bir artırır. Eşiğe eşit olanlar da geçmiş sayılır, bu yüzden koşul büyük eşittir. Eşik ve üstündeki notlar toplama eklenir. `n` öğrenciden kalanlar çıkarılınca eşik üstündeki öğrenci sayısı, toplam bu sayıya bölününce ortalama bulunur. İkinci döngüde bütün dizi yeniden dolaşılır. Hoca farklı çözümler de olabileceğini, ama kafa karıştırmamak için bu çözümü seçtiğini söyledi. Bir not ortalamadan büyükse başarılı sayısı artar. Ortalamadan küçük olan her not bütünlemeye girmez: aynı zamanda eşiğin üstünde olması gerekir. Bu durumda bütünleme sayısı artar.
+Birinci döngü kalanları sayar ve eşik üstündekilerin notlarını toplar. Toplam öğrenci sayısından kalanlar çıkarılınca eşik üstündeki öğrenci sayısı, toplam not buna bölününce ortalama bulunur. İkinci döngüde ortalamanın üstündekiler başarılı sayılır. Ortalamanın altındaki bir not için bütünleme sayacı hemen artırılmaz; o notun aynı zamanda eşikten büyük ya da eşit olması gerekir, yoksa öğrenci zaten başarısızdır. Hoca bu sorunun başka çözümlerinin de olabileceğini, diyagramda gereksiz bir işlem bulunduğunu ama kafa karıştırmamak için bıraktığını söyledi.
 
-Diyagram üzerinde yazmaç seçimi kırmızı kalemle işaretlendi (ekrandan, 02:45:00): `n` için CX, `i` için SI, ilk döngüde `not[i]` için AL, ortalama için AL, ikinci döngüde `not[i]` için AH. İlk döngüdeki `esikustu` ve `d1` etiketleri de diyagrama yazıldı.
+Yazmaç seçimi diyagramın üzerine işaretlendi (ekrandan, 02:45:00): `n` için CX, `i` için SI, birinci karşılaştırmada not için AL, eşik üstü sayısı için CX, ortalama için AL, ikinci döngüde not için AH.
 
-### 12.3 Ekranda yazılan kod
+> **Hocanın vurgusu:** BX'i, SI ve DI bitmeden kullanmayın. Karşılaştırmada iki taraf birden bellek değişkeni olamaz, biri yazmaç olmalıdır. Soru "öğrencilerin notları" diyorsa notlar dizisinin byte olduğunu (100'ü aşmaz) ve notların negatif olamayacağını, yani işaretsiz sayı olduğunu hemen fark etmelisiniz.
 
-Altyazı 02:25:32'de, hocanın yazmaç seçimine başladığı yerde biter. Kodun yazılışı yalnız karelerden izlenebiliyor. Bu yüzden aşağıdaki satırların derste nasıl anlatıldığı bilinmiyor. <!-- BELİRSİZ: 02:25:32 sonrasının altyazısı yok; kod yalnız karelerden aktarıldı --> Data ve stack kısmı (ekrandan, 02:35:00):
+**Soru:** `not[i] >= esik` karşılaştırmasında neden eşiği bir yazmaca koymadık da her seferinde notu AL'ye aldık? Eşik yazmaçta olsa daha hızlı olmaz mı?
+**Cevap:** Mantıklı görünüyor, ama o zaman akış diyagramının dengesi değişir: eşik sol tarafa, not sağ tarafa geçer, "büyük eşit" yerine "küçük" kullanılır ve `true`/`false` kolları yer değiştirir. Yapılabilir; ama diyagram bu şekilde tasarlandığı ve karşılaştırmada ilk operandın AL/AX olması daha hızlı çalıştığı için bu seçildi. Sorunun tek çözümü bu değildir.
+
+> **Ders sonrası not:** 8086'da akümülatöre (AL/AX) özel kısa kodlamalar yalnız anlık (sabit) operandlı biçimlerde vardır (örn. `CMP AL, 40`). Burada eşik bellekte olduğu için `CMP AL, esik` ile başka bir 8 bitlik yazmacın kullanımı arasında büyük olasılıkla bir hız farkı yoktur.
+
+### 9.3 Segmentler ve değişkenler
+
+Dosya `191120c.asm` olarak kaydedildi. Bu kez farklılık olsun diye stack segment önce yazıldı (ekrandan, 02:30:00). Data segmentte değişkenler şöyle tanımlandı (ekrandan, 02:40:00):
+
+- `n DW 280`: öğrenci sayısı.
+- `kalan DW 0`, `but DW 0`, `basarili DW 0`: bütün öğrenciler aynı gruba düşebilir ve bu sayı 255'i aşabileceği için word tanımlandı.
+- `topNot DW 0`: bütün öğrenciler 100 alırsa toplam 280 · 100 = 28000 olur; 65535'ten küçük olduğu için word yeter.
+- `esik DB 40`: notlar 0–100 arasında olduğu için byte.
+- `notlar DB 280 DUP(?)`: notlar dizisi.
+
+> **Hocanın vurgusu:** Tanımlar çok önemlidir. Sınavda 780 öğrenci verilirse toplam 78000 olabileceği için `topNot`'un double word tanımlanması gerekir.
+
+Hoca, kodun içinde `topNot` satırına açıklama olarak bu hesabı yazdı.
+
+> **Ders sonrası not:** Karede açıklama `;100*80 = 28000` olarak görünüyor (ekrandan, 02:40:00); hocanın anlattığı hesap 280 · 100 = 28000'dir.
+
+Hoca önce diziyi `not` diye adlandırdı, ama `NOT` bir komuttur. Ayrılmış sözcükler değişken adı olarak kullanılamaz; dizi `notlar` adını aldı. 280 notu tek tek yazmak yerine `DUP(?)` kullanıldı. Hoca, `?` ile başlangıç değerleri rastgele olacağı için gerçek bir denemede değerlerin 0–100 arasında elle yazılması gerektiğini, evde örneğin 28 öğrenciyle denenebileceğini söyledi.
+
+Kod segment, `CAN PROC FAR`, `RETF`, `ENDP`, `ENDS` ve `END CAN` önce yazıldı; hoca blokları baştan kapatmayı sevdiğini söyledi. Beş standart satırdan sonra kod araya yazıldı.
+
+### 9.4 Birinci döngü
+
+`kalan`, `but`, `basarili` ve `topNot` data segmentte zaten 0 olduğu için yeniden sıfırlanmadı. `i` için SI sıfırlandı (`XOR SI,SI`), döngü öğrenci sayısı kadar döneceği için `MOV CX,n` yazıldı. Not AL'ye alınıp eşikle karşılaştırıldı. Notlar işaretsiz olduğu için "büyük eşit" `JAE` ile yazıldı: büyük eşitse `esikustu` etiketine atlanır, değilse `INC kalan` ile kalan artırılır ve `d1` etiketine atlanır.
+
+Hoca, kalanı yazmaçta tutmanın `but` ve `basarili` için de yazmaç gerektireceğini, yazmaç sayısı kısıtlı olduğu için değişken üzerinden gidilebileceğini söyledi. Gerçek bir programda yazmaca almanın kaç milisaniye kazandıracağı hesaplanıp ona göre karar verilmesi beklenir.
+
+`esikustu` etiketinde `topNot += notlar[i]` yazılmalıydı. Hoca bunu öğrencilere yazdırdı:
+
+- Bir öğrenci `MOV AX,topNot`, `ADD AX,notlar[SI]`, `MOV topNot,AX` önerdi. Hoca karede soru işareti olan yeri sordu: boyutlar uyuşmuyor. `notlar[SI]` byte, AX word'dür.
+
+> **Hocanın vurgusu:** "Küçük büyüğün içine sığar" anlayışını lütfen gütmeyin. İki operandın boyutu mutlaka aynı olmalıdır.
+
+- Başka bir öneri notu 1 baytlık bir yazmaçta (BH) saklamaktı.
+- Doğru cevap bir öğrenciden geldi: `CBW` (Convert Byte to Word). Not zaten AL'dedir; `CBW` ile AX'e genişletilir ve `ADD topNot,AX` yazılabilir.
+
+Hoca, notları AL'ye almanın bu yüzden de iyi bir seçim olduğunu söyledi: AL'ye alınan değer `CBW` ile hemen AX'e büyütülebiliyor. Alternatif olarak `XOR AH,AH` ile AH sıfırlanıp toplansa da aynı sonuç elde edilir; ama dışarıdan bakan biri AL'nin AX'e büyütülmek istendiğini anlamayabilir. Bunun için ayrı bir komut vardır ve daha etkili çalışır.
+
+> **Ek bilgi (derste anlatılmadı):** `CBW` işaret genişletmesi yapar: AL'nin en yüksek biti 1 ise (değer 127'den büyükse) AH `FFh` olur. Notlar 0–100 arasında olduğu için burada sorun çıkmaz. İşaretsiz ve 127'yi aşabilen byte değerler AX'e genişletilecekse `XOR AH,AH` (sıfır genişletmesi) doğru sonucu verir.
+
+Sonra `d1` etiketinde `INC SI` (dizi byte olduğu için 1 artırmak yeterli) ve `LOOP L1` yazıldı.
+
+### 9.5 Ortalamanın hesaplanması
+
+Eşik üstündeki öğrenci sayısı için CX'e yeniden `n` alındı: `MOV CX,n`, `SUB CX,kalan`. Sonuç CX'te kalır.
+
+**Soru (hocanın sorusu):** CX'e zaten `n` atanmıştı ve döngüde CX'i değiştirmedik; neden yeniden atıyoruz?
+**Cevap:** `LOOP` komutu CX'i kendisi otomatik olarak azaltır. `LOOP`'tan çıkıldığında CX her zaman 0'dır; bu yüzden yeniden atanmalıdır.
+
+Sonra ilk kez bir bölme yapıldı. Hoca öğrencilerden `topNot / CX` bölmesini yazmalarını istedi; yazan olmayınca `DIV` komutunu kendisi anlattı. `DIV CX`, AX / CX gibi görünse de böyle bir komut yoktur: bölünen her zaman DX:AX ikilisidir. Bu yüzden önce DX sıfırlanmalıdır, DX'in başka bir iş için kullanılmamış olması da gerekir:
 
 ```asm
-mystack  SEGMENT PARA STACK 'y'
-         DW 20 DUP(?)
-mystack  ENDS
-myds     SEGMENT PARA 'v'
-n        DW 280
-kalan    DW 0
-but      DW 0
+XOR DX, DX
+MOV AX, topNot
+DIV CX           ; DX:AX / CX -> Bolum: AX, Kalan: DX
+```
+
+**Soru (hocanın sorusu):** Soru sonucu AL'de istiyordu; bölüm AX'te oluştu. Sonuç AL'de mi, AX'te mi?
+**Cevap:** Bölüm AX'te oluşur, ama öğrencilerin notları 0–100 arasında olduğu için ortalama da 100'ü aşmaz; AH hiçbir zaman dolmaz, her zaman `00`'dır. Aranan sonuç AL'dedir.
+
+> **Ek bilgi (derste anlatılmadı):** Bütün öğrenciler eşiğin altında kalırsa CX = 0 olur ve `DIV CX` sıfıra bölme kesmesine yol açar. Gerçek bir programda bölmeden önce CX'in 0 olup olmadığı kontrol edilmelidir.
+
+### 9.6 İkinci döngü
+
+SI yeniden sıfırlandı, CX'e yeniden `n` alındı. Not bu kez AH'ye alındı (`MOV AH,notlar[SI]`), çünkü ortalama AL'dedir. `CMP AL,AH` ile ortalama nota göre karşılaştırıldı. Yine işaretsiz sayılarla çalışıldığı için ortalama küçük eşitse `JBE gecti` ile başarılı koluna atlanır. Değilse `CMP AH,esik` yapılır; not eşiğin altındaysa `JB` ile öğrenci zaten sayılmış olduğundan doğrudan döngü sonuna atlanır, değilse `INC but` ile bütünlemeye kalanlar artırılır.
+
+Hoca döngü sonu etiketine önce `kalan` adını vermek istedi, ama aynı adlı bir değişken vardı. Etiket adları değişken adlarıyla aynı olamaz; etiket `kaldi` oldu. `gecti` etiketinde `INC basarili`, `kaldi` etiketinde `INC SI` ve `LOOP L2` yazıldı. Kalanlar birinci döngüde sayıldığı için ikinci döngüde yalnız bütünlemeye kalanlar ve başarılılar sayıldı.
+
+Ekrandaki son kod (ekrandan, 02:40:00 ve 02:55:00):
+
+```asm
+mystack SEGMENT PARA STACK 'y'
+        DW 20 DUP(?)
+mystack ENDS
+myds    SEGMENT PARA 'v'
+n       DW 280
+kalan   DW 0
+but     DW 0
 basarili DW 0
-topNot   DW 0          ;100*80 = 28000
-esik     DB 40
-notlar   DB 280 DUP(...)
-myds     ENDS
+topNot  DW 0
+esik    DB 40
+notlar  DB 280 DUP(?)
+myds    ENDS
+mycs    SEGMENT PARA 'k'
+        ASSUME CS:mycs, SS:mystack, DS:myds
+CAN     PROC FAR
+        PUSH DS
+        XOR AX, AX
+        PUSH AX
+        MOV AX, myds
+        MOV DS, AX
+        XOR SI, SI
+        MOV CX, n
+L1:     MOV AL, notlar[SI]
+        CMP AL, esik
+        JAE esikustu
+        INC kalan
+        JMP d1
+esikustu: CBW            ; AL -> AX
+        ADD topNot, AX
+d1:     INC SI
+        LOOP L1
+        MOV CX, n
+        SUB CX, kalan
+        XOR DX, DX
+        MOV AX, topNot
+        DIV CX           ; DX:AX / CX -> Bolum: AX, Kalan: DX
+        XOR SI, SI
+        MOV CX, n
+L2:     MOV AH, notlar[SI]
+        CMP AL, AH
+        JBE gecti
+        CMP AH, esik
+        JB kaldi
+        INC but
+        JMP kaldi
+gecti:  INC basarili
+kaldi:  INC SI
+        LOOP L2
+        RETF
+CAN     ENDP
+mycs    ENDS
+        END CAN
 ```
 
-<!-- BELİRSİZ: notlar dizisinin DUP içindeki değeri ve ASSUME satırının tamamı karelerde okunmuyor -->
+Program `masm 191120c.asm` ile hatasız derlendi, `link` ile bağlandı ve `dir 191120c.*` ile EXE dosyasının oluştuğu görüldü. Hoca notların 28 gibi küçük bir sayıya indirilip elle değer verilerek evde denenmesini ve DEBUG ile analiz edilmesini önerdi; derste programı DEBUG'da çalıştırmadı.
 
-Kod kısmı, 02:55:00 karesindeki haliyle (ekrandan, 02:55:00):
+### 9.7 Son sorular
 
-```asm
-CAN      PROC FAR
-         PUSH DS
-         XOR AX, AX
-         PUSH AX
-         MOV AX, myds
-         MOV DS, AX
+**Soru:** İki koldan da (başarılı ve bütünleme) neden aynı yere dönüyoruz? <!-- BELİRSİZ: sorunun kendisi altyazıda yok (yaklaşık 02:54:18–02:55:19 arası boş); soru hocanın cevabından çıkarıldı -->
+**Cevap:** Hangi koldan gelinirse gelinsin bir sonraki notu alabilmek için SI artırılmalıdır. Hoca, son kısımda akış diyagramı ekranda kalmadığı için kodu izlemenin nasıl zorlaştığına dikkat çekti: algoritmayı kafada tasarlarken aynı anda kod yazmak çok zordur. Sınavdan sonraki haftalarda akış diyagramı olmadan yazmayı da göstereceğini söyledi.
 
-         XOR SI, SI
-         MOV CX, n
-L1:      MOV AL, notlar[SI]
-         CMP AL, esik
-         JAE esikustu
-         INC kalan
-         JMP d1
-esikustu: CBW                  ; AL -> AX
-         ADD topNot, AX
-d1:      INC SI
-         LOOP L1
+**Soru:** `CBW` yapmasaydık nasıl bir hata alırdık?
+**Cevap:** Hoca `CBW`'yi kaldırıp denedi. AH'nin ne olduğu bilinmediği için `ADD topNot,AX` yanlış sonuç verir; satırı `ADD topNot,AL` yapınca MASM 30. satırda "operand types must match" hatası verdi. Operand tipleri eşleşmelidir; bu da bir hatadır ve hiçbir hata ya da uyarı kalmamalıdır.
 
-         MOV CX, n
-         SUB CX, kalan
+**Soru:** `CBW` nasıl çalışıyor? Yanına bir şey yazmadık, neyi çevireceğini nasıl anlıyor?
+**Cevap:** `CBW` operand almayan bir komuttur. Her zaman AL'yi AX'e genişletir. AL negatifse AX de negatif olacak, pozitifse pozitif olacak biçimde genişletir; bu yüzden işaretli sayılarla çalışırken AH'ye doğrudan 0 vermek yeterli olmaz. AH'nin eski değeri kaybolur.
 
-         XOR DX, DX
-         MOV AX, topNot
-         DIV CX                ;DX:AX / CX -> Bolum: AX, Kalan: DX
-
-         XOR SI, SI
-         MOV CX, n
-L2:      MOV AH, notlar[SI]
-         CMP AL, AH
-         JBE gecti
-         CMP AH, esik
-         JB kaldi
-         INC but
-         JMP kaldi
-gecti:   INC basarili
-kaldi:   INC SI
-         LOOP L2
-         RETF
-CAN      ENDP
-mycs     ENDS
-         END CAN
-```
-
-Kodun akış diyagramıyla ilişkisi karelerden şöyle okunur. İlk döngü `LOOP L1` ile CX = n kez döner. Eşik ve üstündeki not `CBW` ile AX'e genişletilip word tanımlı `topNot`'a eklenir. Sonra `CX = n - kalan` eşik üstü öğrenci sayısıdır. `DX:AX / CX` bölmesinde bölüm, yani ortalama, AX'e düşer. Ortalama AL'de kalır. İkinci döngüde her not AH'ye alınır ve `ort <= not[i]` ise `gecti`'ye gidilir. Değilse not eşiğin altındaysa hiçbir sayaç artmaz, eşik ve üstündeyse `but` artar. `topNot` satırındaki yorum, toplamın 16 bitte tutulabileceğini gösteren bir üst sınır hesabıdır. Son karede (03:00:00) `but` değerinin döngü içinde BX'te sayılıp sonunda `MOV but, ...` ile belleğe yazılmasına geçildiği görülüyor. Bu değişiklik kayıtta tamamlanmıyor.
-
-> **Ek bilgi (derste anlatılmadı):** `CBW`, AL'nin işaret bitini AH'ye kopyalar. Notlar 0-100 arasında olduğu için işaret biti 0'dır ve AH = 0 olur, yani değer korunur. 127'den büyük bir byte değeri `CBW` ile negatif bir word'e dönüşürdü. İşaretsiz genişletme için `XOR AH, AH` (ya da `MOV AH, 0`) kullanılır.
+**Soru:** Bütünleme sayacını döngüden önce bir yazmaca alıp döngüde yazmacı artırsak ve döngüden sonra belleğe yazsak daha hızlı çalışmaz mı?
+**Cevap:** Çalışır. Örneğin BX kullanılmıyor: döngüden önce `MOV BX,but`, döngüde `INC BX`, döngüden sonra `MOV but,BX` yazılabilir (ekrandan, 03:00:00). Kod biraz daha fazla yer kaplar, ama döngü sayısına bağlı olarak daha hızlı çalışır. Kullanılmayan DI de başarılı sayacı için kullanılabilir. Hoca bu örneklerin ısınma amaçlı olduğunu, ileride bütün yazmaçların kullanılacağı, yazmaç değerlerinin yığında saklanıp başka amaçla kullanılacağı örneklerin geleceğini söyledi.
 
 ## Örnek Sorular
 
-**Soru 1** (ekrandan, 00:05:00): 3 kenarı bilinen üçgenin tipini bulunuz. tip = 1 ⇒ eşkenar, tip = 2 ⇒ ikizkenar, tip = 3 ⇒ çeşitkenar.
+**1. Üçgenin tipini bulan EXE programı** (ekrandan, 00:15:00 ve 00:45:00)
 
-> **Çözüm:** 1. bölümdeki program. Kenarlar 12, 17, 12 iken `tip = 2` bulunur. Diğer denemeler: üç kenar 18 ise 1, kenarların hepsi farklıysa 3.
+Byte tanımlı A, B, C kenar uzunluklarına göre üçgen eşkenarsa `tip` = 1, ikizkenarsa 2, çeşitkenarsa 3 yapan EXE tipi assembly programını yazınız.
 
-**Soru 2** (derste sözlü, 00:32:32): Üçgen programının kod segmentinin boyutu ne kadardır?
+> **Çözüm (derste verildi):** Kod Bölüm 1.4'tedir. A = 12, B = 17, C = 12 için DEBUG'da `d ds:0` sonucu `0C 11 0C 02`, yani `tip` = 2 (ikizkenar). (12, 17, 17) için 2, hepsi eşitken 1, hepsi farklıyken 3 bulundu.
 
-> **Çözüm:** Son komut `RETF` `0039h` offsetinde ve 1 byte olduğu için boyut `3Ah` = 58 byte'tır. MAP dosyasında da `CODESG` uzunluğu `0003AH` görünür.
+**2. Kod segmentin boyutu** (derste sözlü, 00:32:32)
 
-**Soru 3** (derste sözlü, 00:34:22): Kod 58 byte iken EXE dosyası neden 618 byte'tır?
+Üçgen tipi programının kod segmenti kaç bayttır?
 
-> **Çözüm:** EXE dosyasının başında 512 byte'lık başlık vardır. Geri kalan 106 byte (`6Ah`) MAP'teki program görüntüsüdür (`00000h`–`00069h`). 512 + 106 = 618.
+> **Çözüm (derste verildi):** LST dosyasında son komut `RETF` (`CB`, 1 bayt) `0039h` ofsetindedir; kod segment `3Ah` = 3 · 16 + 10 = 58 bayttır. MAP dosyasında da CODESG uzunluğu `0003AH` görünür (ekrandan, 00:30:00).
 
-**Soru 4** (derste sözlü, 01:19:00): Kod segmentiyle, data segmentiyle ve stack segmentiyle birlikte kullanılan yazmaçlar nelerdir?
+**3. SP değeri** (derste sözlü, 00:38:46)
 
-> **Çözüm:** CS ile IP; DS ile SI, DI ve BX; SS ile SP.
+`DW 12 DUP(?)` ile tanımlanan yığında başlangıçta SP kaçtır, `PUSH DS` sonrası kaç olur?
 
-**Soru 5** (ekrandan, 01:15:00): Byte tanımlı bir dizinin küçükten büyüğe sıralı olup olmadığını bulunuz.
+> **Çözüm (derste verildi):** 12 word = 24 bayt = `18h`; başlangıçta `SP=0018`. `PUSH DS` bir word (2 bayt) attığı için `SP=0016` olur, `PUSH AX` sonrası `0014` (ekrandan, 00:40:00 ve 00:45:00).
 
-> **Çözüm:** 10. bölümdeki akış diyagramı ve program. `1, 2, 3, 4, 5` için `s = 1`, `1, 2, 3, 6, 5` için `s = 0`.
+**4. İki bellek operandının karşılaştırılması** (derste sözlü, 01:40:11)
 
-**Soru 6** (derste sözlü, 01:40:11): `CMP dizi[SI], dizi[SI+1]` yazılabilir mi?
+`CMP dizi[SI], dizi[SI+1]` yazılabilir mi?
 
-> **Çözüm:** Hayır. İki bellek operandını karşılaştıran komut yoktur. Önce `MOV AL, dizi[SI]`, sonra `CMP AL, dizi[SI+1]` yazılır.
+> **Çözüm (derste verildi):** Hayır. Komut setinde iki bellek alanını karşılaştıran bir komut yoktur. Elemanlardan biri önce yazmaca alınır: `MOV AL,dizi[SI]` ve `CMP AL,dizi[SI+1]`.
 
-**Soru 7** (derste sözlü, 01:13:18): Yığın `DW 12 DUP(?)` ile tanımlıyken başlangıçta SP kaçtır, `PUSH DS`'den sonra kaç olur?
+**5. Dizinin sıralılığı** (ekrandan, 01:30:00)
 
-> **Çözüm:** 12 word = 24 byte = `18h`. Başta SP = `0018h`, bir PUSH'tan sonra `0016h`.
+Byte tanımlı bir dizinin küçükten büyüğe sıralı olup olmadığını bulan EXE programını yazınız (sıralıysa `s` = 1, değilse `s` = 0).
 
-**Soru 8** (ekrandan, 02:25:00): 280 kişinin aldığı dersten başarılı, başarısız ve bütünlemeye kalan öğrenci sayısını bulunuz (soru metni 12.1'de).
+> **Çözüm (derste verildi):** Akış diyagramı Bölüm 7.1'de, kod Bölüm 7.3'tedir. `1, 2, 3, 4, 5` için `s` = 1; `1, 2, 3, 6, 5` için `s` = 0 (ekrandan, 02:15:00).
 
-> **Çözüm:** 12.2'deki akış diyagramı ve 12.3'te ekranda görülen kod. Kodun anlatımı altyazıda yok.
+**6. Toplam nota byte notun eklenmesi** (derste sözlü, 02:38:25)
+
+Word tanımlı `topNot` değişkenine, AL'deki byte tanımlı notu ekleyen komutları yazınız.
+
+> **Çözüm (derste verildi):** `CBW` ile AL, AX'e genişletilir ve `ADD topNot, AX` yazılır. `ADD topNot, AL` "operand types must match" hatası verir; `MOV AX,topNot` / `ADD AX,notlar[SI]` önerisi de boyut uyuşmazlığı içerir.
+
+**7. Ortalamanın hesaplanması** (derste sözlü, 02:45:26)
+
+Word tanımlı `topNot`'u CX'teki eşik üstü öğrenci sayısına bölüp ortalamayı AL'de elde ediniz.
+
+> **Çözüm (derste verildi):** `XOR DX,DX`, `MOV AX,topNot`, `DIV CX`. Bölüm AX'te, kalan DX'tedir; ortalama 100'ü aşmadığı için AH = 0 ve sonuç AL'dedir.
+
+**8. Öğrenci notları** (ekrandan, 02:25:00)
+
+Eşik değerin altında notu olanların başarısız, eşik üstündekilerin ortalamasının altında kalanların bütünlemeye kalan, ortalamanın üstündekilerin başarılı sayıldığı 280 kişilik bir derste başarılı, başarısız ve bütünlemeye kalan öğrenci sayısını bulan EXE programını yazınız.
+
+> **Çözüm (derste verildi):** Akış diyagramı Bölüm 9.2'de, kod Bölüm 9.6'dadır. Derste program yalnız derlenip bağlandı, örnek notlarla çalıştırılmadı.
 
 ## Dersin Toparlaması
 
-Bu derste EXE tipi bir assembly programının yazılıştan çalıştırmaya kadar bütün yolu izlendi. Program Notepad++'ta yazılıyor, DOSBox'ta `masm` ile OBJ dosyasına derleniyor, `link` ile EXE dosyasına bağlanıyor, `debug` ile adım adım izleniyor. Her EXE programının başında geri dönüş adresini ve DS'yi ayarlayan beş satır bulunur. Program `RETF` ile biter. LST, MAP ve DEBUG çıktısı kod segmentinin boyunu bulmak için kullanıldı. EXE dosyasının boyunun 512 byte'lık başlıktan geldiği gösterildi. DEBUG'da SP'nin her PUSH'ta 2 azaldığı, XOR'un bayrakları değiştirdiği, `JE`'nin `JZ` olarak göründüğü ve sayıların onaltılık olduğu görüldü.
+Bu derste EXE tipi bir programın yaşam döngüsü baştan sona görüldü: üç segmentin tanımlanması, `ASSUME`, `PROC FAR`, her programda bulunan beş satır (geri dönüş adresleri ve data segment ayarı), MASM ile derleme, LINK ile bağlama ve DEBUG ile `U`, `R`, `T`, `D`, `G`, `L`, `Q` komutlarıyla adım adım izleme. LST ve MAP dosyalarından kod segment boyutunun nasıl bulunacağı, EXE dosyasının 512 baytlık başlık nedeniyle koddan çok daha büyük olduğu, yığın işaretçisinin her `PUSH` ile 2 azaldığı ve `RETF`'in yığından iki word çekerek programı çağıran yere döndürdüğü görüldü.
 
-Derste ayrıca iki örnek akış diyagramından assembly'ye çevrildi: dizinin sıralı olup olmadığını bulan program ve yıl sonu notlarından başarılı, başarısız ve bütünlemeye kalan öğrenci sayısını bulan program. Bu örneklerde yazmaç seçimi (sayaç için CX, indis için SI, tek kullanımlık değişkenler bellekte), while döngüsünün compare ve koşullu sıçramalarla kurulması, bellekten belleğe karşılaştırma yasağı ve işaretli/işaretsiz sıçrama seçimi vurgulandı. Hoca `RETF` çalışırken yığının nasıl değiştiğinin bir sonraki programda inceleneceğini söyledi.
+İkinci ve üçüncü örneklerde problem çözme yaklaşımı vurgulandı: önce akış diyagramı, sonra yazmaç seçimi, en son kod. Dizinin sıralılık kontrolünde `while` mantığı, işaretli ve işaretsiz atlama seçimi, iki bellek operandının karşılaştırılamaması; not örneğinde ise değişken türlerinin en kötü duruma göre seçilmesi, `LOOP`'un CX'i sıfırlaması, `CBW` ile byte değerin word'e genişletilmesi ve `DIV` komutunun DX:AX bölüneniyle çalışması işlendi. Hoca, sınavdan sonraki haftalarda akış diyagramı olmadan kod yazmanın neden zor olduğunu gösteren örnekler yapacağını ve birden çok OBJ dosyasının birlikte bağlanacağını söyledi.
 
 **Not:** İsterseniz bu kayıtları Gemini Notebook gibi bir araca atıp daha istifadeli hale getirebilirsiniz.
