@@ -1,10 +1,10 @@
 # Lojik Devreler Ders Kayıtları Altyazıları
 
-Bu klasör, 2020-2021 Güz eğitim öğretim yılındaki Lojik Devreler ders kayıtlarının altyazılarını içerir.
+Bu klasör, 2020-2021 eğitim öğretim yılı Güz dönemindeki Lojik Devreler (BLM2611 - 1. şube) ders kayıtlarının altyazılarını içerir.
 
 * **Dersi Veren Akademisyen:** Doç. Dr. Gökhan Bilgin
 
-Dersler 14 Ekim 2020 günü başlamıştır. Dosya adlarındaki `ders_x.srt` ifadesinde `x`, ilgili kaydın ders haftasını gösterir.
+Dosya adlarındaki `ders_x.srt` ifadesinde `x`, ders haftasını değil, ilgili kaydın kayıt arşivindeki ders sıra numarasını gösterir; `_lab` ekli dosyalar aynı haftanın lab oturumlarıdır. Altyazılardaki öğrenci adları ve kişisel bilgiler `[öğrenci]` / `[kişisel bilgi]` ile maskelenmiştir.
 
 ## Hafta Bilgisi
 
@@ -28,11 +28,3 @@ Dersler 14 Ekim 2020 günü başlamıştır. Dosya adlarındaki `ders_x.srt` ifa
 - `ders_12_lab.srt`: 30 Aralık 2020
 - `ders_13.srt`: 6 Ocak 2021
 - `ders_13_lab.srt`: 6 Ocak 2021
-
-## Eksik Kayıtlar
-
-- 3. hafta kayıt bulunmamaktadır.
-- 7. hafta kayıt bulunmamaktadır.
-- 14. hafta kayıt bulunmamaktadır.
-
-**Not:** İsterseniz bu kayıtları Gemini Notebook gibi bir araca atıp daha istifadeli hale getirebilirsiniz.
