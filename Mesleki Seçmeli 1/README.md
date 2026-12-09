@@ -35,7 +35,7 @@
 
 #### 📚 Faydalı Olabilecek Kaynaklar
 
-- 📄 **Ders Kayıtları:** [Alt Seviye Programlama Ders Kayıtları Altyazıları](../3-1/Mikroi%C5%9Flemci%20Sistemleri%20ve%20Assembly%20Dili/alt%20seviye%20programlama/ders_kayitlari/) ✨
+- 📄 **Ders Kayıtları:** [Alt Seviye Programlama Ders Kayıtları Altyazıları](../3-1/Mikroi%C5%9Flemci%20Sistemleri%20ve%20Assembly%20Dili/Alt%20Seviye%20Programlama/ders_kayitlari/) ✨
 - 📄 [Genel Çıkmış Sorular](https://drive.google.com/drive/folders/1imIiwx0xxIPWREGP-YqotnFdUku8Ealf)
   - ℹ️ Kaynaklar öğrenciler tarafından oluşturulmuştur. Bundan dolayı içeriklerin doğruluğu garanti edilemez.
 
@@ -96,7 +96,7 @@
 #### 📚 Faydalı Olabilecek Kaynaklar
 
 - 📄 **Çıkmış:** [Çıkmış sorular linki](https://drive.google.com/drive/folders/1squmHCzl5aPrI0QUDJIPxUjr49v4eMDQ?usp=drive_link) ✨
-- 📄 **Ders Kayıtları:** [Ağ Teknolojileri Ders Kayıtları Altyazıları](../3-2/Veri%20%C4%B0leti%C5%9Fimi%20ve%20Bilgisayar%20A%C4%9Flar%C4%B1/a%C4%9F%20teknolojileri/ders_kayitlari/) ✨
+- 📄 **Ders Kayıtları:** [Ağ Teknolojileri Ders Kayıtları Altyazıları](../3-2/Veri%20%C4%B0leti%C5%9Fimi%20ve%20Bilgisayar%20A%C4%9Flar%C4%B1/A%C4%9F%20Teknolojileri/ders_kayitlari/) ✨
 - 📄 [Genel Çıkmış Sorular](https://drive.google.com/drive/folders/1imIiwx0xxIPWREGP-YqotnFdUku8Ealf)
   - ℹ️ Kaynaklar öğrenciler tarafından oluşturulmuştur. Bundan dolayı içeriklerin doğruluğu garanti edilemez.
 

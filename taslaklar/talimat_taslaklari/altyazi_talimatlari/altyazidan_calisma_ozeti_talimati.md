@@ -102,7 +102,7 @@ Dersler [İlk Ders Tarihi] günü başlamıştır. Dosya adlarındaki `ders_x.sr
 - Bu durumda göreli yol da güncel ders klasöründen hedef kayıt dizinine gidecek şekilde yazılmalıdır; örnek biçim: `./eskimis_ders/ders_kayitlari/`.
 - Örnekler:
   - Yapay Zeka için: `"**Ders Kayıtları:** [Yapay Zeka Ders Kayıtları Altyazıları](./ders_kayitlari/)"`
-  - Mikroişlemci Sistemleri ve Assembly Dili için: `"**Ders Kayıtları:** [Alt Seviye Programlama Ders Kayıtları Altyazıları](./alt%20seviye%20programlama/ders_kayitlari/)"`
+  - Mikroişlemci Sistemleri ve Assembly Dili için: `"**Ders Kayıtları:** [Alt Seviye Programlama Ders Kayıtları Altyazıları](./Alt%20Seviye%20Programlama/ders_kayitlari/)"`
   - Güncel ders altındaki eski/pasif ders kayıtları için: `"**Ders Kayıtları:** [Eski Ders Ders Kayıtları Altyazıları](./eskimis_ders/ders_kayitlari/)"`
 
 ### 4. Commit Atma Kuralları

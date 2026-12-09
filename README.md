@@ -51,8 +51,8 @@ YTU CE notlar deposu. Bu depo, Yıldız Teknik Üniversitesi Bilgisayar Mühendi
 - 📋 Çok Disiplinli Tasarım Projesi -> Mesleki Seçmeli 2
 - 📋 Sosyal Seçmeli 1 -> Sosyal Seçmeli dersler
 - 📋 Mesleki Seçmeli 1 -> Mesleki Seçmeli dersler
-- 📋 Ara Projeler -> yapılıp yüklenen ara projeler
-- 📋 Bitirme Projesi -> yapılıp yüklenen bitirme projeleri
+- 📋 Bilgisayar Projesi -> yapılıp yüklenen ara projeler
+- 📋 Bitirme Çalışması -> yapılıp yüklenen bitirme projeleri
 - 📋 readme_olustur -> readme dosyası oluşturmak için kullanılan python kodu
 - 📋 ders_kayitlari -> (dersin klasöründe) gerçek ders kayıtlarının altyazıları, çalışma özetleri ve PDF'leri
 - 📋 taslaklar -> eski yazılmış staj defteri ve readme örnekleri
@@ -2341,7 +2341,7 @@ Ayrıntılı bilgiye [Linkten](https://fbe.yildiz.edu.tr/duyurular/1378/Shinings
   - 👨‍🏫 👩‍🏫 **Dersi Yürüten Akademisyenler:**
     - [EU](#-dr-erkan-uslu)
     - [FÇ](#-dr-furkan-çakmak)
-  - 📂 [Ders Klasörü](./3-1/Mikroi%C5%9Flemci%20Sistemleri%20ve%20Assembly%20Dili/alt%20seviye%20programlama)
+  - 📂 [Ders Klasörü](./3-1/Mikroi%C5%9Flemci%20Sistemleri%20ve%20Assembly%20Dili/Alt%20Seviye%20Programlama)
 
 
 #### 📘 Ayrık Olay Simülasyonu 
@@ -2362,7 +2362,7 @@ Ayrıntılı bilgiye [Linkten](https://fbe.yildiz.edu.tr/duyurular/1378/Shinings
       - ℹ️ Yıldızlar 8 oy üzerinden hesaplanmıştır. Siz de [linkten](https://forms.gle/3njZjmhm215YCAxe6) anonim şekilde oylamaya katılabilirsiniz.
   - 👨‍🏫 👩‍🏫 **Dersi Yürüten Akademisyenler:**
     - [HHB](#-prof-dr-hasan-hüseyin-balık)
-  - 📂 [Ders Klasörü](./3-2/Veri%20%C4%B0leti%C5%9Fimi%20ve%20Bilgisayar%20A%C4%9Flar%C4%B1/a%C4%9F%20teknolojileri)
+  - 📂 [Ders Klasörü](./3-2/Veri%20%C4%B0leti%C5%9Fimi%20ve%20Bilgisayar%20A%C4%9Flar%C4%B1/A%C4%9F%20Teknolojileri)
 
 
 #### 📘 Bilgisayar Grafiğine Giriş 
