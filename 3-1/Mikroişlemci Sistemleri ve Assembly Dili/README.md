@@ -44,7 +44,6 @@
 - 📄 **Çıkmış:** [Çıkmış sorular linki](https://drive.google.com/drive/folders/14aTU-uYJeEZmkksY3TmzemLKRUH0mV8R?usp=drive_link) ✨
 - 📄 **Ders Kayıtları:** [Alt Seviye Programlama Ders Kayıtları Altyazıları](./Alt%20Seviye%20Programlama/ders_kayitlari/) ✨
 - 📄 **Ders Kayıtları:** [Mikroişlemci Sistemleri Ders Kayıtları Altyazıları](./Mikroi%C5%9Flemci%20Sistemleri/ders_kayitlari/2020-2021/) ✨
-- 📄 **Ders Kayıtları:** [Mikroişlemci Sistemleri ve Assembly Dili Ders Kayıtları Altyazıları](./ders_kayitlari/) ✨
 - 📄 **Not:** [El yazısı not](./Mikroi%C5%9Flemci%20Sistemleri/slaytlar_notlar/2022/notlar) ✨
 - 📄 **Not:** [Enes Utku Selbes'in 2025 Notu](./slaytlar_notlar/2025/enes_utku_selbes) ✨
 - 📄 **Not:** [Mert Güler'in 2025 El Yazısı Mikroişlemci Notu](./slaytlar_notlar/2025/mert_guler/not.pdf) ✨

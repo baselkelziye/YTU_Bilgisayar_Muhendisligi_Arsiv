@@ -244,7 +244,6 @@
 - 📄 **Çıkmış:** [Çıkmış sorular linki](https://drive.google.com/drive/folders/14aTU-uYJeEZmkksY3TmzemLKRUH0mV8R?usp=drive_link) ✨
 - 📄 **Ders Kayıtları:** [Alt Seviye Programlama Ders Kayıtları Altyazıları](./Mikroi%C5%9Flemci%20Sistemleri%20ve%20Assembly%20Dili/Alt%20Seviye%20Programlama/ders_kayitlari/) ✨
 - 📄 **Ders Kayıtları:** [Mikroişlemci Sistemleri Ders Kayıtları Altyazıları](./Mikroi%C5%9Flemci%20Sistemleri%20ve%20Assembly%20Dili/Mikroi%C5%9Flemci%20Sistemleri/ders_kayitlari/2020-2021/) ✨
-- 📄 **Ders Kayıtları:** [Mikroişlemci Sistemleri ve Assembly Dili Ders Kayıtları Altyazıları](./Mikroi%C5%9Flemci%20Sistemleri%20ve%20Assembly%20Dili/ders_kayitlari/) ✨
 - 📄 **Not:** [El yazısı not](./Mikroi%C5%9Flemci%20Sistemleri%20ve%20Assembly%20Dili/Mikroi%C5%9Flemci%20Sistemleri/slaytlar_notlar/2022/notlar) ✨
 - 📄 **Not:** [Enes Utku Selbes'in 2025 Notu](./Mikroi%C5%9Flemci%20Sistemleri%20ve%20Assembly%20Dili/slaytlar_notlar/2025/enes_utku_selbes) ✨
 - 📄 **Not:** [Mert Güler'in 2025 El Yazısı Mikroişlemci Notu](./Mikroi%C5%9Flemci%20Sistemleri%20ve%20Assembly%20Dili/slaytlar_notlar/2025/mert_guler/not.pdf) ✨
@@ -287,7 +286,8 @@
 #### 📚 Faydalı Olabilecek Kaynaklar
 
 - 📄 **Çıkmış:** [Çıkmış sorular linki](https://drive.google.com/drive/folders/1qu7cB8noSxQKZTaqhc7y0RbSYREUpBOi?usp=drive_link) ✨
-- 📄 **Ders Kayıtları:** [Seminer ve Meslek Etiği Ders Kayıtları Altyazıları](./Seminer%20ve%20Meslek%20Eti%C4%9Fi/ders_kayitlari/) ✨
+- 📄 **Ders Kayıtları:** [Mesleki Hukuk ve Etik Ders Kayıtları Altyazıları](./Seminer%20ve%20Meslek%20Eti%C4%9Fi/Mesleki%20Hukuk%20ve%20Etik/ders_kayitlari/) ✨
+- 📄 **Ders Kayıtları:** [Seminer Ders Kayıtları Altyazıları](./Seminer%20ve%20Meslek%20Eti%C4%9Fi/Seminer/ders_kayitlari/) ✨
 - 📄 [Genel Çıkmış Sorular](https://drive.google.com/drive/folders/1imIiwx0xxIPWREGP-YqotnFdUku8Ealf)
   - ℹ️ Kaynaklar öğrenciler tarafından oluşturulmuştur. Bundan dolayı içeriklerin doğruluğu garanti edilemez.
 
