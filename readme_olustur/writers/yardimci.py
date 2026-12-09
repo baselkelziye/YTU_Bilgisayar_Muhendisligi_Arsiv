@@ -296,14 +296,14 @@ def kaynak_linklerini_goreceli_yap(
       1. Repo köküne göreceli (ilk bileşeni repo kökündeki bir üst klasör olanlar,
          örn `./3-1/.../altyazilar/`). Ana README için doğrudur.
       2. Dersin kendi klasörüne göreceli (örn `./ders_kayitlari/`,
-         `./alt seviye programlama/ders_kayitlari/`).
+         `./Alt Seviye Programlama/ders_kayitlari/`).
 
     Ders README'si dersin kendi klasöründe olduğundan (2) tipi linkler olduğu gibi
     doğrudur ve dokunulmaz. Dönem README'si ise daha üstte (dönem klasöründe)
     olduğundan (2) tipi linkler, dersin gerçekte bulunduğu klasör (`ders_klasor_yolu`)
     üzerinden çözülüp dönem klasörüne göre yeniden yazılır. Böylece bir ders başka
     bir dönemin klasöründe duruyor olsa bile (örn Mesleki Seçmeli olarak listelenen
-    "Ağ Teknolojileri"nin `3-2/.../ağ teknolojileri` altında olması) link gerçek
+    "Ağ Teknolojileri"nin `3-2/.../Ağ Teknolojileri` altında olması) link gerçek
     konuma '../' ile doğru şekilde bağlanır.
 
     Args:
