@@ -29,7 +29,8 @@
 ## 📖 Faydalı Olabilecek Kaynaklar
 
 - 📄 **Çıkmış:** [Çıkmış sorular linki](https://drive.google.com/drive/folders/1qu7cB8noSxQKZTaqhc7y0RbSYREUpBOi?usp=drive_link) ✨
-- 📄 **Ders Kayıtları:** [Seminer ve Meslek Etiği Ders Kayıtları Altyazıları](./ders_kayitlari/) ✨
+- 📄 **Ders Kayıtları:** [Mesleki Hukuk ve Etik Ders Kayıtları Altyazıları](./Mesleki%20Hukuk%20ve%20Etik/ders_kayitlari/) ✨
+- 📄 **Ders Kayıtları:** [Seminer Ders Kayıtları Altyazıları](./Seminer/ders_kayitlari/) ✨
 - 📄 [Genel Çıkmış Sorular](https://drive.google.com/drive/folders/1imIiwx0xxIPWREGP-YqotnFdUku8Ealf)
   - ℹ️ Kaynaklar öğrenciler tarafından oluşturulmuştur. Bundan dolayı içeriklerin doğruluğu garanti edilemez.
 
