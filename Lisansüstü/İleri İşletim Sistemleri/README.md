@@ -12,6 +12,6 @@
 
 - 📄 **Ders Kayıtları:** [İleri İşletim Sistemleri Ders Kayıtları](./ders_kayitlari/) ✨
 - 📄 **Makale:** [Önder'in okumaları](./makale%20sunum%20%C3%B6devleri/2023/ondergormez) ✨
-- 📄 **Not:** [Önder'in markdown notları](./slaytlar_notlar/2023/onder_gormez%20markdown) ✨
+- 📄 **Not:** [Önder'in markdown notları](./slaytlar_notlar/2023/onder_gormez/markdown) ✨
 - 📄 [Genel Çıkmış Sorular](https://drive.google.com/drive/folders/1imIiwx0xxIPWREGP-YqotnFdUku8Ealf)
   - ℹ️ Kaynaklar öğrenciler tarafından oluşturulmuştur. Bundan dolayı içeriklerin doğruluğu garanti edilemez.

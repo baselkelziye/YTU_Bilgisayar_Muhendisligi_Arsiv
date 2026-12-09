@@ -25,7 +25,7 @@
 ## 📖 Faydalı Olabilecek Kaynaklar
 
 - 📄 **Ders Kayıtları:** [Bilgisayarla Görme Ders Kayıtları](./ders_kayitlari/) ✨
-- 📄 **Not:** [Önder'in markdown notları](./slaytlar_notlar/2022/onder_gormez%20markdown) ✨
+- 📄 **Not:** [Önder'in markdown notları](./slaytlar_notlar/2022/onder_gormez/markdown) ✨
 - 📄 [Genel Çıkmış Sorular](https://drive.google.com/drive/folders/1imIiwx0xxIPWREGP-YqotnFdUku8Ealf)
   - ℹ️ Kaynaklar öğrenciler tarafından oluşturulmuştur. Bundan dolayı içeriklerin doğruluğu garanti edilemez.
 
