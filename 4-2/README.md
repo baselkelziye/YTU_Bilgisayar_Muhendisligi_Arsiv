@@ -6,7 +6,7 @@
 ## 📚 Dönemin Zorunlu Dersleri
 
 
-### 📘 Atatürk İlkeleri ve İnkılâp Tarihi 2
+### 📘 Atatürk İlkeleri ve İnkılap Tarihi 2
 
 #### 📄 Ders Bilgileri
 
