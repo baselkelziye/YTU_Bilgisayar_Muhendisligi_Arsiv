@@ -13,10 +13,10 @@ YTÜ Fen Bilimleri Enstitüsü Bilgisayar Mühendisliği doktora programının y
 
 | Dönem | İçerik |
 |---|---|
-| [2026-2027 Güz](./2026-2027_guz/) | Sınava giren öğrencilerin yorumları ve hatırladıkları sorular |
-| [2023-2024 Güz](./2023-2024_guz/) | Yazılı sınav, üç öğrencinin hatırladıkları sorular |
-| [2022-2023 Bahar](./2022-2023_bahar/) | Resmî sınav kılavuzu (yazılı/sözlü kuralları, ders listesi) |
-| [2021-2022 Bahar](./2021-2022_bahar/) | Yazılı ve sözlü sınavlarda hatırlanan sorular |
+| [2026-2027 Güz](./cikmis_sorular/2026-2027_guz/) | Sınava giren öğrencilerin yorumları ve hatırladıkları sorular |
+| [2023-2024 Güz](./cikmis_sorular/2023-2024_guz/) | Yazılı sınav, üç öğrencinin hatırladıkları sorular |
+| [2022-2023 Bahar](./cikmis_sorular/2022-2023_bahar/) | Resmî sınav kılavuzu (yazılı/sözlü kuralları, ders listesi) |
+| [2021-2022 Bahar](./cikmis_sorular/2021-2022_bahar/) | Yazılı ve sözlü sınavlarda hatırlanan sorular |
 
 ## 📋 Genel Sınav Düzeni (dönemlere göre değişir)
 

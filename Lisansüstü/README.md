@@ -81,7 +81,7 @@
 #### 📚 Faydalı Olabilecek Kaynaklar
 
 - 📄 **Ders Kayıtları:** [İleri İşletim Sistemleri Ders Kayıtları](./%C4%B0leri%20%C4%B0%C5%9Fletim%20Sistemleri/ders_kayitlari/) ✨
-- 📄 **Makale:** [Önder'in okumaları](./%C4%B0leri%20%C4%B0%C5%9Fletim%20Sistemleri/makale%20sunum%20%C3%B6devleri/2023/ondergormez) ✨
+- 📄 **Makale:** [Önder'in okumaları](./%C4%B0leri%20%C4%B0%C5%9Fletim%20Sistemleri/%C3%B6devler/2023/makale_sunum/ondergormez) ✨
 - 📄 **Not:** [Önder'in markdown notları](./%C4%B0leri%20%C4%B0%C5%9Fletim%20Sistemleri/slaytlar_notlar/2023/onder_gormez/markdown) ✨
 - 📄 [Genel Çıkmış Sorular](https://drive.google.com/drive/folders/1imIiwx0xxIPWREGP-YqotnFdUku8Ealf)
   - ℹ️ Kaynaklar öğrenciler tarafından oluşturulmuştur. Bundan dolayı içeriklerin doğruluğu garanti edilemez.
@@ -589,6 +589,7 @@
 
 - 📄 **Çıkmış:** [Çıkmış sorular linki](https://drive.google.com/drive/folders/17Oj8WnxTlEmkt2meM7s7ex1_pgL5WQez?usp=drive_link) ✨
 - 📄 **Ders Kayıtları:** [Makine Öğrenmesi Ders Kayıtları Altyazıları](./Makine%20%C3%96%C4%9Frenmesi/ders_kayitlari/) ✨
+- 📄 **Not:** [Önder'in markdown notları](./Makine%20%C3%96%C4%9Frenmesi/slaytlar_notlar/2024/onder_gormez/markdown) ✨
 - 📄 [Genel Çıkmış Sorular](https://drive.google.com/drive/folders/1imIiwx0xxIPWREGP-YqotnFdUku8Ealf)
   - ℹ️ Kaynaklar öğrenciler tarafından oluşturulmuştur. Bundan dolayı içeriklerin doğruluğu garanti edilemez.
 
@@ -638,7 +639,7 @@
 
 #### 📚 Faydalı Olabilecek Kaynaklar
 
-- 📄 **Not:** [Önder'in markdown notları](./Olas%C4%B1l%C4%B1k%2C%20Rastgele%20De%C4%9Fi%C5%9Fkenler%20ve%20Stokastik%20Prosesler/slaytlar_notlar/2023/onder_gormez) ✨
+- 📄 **Not:** [Önder'in markdown notları](./Olas%C4%B1l%C4%B1k%2C%20Rastgele%20De%C4%9Fi%C5%9Fkenler%20ve%20Stokastik%20Prosesler/slaytlar_notlar/2023/onder_gormez/markdown) ✨
 - 📄 [Genel Çıkmış Sorular](https://drive.google.com/drive/folders/1imIiwx0xxIPWREGP-YqotnFdUku8Ealf)
   - ℹ️ Kaynaklar öğrenciler tarafından oluşturulmuştur. Bundan dolayı içeriklerin doğruluğu garanti edilemez.
 
@@ -1054,7 +1055,7 @@
 - 📄 [Genel Çıkmış Sorular](https://drive.google.com/drive/folders/1imIiwx0xxIPWREGP-YqotnFdUku8Ealf)
   - ℹ️ Kaynaklar öğrenciler tarafından oluşturulmuştur. Bundan dolayı içeriklerin doğruluğu garanti edilemez.
 
-### 📘 Çok Değişkenli İstatiksel Veri Analizi
+### 📘 Çok Değişkenli İstatistiksel Veri Analizi
 
 #### 📄 Ders Bilgileri
 
@@ -1066,7 +1067,7 @@
 
 #### 📚 Faydalı Olabilecek Kaynaklar
 
-- 📄 **Not:** [Önder'in markdown notları](./%C3%87ok%20De%C4%9Fi%C5%9Fkenli%20%C4%B0statiksel%20Veri%20Analizi/slaytlar_notlar/2023/onder_gormez/markdown) ✨
+- 📄 **Not:** [Önder'in markdown notları](./%C3%87ok%20De%C4%9Fi%C5%9Fkenli%20%C4%B0statistiksel%20Veri%20Analizi/slaytlar_notlar/2023/onder_gormez/markdown) ✨
 - 📄 [Genel Çıkmış Sorular](https://drive.google.com/drive/folders/1imIiwx0xxIPWREGP-YqotnFdUku8Ealf)
   - ℹ️ Kaynaklar öğrenciler tarafından oluşturulmuştur. Bundan dolayı içeriklerin doğruluğu garanti edilemez.
 

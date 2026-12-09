@@ -847,6 +847,13 @@ Ayrıntılı bilgiye [Linkten](https://fbe.yildiz.edu.tr/duyurular/1378/Shinings
   - 📂 [Ders Klasörü](./2-1/Bilgisayar%20M%C3%BChendisleri%20i%C3%A7in%20Diferansiyel%20Denklemler)
 
 
+#### 📘 İngilizce Okuma ve Konuşma 
+  - 🏷️ **Ders Tipi:** Zorunlu
+  - ⭐ **Yıldız Sayıları:**
+      - ℹ️ Henüz yıldız veren yok. Siz de [linkten](https://forms.gle/3njZjmhm215YCAxe6) anonim şekilde oylamaya katılabilirsiniz.
+  - 📂 [Ders Klasörü](./2-1/%C4%B0ngilizce%20Okuma%20ve%20Konu%C5%9Fma)
+
+
 #### 📘 İstatistik ve Olasılık Hesapları 
   - 🏷️ **Ders Tipi:** Zorunlu
   - 💭 **Öğrenci Görüşleri:**
@@ -1206,13 +1213,13 @@ Ayrıntılı bilgiye [Linkten](https://fbe.yildiz.edu.tr/duyurular/1378/Shinings
 ### 🗓 4. Yıl - Bahar
 
 
-#### 📘 Atatürk İlkeleri ve İnkılâp Tarihi 2 
+#### 📘 Atatürk İlkeleri ve İnkılap Tarihi 2 
   - 🏷️ **Ders Tipi:** Zorunlu
   - ⭐ **Yıldız Sayıları:**
     - ✅ Dersi Kolay Geçer Miyim: ★★★★★★★★★☆
     - 🎯 Ders Mesleki Açıdan Gerekli Mi: ★☆☆☆☆☆☆☆☆☆
       - ℹ️ Yıldızlar 9 oy üzerinden hesaplanmıştır. Siz de [linkten](https://forms.gle/3njZjmhm215YCAxe6) anonim şekilde oylamaya katılabilirsiniz.
-  - 📂 [Ders Klasörü](./4-2/Atat%C3%BCrk%20%C4%B0lkeleri%20ve%20%C4%B0nk%C4%B1l%C3%A2p%20Tarihi%202)
+  - 📂 [Ders Klasörü](./4-2/Atat%C3%BCrk%20%C4%B0lkeleri%20ve%20%C4%B0nk%C4%B1lap%20Tarihi%202)
 
 
 #### 📘 Bitirme Çalışması 
@@ -3406,11 +3413,11 @@ Ayrıntılı bilgiye [Linkten](https://fbe.yildiz.edu.tr/duyurular/1378/Shinings
   - 📂 [Ders Klasörü](./Lisans%C3%BCst%C3%BC/Zeki%20Optimizasyon%20Y%C3%B6ntemleri)
 
 
-#### 📘 Çok Değişkenli İstatiksel Veri Analizi 
+#### 📘 Çok Değişkenli İstatistiksel Veri Analizi 
   - 🏷️ **Ders Tipi:** Lisansüstü
   - ⭐ **Yıldız Sayıları:**
       - ℹ️ Henüz yıldız veren yok. Siz de [linkten](https://forms.gle/3njZjmhm215YCAxe6) anonim şekilde oylamaya katılabilirsiniz.
-  - 📂 [Ders Klasörü](./Lisans%C3%BCst%C3%BC/%C3%87ok%20De%C4%9Fi%C5%9Fkenli%20%C4%B0statiksel%20Veri%20Analizi)
+  - 📂 [Ders Klasörü](./Lisans%C3%BCst%C3%BC/%C3%87ok%20De%C4%9Fi%C5%9Fkenli%20%C4%B0statistiksel%20Veri%20Analizi)
 
 
 #### 📘 Şekil Tanıma 
