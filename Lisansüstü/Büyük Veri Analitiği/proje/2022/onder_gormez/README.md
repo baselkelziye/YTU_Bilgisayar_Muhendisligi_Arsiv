@@ -18,7 +18,7 @@ You should manage the dependencies inside the build.sbt file.
 
 - [x] [Scala Plugin for IntelliJ IDEA](https://youtrack.jetbrains.com/articles/SCL-A-10422107)
 - [x] [Scala Cheatsheet](https://docs.scala-lang.org/cheatsheets/index.html)
-- [x] [Getting Started with Scala](https://docs.scala-lang.org/getting-started/index.html)
+- [x] [Getting Started with Scala](https://docs.scala-lang.org/getting-started/install-scala.html)
 
 ## References
 
