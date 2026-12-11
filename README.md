@@ -1060,7 +1060,7 @@ Ayrıntılı bilgiye [Linkten](https://fbe.yildiz.edu.tr/duyurular/1378/Shinings
   - ⭐ **Yıldız Sayıları:**
     - ✅ Dersi Kolay Geçer Miyim: ★★☆☆☆☆☆☆☆☆
     - 🎯 Ders Mesleki Açıdan Gerekli Mi: ★★★★★☆☆☆☆☆
-      - ℹ️ Yıldızlar 11 oy üzerinden hesaplanmıştır. Siz de [linkten](https://forms.gle/3njZjmhm215YCAxe6) anonim şekilde oylamaya katılabilirsiniz.
+      - ℹ️ Yıldızlar 12 oy üzerinden hesaplanmıştır. Siz de [linkten](https://forms.gle/3njZjmhm215YCAxe6) anonim şekilde oylamaya katılabilirsiniz.
   - 👨‍🏫 👩‍🏫 **Dersi Yürüten Akademisyenler:**
     - [FÇ](#-dr-furkan-çakmak)
     - [EU](#-dr-erkan-uslu)
@@ -4643,6 +4643,7 @@ Ayrıntılı bilgiye [Linkten](https://fbe.yildiz.edu.tr/duyurular/1378/Shinings
   - 👤 **_Window Size_**: viba alacak yarışmacı arkadaşlara başarılar bi yandan da geçmiş olsun ℹ️ Yorum **02.2026** tarihinde yapılmıştır.
   - 👤 **_Tırt_**: Bir kişinin laptopuna yapıştırdığı sticker sayısından ne ve nasıl biri olduğunu bilirsiniz az çok.. fazla söze gerek yok ℹ️ Yorum **02.2026** tarihinde yapılmıştır.
   - 👤 **_[Sansürlendi] Zct_**: 2020 pandemi zamanında hocanın twitterini paylaşmışlardı twitteri de herkese açıktı, nerde [sansürlendi] varsa takip ediyordu, çok komikti. ℹ️ Yorum **05.2026** tarihinde yapılmıştır.
+  - 👤 **_?_**: how bitçoin mininğ ℹ️ Yorum **10.2026** tarihinde yapılmıştır.
   - ℹ️ Siz de [linkten](https://forms.gle/WbwDxHUz6ebJA7t36) anonim şekilde görüşlerinizi belirtebilirsiniz.
 - 📚 **Verdiği Dersler:**
   - 📖 [Bilgisayar Bilimlerine Giriş](#-bilgisayar-bilimlerine-giriş--en-popüler-ders-28-oy)
