@@ -1,0 +1,50 @@
+import threading
+import time
+import random
+
+class Monitor:
+    def __init__(self, size):
+        self.size = size         # Tampon boyutu
+        self.buffer = []         # Tampon
+        self.condition = threading.Condition()  # Koşul değişkeni
+
+    def produce(self, item):
+        with self.condition:  # Monitor erişimi
+            while len(self.buffer) == self.size:  # Tampon doluysa bekle
+                self.condition.wait()
+            self.buffer.append(item)  # Tampona eleman ekle
+            print(f"Üretici: {item} ekledi")
+            self.condition.notify_all()  # Tüketiciyi uyandır
+
+    def consume(self):
+        with self.condition:  # Monitor erişimi
+            while not self.buffer:  # Tampon boşsa bekle
+                self.condition.wait()
+            item = self.buffer.pop(0)  # Tampondan eleman al
+            print(f"Tüketici: {item} tüketti")
+            self.condition.notify_all()  # Üreticiyi uyandır
+            return item
+
+def producer(monitor):
+    while True:
+        item = random.randint(0, 100)  # Rastgele sayı üret
+        monitor.produce(item)         # Üretim işlemi
+        time.sleep(1)                 # Bekle
+
+def consumer(monitor):
+    while True:
+        monitor.consume()             # Tüketim işlemi
+        time.sleep(1)                 # Bekle
+
+if __name__ == "__main__":
+    buffer_size = 10
+    monitor = Monitor(buffer_size)
+
+    producer_thread = threading.Thread(target=producer, args=(monitor,))
+    consumer_thread = threading.Thread(target=consumer, args=(monitor,))
+
+    producer_thread.start()
+    consumer_thread.start()
+
+    producer_thread.join()
+    consumer_thread.join()

@@ -1,0 +1,5 @@
+str="we welcome you on javatpoint."
+substr="${str:0:10}"
+echo "String: $str"
+echo "Substring: $substr"
+echo "Substringdeki toplam karakter sayısı: ${#substr}"

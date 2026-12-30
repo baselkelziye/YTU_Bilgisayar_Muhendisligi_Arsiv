@@ -5638,6 +5638,9 @@ Bu bölümde reponun hazırlanmasında katkıda bulunan insanlar listelenmiştir
 <h6 align='center'> <b><i>Batuhan Yılmaz</i></b> </h6>
 <p align='center'><a href='https://github.com/batuhanyilmaz2814'><b>Github Profili</b></a> &nbsp<a href='https://www.linkedin.com/in/batuhan-y%C4%B1lmaz-5a4027324/'><b>LinkedIn Profili</b></a></p>
 
+<h6 align='center'> <b><i>Bera Alkurdi</i></b> </h6>
+<p align='center'><a href='https://github.com/barakrd'><b>Github Profili</b></a> &nbsp<a href='https://www.linkedin.com/in/bera-alkurdi-6683a7207'><b>LinkedIn Profili</b></a></p>
+
 <h6 align='center'> <b><i>Berkay Gümüşay</i></b> </h6>
 <p align='center'><a href='https://github.com/berkaygumusay'><b>Github Profili</b></a></p>
 

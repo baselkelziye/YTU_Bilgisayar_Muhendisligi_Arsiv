@@ -45,6 +45,7 @@
 - 📄 **Ders Kayıtları:** [Algoritma Analizi Ders Kayıtları Altyazıları](./ders_kayitlari/) ✨
 - 📄 **Not:** [Elle çıkarılmış daha güzel 2 ders notu](./slaytlar_notlar/2019) ✨
 - 📄 **Not:** [Elle çıkarılmış ders notu](./slaytlar_notlar/2022/not.pdf) ✨
+- 📄 **Not:** [İsmail Orhan'ın 2026 El Yazısı Notu](./slaytlar_notlar/2026/ismail_orhan/el_yaz%C4%B1s%C4%B1_not.pdf) ✨
 - 📄 **Not:** [Nasırın el yazısı notu](./slaytlar_notlar/2021/nas%C4%B1r%C4%B1n%20el%20yaz%C4%B1s%C4%B1%20notu.pdf) ✨
 - 📄 **Proje:** [Proje için örnek video 1](https://www.youtube.com/watch?v=xggsTaFKfr8&ab_channel=MertTunaKurnaz) ✨
 - 📄 **Proje:** [Proje için örnek video 2](https://www.youtube.com/watch?v=ki9gnOJahas&ab_channel=MelihTuna%C4%B0PEK) ✨
