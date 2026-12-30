@@ -1,0 +1,81 @@
+import java.util.LinkedList;
+import java.util.Queue;
+
+class Monitor {
+    private final int SIZE = 10; // Tampon boyutu
+    private final Queue<Integer> buffer = new LinkedList<>();
+
+    public synchronized void produce(int item) throws InterruptedException {
+        // Tampon doluysa bekle
+        while (buffer.size() == SIZE) {
+            wait();
+        }
+        // Tampona eleman ekle
+        buffer.add(item);
+        System.out.println("Üretici: " + item + " ekledi");
+        notifyAll(); // Tüketiciyi uyandır
+    }
+
+    public synchronized int consume() throws InterruptedException {
+        // Tampon boşsa bekle
+        while (buffer.isEmpty()) {
+            wait();
+        }
+        // Tampondan eleman al
+        int item = buffer.poll();
+        System.out.println("Tüketici: " + item + " tüketti");
+        notifyAll(); // Üreticiyi uyandır
+        return item;
+    }
+}
+
+class Producer extends Thread {
+    private final Monitor monitor;
+
+    public Producer(Monitor monitor) {
+        this.monitor = monitor;
+    }
+
+    public void run() {
+        try {
+            while (true) {
+                int item = (int) (Math.random() * 100); // Rastgele sayı üret
+                monitor.produce(item);                // Üretim işlemi
+                Thread.sleep(1000);                   // Bekle
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+}
+
+class Consumer extends Thread {
+    private final Monitor monitor;
+
+    public Consumer(Monitor monitor) {
+        this.monitor = monitor;
+    }
+
+    public void run() {
+        try {
+            while (true) {
+                monitor.consume();                   // Tüketim işlemi
+                Thread.sleep(1000);                  // Bekle
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+}
+
+public class ProducerConsumerMonitor {
+    public static void main(String[] args) {
+        Monitor monitor = new Monitor();
+
+        Producer producer = new Producer(monitor);
+        Consumer consumer = new Consumer(monitor);
+
+        producer.start();
+        consumer.start();
+    }
+}
