@@ -27,10 +27,14 @@
 
 ## 📖 Faydalı Olabilecek Kaynaklar
 
+- 📄 **Çıkmış:** [2026 Final Soruları (Hatırlanan)](./cikmis_sorular/2026/final_hatirlanan.pdf) ✨
 - 📄 **Çıkmış:** [Çıkmış sorular linki](https://drive.google.com/drive/folders/1OkejSRReQk-yGb5wPllk4eqG5xoSDJxR?usp=drive_link) ✨
 - 📄 **Ders Kayıtları:** [Veri Madenciliğine Giriş Ders Kayıtları Altyazıları](./ders_kayitlari/) ✨
+- 📄 **Not:** [Sena Cindioğlu'nun 2026 El Yazısı Notu](./slaytlar_notlar/2026/sena_cindioglu/not.pdf) ✨
+- 📄 **Slayt:** [Songül Varlı'nın 2026 Slaytları](./slaytlar_notlar/2026) ✨
 - 📄 [Genel Çıkmış Sorular](https://drive.google.com/drive/folders/1imIiwx0xxIPWREGP-YqotnFdUku8Ealf)
   - ℹ️ Kaynaklar öğrenciler tarafından oluşturulmuştur. Bundan dolayı içeriklerin doğruluğu garanti edilemez.
 
 ## 👨‍🏫 👩‍🏫 Dersi Yürüten Akademisyenler:
 - GB
+- SV

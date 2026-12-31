@@ -2702,6 +2702,7 @@ Ayrıntılı bilgiye [Linkten](https://fbe.yildiz.edu.tr/duyurular/1378/Shinings
       - ℹ️ Yıldızlar 2 oy üzerinden hesaplanmıştır. Siz de [linkten](https://forms.gle/3njZjmhm215YCAxe6) anonim şekilde oylamaya katılabilirsiniz.
   - 👨‍🏫 👩‍🏫 **Dersi Yürüten Akademisyenler:**
     - [GB](#-doç-dr-gökhan-bilgin)
+    - [SV](#-prof-dr-songül-varlı)
   - 📂 [Ders Klasörü](./Mesleki%20Se%C3%A7meli%201/Veri%20Madencili%C4%9Fine%20Giri%C5%9F)
 
 
@@ -3899,6 +3900,7 @@ Ayrıntılı bilgiye [Linkten](https://fbe.yildiz.edu.tr/duyurular/1378/Shinings
   - 📖 [Bilgisayarla Görme](#-bilgisayarla-görme)
   - 📖 [Veri Madenciliği ve Bilgi Keşfi](#-veri-madenciliği-ve-bilgi-keşfi)
   - 📖 [Bilgisayar Donanımı](#-bilgisayar-donanımı)
+  - 📖 [Veri Madenciliğine Giriş](#-veri-madenciliğine-giriş)
 - ⭐ **Yıldız Sayıları:**
   - 🎭 Dersi Zevkli Anlatır Mı:	★★★★★★★☆☆☆
   - 🛣️ Dersi Kolay Geçer Miyim:	★★★★★★☆☆☆☆
