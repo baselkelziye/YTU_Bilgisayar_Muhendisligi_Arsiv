@@ -12,6 +12,7 @@
   - 👤 **_R3_**: çalışınca yapılıyor sınavları klasik 3 veya 4 soru oluyor çıkmışlara benziyor soru olurak ℹ️ Yorum **01.2025** tarihinde yapılmıştır.
   - 👤 **_Osbırt_**: Donanım dersi, İlk 4-5 haftası kolay, sonradan çeşit çeşit devre elemanları anlatılıyor; bu yüzden 5. haftadan sonra dikkatli olmak lazım. Vizede, derste hiç görmediğiniz elemanları kullanarak devre oluşturmanız gereken sorular sorabiliyorlar, bu yüzden derste ezber yerine işin mantığını oturtmak önemli. Laboratuvarlarında kablo yoğunluğu ve entegrelerin bacaklarıyla uğraşmak illallah ettirse de devrenin çalıştığını görmek muazzam bir his :D. Gökhan Bilgin'den alırsanız ödev verir, dikkat edeceğini söyler. Hamza Osman İlhan'a ödevin konusunu açmazsanız ödev vermez, verirse de çok yüklenmiyor. ℹ️ Yorum **01.2026** tarihinde yapılmıştır.
   - 👤 **_Dd_**: Vizesi yazılı, finali ise bu yıl şaşırtıcı bir şekilde test oldu. Vizeler final haftasından 1 hafta önceye kadar açıklanmaz. Sınavlarda mutlaka yalnızca rastgele bir gate kullanarak, verilen doğruluk tablosunu oluşturmanız istenen bi soru ve lojik bir fonksiyonun sadeleştirilmesi/indirgenmesi istenen bir soru gelir. ℹ️ Yorum **01.2026** tarihinde yapılmıştır.
+  - 👤 **_Hakiki_**: 2026 Lojik vizesi şaşırtıcı derecede tarihinin en zor lojik vizesi olarak tarihe geçmiştir. ℹ️ Yorum **12.2026** tarihinde yapılmıştır.
     - ℹ️ Siz de [linkten](https://forms.gle/SzNmK1w4rVaKE4ee8) anonim şekilde görüşlerinizi belirtebilirsiniz.
 - ⭐ **Yıldız Sayıları:**
   - ✅ Dersi Kolay Geçer Miyim: ★★★★★★☆☆☆☆

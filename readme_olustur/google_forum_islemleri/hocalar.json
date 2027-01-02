@@ -622,7 +622,8 @@
             "dersler": [
                 "Bilgisayarla Görme",
                 "Veri Madenciliği ve Bilgi Keşfi",
-                "Bilgisayar Donanımı"
+                "Bilgisayar Donanımı",
+                "Veri Madenciliğine Giriş"
             ],
             "ogrenci_gorusleri": [
                 {
@@ -3543,7 +3544,33 @@
             "link": "https://avesis.yildiz.edu.tr/17613",
             "erkek_mi": true,
             "dersler": [],
-            "hoca_aktif_gorevde_mi": true
+            "hoca_aktif_gorevde_mi": true,
+            "anlatim_puani": 10,
+            "kolaylik_puani": 10,
+            "ogretme_puani": 10,
+            "eglence_puani": 10,
+            "oy_sayisi": 1,
+            "yillara_gore_yildiz_sayilari": [
+                {
+                    "anlatim_puani": 10,
+                    "kolaylik_puani": 10,
+                    "ogretme_puani": 10,
+                    "eglence_puani": 10,
+                    "yil": 2027,
+                    "oy_sayisi": 1
+                }
+            ],
+            "ogrenci_gorusleri": [
+                {
+                    "kisi": "Mağdur",
+                    "yorum": "labınıza girerse puan kırmak için bahane arar puan kırmaktan keyif alır. uygulama dersinde fotoğrafı çekilmesin gelmeyenler görmesin diye soruları göstermez",
+                    "tarih": {
+                        "yil": 2027,
+                        "ay": 1,
+                        "gun": 2
+                    }
+                }
+            ]
         },
         {
             "ad": "Arş. Grv. Muhammet Taha Gökcan",

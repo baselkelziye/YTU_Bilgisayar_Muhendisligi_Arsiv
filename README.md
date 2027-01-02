@@ -874,9 +874,9 @@ Ayrıntılı bilgiye [Linkten](https://fbe.yildiz.edu.tr/duyurular/1378/Shinings
 #### 📘 Lojik Devreler 
   - 🏷️ **Ders Tipi:** Zorunlu
   - 💭 **Öğrenci Görüşleri:**
-    - 👤 **_Osbırt_**: Donanım dersi, İlk 4-5 haftası kolay, sonradan çeşit çeşit devre elemanları anlatılıyor; bu yüzden 5. haftadan sonra dikkatli olmak lazım. Vizede, derste hiç görmediğiniz elemanları kullanarak devre oluşturmanız gereken sorular sorabiliyorlar, bu yüzden derste ezber yerine işin mantığını oturtmak önemli. Laboratuvarlarında kablo yoğunluğu ve entegrelerin bacaklarıyla uğraşmak illallah ettirse de devrenin çalıştığını görmek muazzam bir his :D. Gökhan Bilgin'den alırsanız ödev verir, dikkat edeceğini söyler. Hamza Osman İlhan'a ödevin konusunu açmazsanız ödev vermez, verirse de çok yüklenmiyor. ℹ️ Yorum **01.2026** tarihinde yapılmıştır.
     - 👤 **_Dd_**: Vizesi yazılı, finali ise bu yıl şaşırtıcı bir şekilde test oldu. Vizeler final haftasından 1 hafta önceye kadar açıklanmaz. Sınavlarda mutlaka yalnızca rastgele bir gate kullanarak, verilen doğruluk tablosunu oluşturmanız istenen bi soru ve lojik bir fonksiyonun sadeleştirilmesi/indirgenmesi istenen bir soru gelir. ℹ️ Yorum **01.2026** tarihinde yapılmıştır.
-    - ℹ️ Diğer 4 yoruma dersin kendi klasöründen erişebilirsiniz.
+    - 👤 **_Hakiki_**: 2026 Lojik vizesi şaşırtıcı derecede tarihinin en zor lojik vizesi olarak tarihe geçmiştir. ℹ️ Yorum **12.2026** tarihinde yapılmıştır.
+    - ℹ️ Diğer 5 yoruma dersin kendi klasöründen erişebilirsiniz.
       - ℹ️ Siz de [linkten](https://forms.gle/SzNmK1w4rVaKE4ee8) anonim şekilde görüşlerinizi belirtebilirsiniz.
   - ⭐ **Yıldız Sayıları:**
     - ✅ Dersi Kolay Geçer Miyim: ★★★★★★☆☆☆☆
@@ -5280,11 +5280,26 @@ Ayrıntılı bilgiye [Linkten](https://fbe.yildiz.edu.tr/duyurular/1378/Shinings
 - 🚪 **Ofis:** EEF-D006
 - 🔗 **Araştırma Sayfası:** [https://avesis.yildiz.edu.tr/17613](https://avesis.yildiz.edu.tr/17613)
 - 💬 **Öğrenci Görüşleri:**
+  - 👤 **_Mağdur_**: labınıza girerse puan kırmak için bahane arar puan kırmaktan keyif alır. uygulama dersinde fotoğrafı çekilmesin gelmeyenler görmesin diye soruları göstermez ℹ️ Yorum **01.2027** tarihinde yapılmıştır.
   - ℹ️ Siz de [linkten](https://forms.gle/WbwDxHUz6ebJA7t36) anonim şekilde görüşlerinizi belirtebilirsiniz.
 - 📚 **Verdiği Dersler:**
   - 📖 Ders bilgileri bulunamadı.
 - ⭐ **Yıldız Sayıları:**
-    - ℹ️ Henüz yıldız veren yok. Siz de [linkten](https://forms.gle/s6ZMrQG4q578pEzm7) anonim şekilde oylamaya katılabilirsiniz.
+  - 🎭 Dersi Zevkli Anlatır Mı:	★☆☆☆☆☆☆☆☆☆
+  - 🛣️ Dersi Kolay Geçer Miyim:	★☆☆☆☆☆☆☆☆☆
+  - 🧠 Dersi Öğrenir Miyim:	★☆☆☆☆☆☆☆☆☆
+  - 🎉 Derste Eğlenir Miyim:	★☆☆☆☆☆☆☆☆☆
+    - ℹ️ Yıldızlar 1 oy üzerinden hesaplanmıştır. Siz de [linkten](https://forms.gle/s6ZMrQG4q578pEzm7) anonim şekilde oylamaya katılabilirsiniz.
+  <details>
+  <summary><b>📅 Yıllara Göre Yıldız Sayıları</b></summary>
+
+    - 📅 *2027 yılı için yıldız bilgileri*
+      - 2027 Yılında 🎭 Dersi Zevkli Anlatır Mı:	★☆☆☆☆☆☆☆☆☆
+      - 2027 Yılında 🛣️ Dersi Kolay Geçer Miyim:	★☆☆☆☆☆☆☆☆☆
+      - 2027 Yılında 🧠 Dersi Öğrenir Miyim:	★☆☆☆☆☆☆☆☆☆
+      - 2027 Yılında 🎉 Derste Eğlenir Miyim:	★☆☆☆☆☆☆☆☆☆
+        - ℹ️ Yıldızlar 1 oy üzerinden hesaplanmıştır. Siz de [linkten](https://forms.gle/s6ZMrQG4q578pEzm7) anonim şekilde oylamaya katılabilirsiniz.
+  </details>
 
 
 
