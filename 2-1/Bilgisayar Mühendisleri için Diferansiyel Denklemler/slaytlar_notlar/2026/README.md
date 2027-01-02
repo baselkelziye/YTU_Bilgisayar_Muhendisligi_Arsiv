@@ -12,6 +12,10 @@
 
 **Slayt Kapsamı:** İşlenen tüm slaytlar var.
 
+**diferansiyel_denklemler:** Türevler ve temel kavramlar, birinci mertebe denklemler, Bernoulli denklemi, ikinci mertebe denklemler, Laplace dönüşümü, diferansiyel denklem sistemleri.
+
+**optimizasyon:** Optimizasyon teknikleri (4 bölüm), regresyon, SGD, AdaGrad ve ADAM. Slaytlar M. Fatih Amasyalı'nın ders notlarıdır.
+
 ## Ek Bilgiler
 
 HTK iki grup için de Optimizasyon kısmını, MKY iki grup için de Diferansiyel Denklemler kısmını işledi.

@@ -14,7 +14,7 @@ Write the `User`, `Ticket` and `Hall` classes. The instructor provides the `Main
 
 The program has four classes: `Hall`, `Ticket`, `User` and `Main`. `+` means public and `-` means private. Fields marked `{static, final}` are constants.
 
-![UML Class Diagram](UML.png)
+![UML Class Diagram](uml.png)
 
 ### Main
 
