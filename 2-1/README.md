@@ -101,6 +101,8 @@
 #### 👨‍🏫 👩‍🏫 Dersi Yürüten Akademisyenler:
 - MFA
 - SY
+- HTK
+- MKY
 
 ### 📘 İngilizce Okuma ve Konuşma
 

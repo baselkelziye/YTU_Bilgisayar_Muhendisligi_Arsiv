@@ -844,6 +844,8 @@ Ayrıntılı bilgiye [Linkten](https://fbe.yildiz.edu.tr/duyurular/1378/Shinings
   - 👨‍🏫 👩‍🏫 **Dersi Yürüten Akademisyenler:**
     - [MFA](#-prof-dr-m-fatih-amasyalı)
     - [SY](#-prof-dr-sırma-yavuz)
+    - [HTK](#-arş-grv-himmet-toprak-kesgin)
+    - [MKY](#-arş-grv-muzaffer-kaan-yüce)
   - 📂 [Ders Klasörü](./2-1/Bilgisayar%20M%C3%BChendisleri%20i%C3%A7in%20Diferansiyel%20Denklemler)
 
 
@@ -4903,7 +4905,7 @@ Ayrıntılı bilgiye [Linkten](https://fbe.yildiz.edu.tr/duyurular/1378/Shinings
   - 👤 **_Bu Adam Iyi_**: bu adamdan ders alacaksanız çok şanslısınız. iyi sağlam araş. görevlilerindendir. ysa dersini güzel anlatır ama sınavları biraz teorik olarak zorlar. onun harici, ödev sınav oranlaması iyidir. ysa dersini başarılı ve öğreticilik açısından da güzel bir şekilde vermiştir. ℹ️ Yorum **07.2026** tarihinde yapılmıştır.
   - ℹ️ Siz de [linkten](https://forms.gle/WbwDxHUz6ebJA7t36) anonim şekilde görüşlerinizi belirtebilirsiniz.
 - 📚 **Verdiği Dersler:**
-  - 📖 Ders bilgileri bulunamadı.
+  - 📖 [Bilgisayar Mühendisleri için Diferansiyel Denklemler](#-bilgisayar-mühendisleri-için-diferansiyel-denklemler)
 - ⭐ **Yıldız Sayıları:**
   - 🎭 Dersi Zevkli Anlatır Mı:	★★★★★★☆☆☆☆
   - 🛣️ Dersi Kolay Geçer Miyim:	★★★★★★☆☆☆☆
@@ -5106,7 +5108,7 @@ Ayrıntılı bilgiye [Linkten](https://fbe.yildiz.edu.tr/duyurular/1378/Shinings
 - 💬 **Öğrenci Görüşleri:**
   - ℹ️ Siz de [linkten](https://forms.gle/WbwDxHUz6ebJA7t36) anonim şekilde görüşlerinizi belirtebilirsiniz.
 - 📚 **Verdiği Dersler:**
-  - 📖 Ders bilgileri bulunamadı.
+  - 📖 [Bilgisayar Mühendisleri için Diferansiyel Denklemler](#-bilgisayar-mühendisleri-için-diferansiyel-denklemler)
 - ⭐ **Yıldız Sayıları:**
   - 🎭 Dersi Zevkli Anlatır Mı:	★★★★★★☆☆☆☆
   - 🛣️ Dersi Kolay Geçer Miyim:	★★★★★☆☆☆☆☆
@@ -5536,6 +5538,9 @@ Bu bölümde reponun hazırlanmasında katkıda bulunan insanlar listelenmiştir
 <h4 align='center'>✨ <b><i>Batuhan Odçıkın</i></b> ✨</h4>
 <p align='center'><a href='https://github.com/batoddy'><b>Github Profili</b></a> &nbsp<a href='https://www.linkedin.com/in/batuhan-odcikin'><b>LinkedIn Profili</b></a></p>
 
+<h4 align='center'>✨ <b><i>Enes Genç</i></b> ✨</h4>
+<p align='center'><a href='https://github.com/enxg'><b>Github Profili</b></a> &nbsp<a href='https://www.linkedin.com/in/enxg/'><b>LinkedIn Profili</b></a></p>
+
 <h4 align='center'>✨ <b><i>Enis Ögdüm</i></b> ✨</h4>
 <p align='center'><a href='https://github.com/enisogdum'><b>Github Profili</b></a></p>
 
@@ -5574,9 +5579,6 @@ Bu bölümde reponun hazırlanmasında katkıda bulunan insanlar listelenmiştir
 
 <h5 align='center'>🔹 <b><i>Damla Gül Saykara</i></b> 🔹</h5>
 <p align='center'><a href='https://github.com/Hinelya'><b>Github Profili</b></a> &nbsp<a href='https://www.linkedin.com/in/damla-gul-saykara/'><b>LinkedIn Profili</b></a></p>
-
-<h5 align='center'>🔹 <b><i>Enes Genç</i></b> 🔹</h5>
-<p align='center'><a href='https://github.com/enxg'><b>Github Profili</b></a> &nbsp<a href='https://www.linkedin.com/in/enxg/'><b>LinkedIn Profili</b></a></p>
 
 <h5 align='center'>🔹 <b><i>Gülsüm İrem Baş</i></b> 🔹</h5>
 <p align='center'><a href='https://github.com/irembas'><b>Github Profili</b></a> &nbsp<a href='https://www.linkedin.com/in/g%C3%BCls%C3%BCm-irem-ba%C5%9F/'><b>LinkedIn Profili</b></a></p>

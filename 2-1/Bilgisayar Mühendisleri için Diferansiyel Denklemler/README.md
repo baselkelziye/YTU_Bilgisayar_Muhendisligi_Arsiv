@@ -40,3 +40,5 @@
 ## 👨‍🏫 👩‍🏫 Dersi Yürüten Akademisyenler:
 - MFA
 - SY
+- HTK
+- MKY
