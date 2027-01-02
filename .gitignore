@@ -24,12 +24,8 @@ readme_olustur/main
 AGENTS.md
 !readme_olustur/*.json
 
-# graphify: yalnız son graf (gzip'li, LFS'siz GitHub limitinin altında) ve rapor
-# takip edilir; ham graph.json, önbellekler (AST ve semantik), manifest, snapshot
-# ve ara dosyalar yerel kalır.
-graphify-out/*
-!graphify-out/graph.json.gz
-!graphify-out/GRAPH_REPORT.md
+# graphify çıktısı tamamen yereldir, takip edilmez
+graphify-out/
 
 # Claude Code: kolayca yeniden üretilebilir, takip edilmez
 .claude/settings.json
